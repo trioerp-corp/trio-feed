@@ -1,6 +1,6 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>جرّب Trio — تجربة تفاعلية</title>
-<meta name="description" content="جرّب برنامج Trio على الموبايل: اكتب نشاطك، شاهد برنامجك باسم محلك وأصنافك، واعمل فاتورة تجربة — قبل تنزيله وتجربته 14 يوم.">
+<meta name="description" content="جرّب برنامج Trio على الموبايل: اكتب نشاطك، شاهد برنامجك باسم منشأتك وأصنافك، واعمل فاتورة تجربة — قبل تنزيله وتجربته 14 يوم.">
 <link rel="canonical" href="https://trioerp.pages.dev/demo/"><meta name="robots" content="index,follow">
 <link rel="icon" type="image/png" href="../logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -174,7 +174,7 @@ function newState(shop, text){
   const r5 = n => Math.round(n / 5) * 5;
   const base = { cash: r5(avg * 21), card: r5(avg * 6), insta: r5(avg * 4), cnt: 19, ins: mode === "clinic" ? r5(avg * 5) : 0 };
   base.profit = r5((base.cash + base.card + base.insta + base.ins) * .27);
-  const st = { v: 1, shop: shop.trim() || "محلك", k: p.k, an: p.n, mode, cats: p.c.filter(c => c !== "أخرى"), is: mode === "pharmacy" ? "الأدوية" : mode === "cafe" || mode === "gaming" ? "المنيو" : p.is, f: p.f || [],
+  const st = { v: 1, shop: shop.trim() || "منشأتك", k: p.k, an: p.n, mode, cats: p.c.filter(c => c !== "أخرى"), is: mode === "pharmacy" ? "الأدوية" : mode === "cafe" || mode === "gaming" ? "المنيو" : p.is, f: p.f || [],
     items, sales: [], seq: 1000 + Math.floor(Math.random() * 800), done: {}, cart: [], view: { cafe: "tables", gaming: "hall", clinic: "recep" }[mode] || "pos", base, at: Date.now(), last: null };
   if (mode === "cafe") st.tables = { "1": { lines: [{ k: "x", id: items[0].id, n: items[0].n, q: 2, p: items[0].p, c: items[0].c, sent: 1 }], t0: Date.now() - 25 * 60000 }, "4": { lines: [{ k: "y", id: items[1].id, n: items[1].n, q: 1, p: items[1].p, c: items[1].c, sent: 1 }], t0: Date.now() - 10 * 60000 } };
   if (mode === "gaming") st.dev = [["PS5 — 1", 60, 80], ["PS5 — 2", 60, 80], ["PS5 — 3", 60, 80], ["PS4 — 1", 40, 55], ["PS4 — 2", 40, 55], ["بلياردو", 70, 70]].map((d, i) => ({ id: "d" + i, n: d[0], r1: d[1], r2: d[2], on: i === 2 ? { t0: Date.now() - 50000, multi: 1, buf: [] } : null }));
@@ -217,7 +217,7 @@ function renderHint(){
   const st = STEPS[S.mode], n = st.filter(x => S.done[x[0]]).length, cur = st.find(x => !S.done[x[0]]);
   $("hint").innerHTML = `<span class="steps">${st.map((x, i) => `<i class="${S.done[x[0]] ? "d" : x === cur ? "c" : ""}">${S.done[x[0]] ? "✓" : i + 1}</i>`).join("")}</span>
    <span class="txt">${cur ? `<b>جرّب (${n + 1}/${st.length}):</b> ${E(cur[1])}` : "<b>خلّصت التجربة 👏</b> — بهذا شاهدت أهم ما في البرنامج. البرنامج الكامل فيه المخزن والمشتريات والحسابات كمان."}</span>`;
-  $("cta").innerHTML = (S.sales.length || !cur) ? `<div class="cta"><p>عجبك؟ نزّله على كمبيوتر المحل وجرّبه 14 يوم مجانًا — أو اطلب الاشتراك.</p><button class="btn p s" data-a="dl">نزّل البرنامج وجرّبه 14 يوم</button><a class="btn g s" href="${ORDER}">اطلب اشتراك</a></div>` : "";
+  $("cta").innerHTML = (S.sales.length || !cur) ? `<div class="cta"><p>عجبك؟ نزّله على كمبيوتر المنشأة وجرّبه 14 يوم مجانًا — أو اطلب الاشتراك.</p><button class="btn p s" data-a="dl">نزّل البرنامج وجرّبه 14 يوم</button><a class="btn g s" href="${ORDER}">اطلب اشتراك</a></div>` : "";
 }
 function go(v){ S.view = v; save(); closeMenu(); renderSide(); $("mbar").innerHTML = "";
   const f = V[v] || V.home; $("main").innerHTML = f(); window.scrollTo(0, 0);
@@ -325,7 +325,7 @@ function payModal(kind, extra){ // kind: pos | table | dev | clinic
   <div class="opts" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px">${Object.keys(PAYN).map(m => `<button class="opt ${pay.m === m ? "on" : ""}" data-a="pm" data-v="${m}">${m === "cash" ? "💵 " : m === "card" ? "💳 " : "📲 "}${PAYN[m]}</button>`).join("")}</div>
   ${pay.m === "cash" ? `<label>المبلغ الذي استلمته<input type="number" inputmode="decimal" value="${paid}" data-in="paid"></label><div class="opts" style="grid-template-columns:repeat(3,minmax(0,1fr))">${sug.map(v => `<button class="opt" data-a="paidq" data-v="${v}">${fmt(v)}</button>`).join("")}</div>
    <div class="mrow big"><span>الباقي للزبون</span><span id="chg" class="ok">${fmt(Math.max(0, paid - tot))} ج</span></div>`
-   : pay.m === "insta" ? `<p class="note">الزبون يحوّل على عنوان InstaPay الخاص بالمحل، والكاشير يكتب رقم العملية.</p><label>رقم العملية (اختياري)<input data-in="ref" placeholder="مثلًا 123456"></label>` : `<p class="note">ادفع بالماكينة وبعدين أكّد. البرنامج بيفصل فلوس البطاقة عن الكاش في الخزينة.</p>`}
+   : pay.m === "insta" ? `<p class="note">الزبون يحوّل على عنوان InstaPay الخاص بالمنشأة، والكاشير يكتب رقم العملية.</p><label>رقم العملية (اختياري)<input data-in="ref" placeholder="مثلًا 123456"></label>` : `<p class="note">ادفع بالماكينة وبعدين أكّد. البرنامج بيفصل فلوس البطاقة عن الكاش في الخزينة.</p>`}
   <div class="mbtns"><button class="btn p" data-a="confirm" id="cfm" ${pay.m === "cash" && paid < tot ? "disabled" : ""}>تأكيد الدفع${pay.m === "cash" ? "" : " — " + fmt(tot) + " ج"}</button><button class="btn" data-a="close">رجوع</button></div>`); }
 function confirmPay(){ const p = pay; if (!p) return; const kind = p.kind; let l, label = "", rx = null, pn = "";
   if (kind === "clinic") { const pt = S.q.find(x => x.id === p.extra.pid); const sv = item(pt.svc); l = [{ n: sv.n, q: 1, p: sv.p, c: 0, id: sv.id }]; rx = pt; pn = pt.n; label = "مريض: " + pt.n; pt.stt = "done"; pt.ins = p.ins; }
@@ -430,18 +430,18 @@ V.rep = () => { const t = totals(), cl = S.mode === "clinic", cost = t.sum - t.p
 function startScreen(pre){
   const P = POP.map(k => LIB.find(p => p.k === k)).filter(Boolean);
   $("root").innerHTML = `<div class="start"><div class="box"><div class="mark"><img src="../logo.png" alt=""><span>Trio</span><a href="../" style="margin-inline-start:auto;font-size:14px;font-weight:500">← الموقع</a></div>
-  <h1>جرّب برنامجك قبل تنزيله</h1><p class="lead">اكتب اسم محلك ونشاطك، وهتلاقي برنامجك جاهز بأصنافك وأسعار تقريبية — اضغط واعمل فاتورة تجربة.</p>
-  <div class="card"><label>اسم المحل<input id="sShop" maxlength="40" placeholder="مثلًا: صيدلية الشفاء" value="${E(pre.s || "")}"></label>
+  <h1>جرّب برنامجك قبل تنزيله</h1><p class="lead">اكتب اسم منشأتك ونشاطك، وهتلاقي برنامجك جاهز بأصنافك وأسعار تقريبية — اضغط واعمل فاتورة تجربة.</p>
+  <div class="card"><label>اسم المنشأة<input id="sShop" maxlength="40" placeholder="مثلًا: صيدلية الشفاء" value="${E(pre.s || "")}"></label>
   <label>نشاطك<input id="sAct" list="sList" autocomplete="off" placeholder="مثلًا: كافيه، صيدلية، قطع غيار…" value="${E(pre.a || "")}"></label><datalist id="sList">${LIB.map(p => `<option value="${E(p.n)}">`).join("")}</datalist>
   <div class="chips">${P.map(p => `<button type="button" data-a="spop" data-v="${E(p.n)}">${E(p.n)}</button>`).join("")}</div>
   <button class="btn p w" data-a="sgo">افتح برنامجي</button></div>
-  <p class="fine">تجربة مبسطة تعمل على المتصفح فقط — لا يُرسل أي شيء إلى أي جهة، والبيانات بتفضل على جهازك. يُثبَّت البرنامج الحقيقي على كمبيوتر المحل ويعمل دون إنترنت.</p></div></div>`;
+  <p class="fine">تجربة مبسطة تعمل على المتصفح فقط — لا يُرسل أي شيء إلى أي جهة، والبيانات بتفضل على جهازك. يُثبَّت البرنامج الحقيقي على كمبيوتر المنشأة ويعمل دون إنترنت.</p></div></div>`;
   $("sAct").addEventListener("keydown", e => { if (e.key === "Enter") A.sgo(); }); }
 
 /* ---------- actions ---------- */
 function dl(){ if (!isPhone) { window.open(DOWNLOAD, "_blank", "noopener"); return; }
-  modal(mh("يُثبَّت البرنامج على كمبيوتر المحل") + `<p>Trio بيشتغل على كمبيوتر ويندوز في المحل (من غير إنترنت). افتح الرابط من الكمبيوتر ونزّله من هناك — التجربة 14 يوم مجانًا.</p>
-  <div class="mbtns"><a class="btn p" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("تحميل Trio (افتحه من كمبيوتر المحل): " + DOWNLOAD)}">أرسل الرابط لنفسي على واتساب</a><a class="btn" target="_blank" rel="noopener" href="${DOWNLOAD}">نزّله على الموبايل برضه</a></div>`); }
+  modal(mh("يُثبَّت البرنامج على كمبيوتر المنشأة") + `<p>Trio بيشتغل على كمبيوتر ويندوز في المنشأة (من غير إنترنت). افتح الرابط من الكمبيوتر ونزّله من هناك — التجربة 14 يوم مجانًا.</p>
+  <div class="mbtns"><a class="btn p" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("تحميل Trio (افتحه من كمبيوتر المنشأة): " + DOWNLOAD)}">أرسل الرابط لنفسي على واتساب</a><a class="btn" target="_blank" rel="noopener" href="${DOWNLOAD}">نزّله على الموبايل برضه</a></div>`); }
 const A = {
   menu(){ const s = $("side"); s.classList.add("open"); const c = document.createElement("div"); c.className = "scrim"; c.dataset.a = "scrim"; document.body.appendChild(c); },
   scrim: closeMenu,

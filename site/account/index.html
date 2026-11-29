@@ -82,7 +82,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 16px 30p
    <div class="g2">
     <label>الاسم<input name="name" autocomplete="name" required></label>
     <label>رقم الهاتف (واتساب)<input name="phone" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx" autocomplete="tel" required></label>
-    <label>اسم المحل<input name="shop" autocomplete="organization" placeholder="مثال: صيدلية الأمل"></label>
+    <label>اسم المنشأة<input name="shop" autocomplete="organization" placeholder="مثال: صيدلية الأمل"></label>
     <label>النشاط<input name="biz" placeholder="صيدلية، سوبر ماركت، كافيه…"></label>
     <label>المحافظة / المنطقة<input name="city"></label>
     <label>البريد الإلكتروني (اختياري)<input name="email" type="email" dir="ltr" autocomplete="email"></label>
@@ -119,15 +119,15 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 16px 30p
     <a class="btn gold" id="dl" href="#">⬇️ حمّل البرنامج (ويندوز)</a>
     <a class="btn soft" href="../#order">📝 اطلب البرنامج / زيارة تدريب</a>
    </div>
-   <p class="muted" style="font-size:13px;margin:10px 0 0">البرنامج يعمل على كمبيوتر المحل (ويندوز 10 أو 11)، وتجربته مجانية 14 يومًا بكل الإمكانيات.</p>
+   <p class="muted" style="font-size:13px;margin:10px 0 0">البرنامج يعمل على كمبيوتر المنشأة (ويندوز 10 أو 11)، وتجربته مجانية 14 يومًا بكل الإمكانيات.</p>
   </div>
   <div class="card"><h3 style="margin:0 0 10px">طلباتك</h3><div id="leads"></div></div>
   <div id="joinBox" class="card hide">
    <h3 style="margin:0 0 6px">🤝 انضم إلى فريق مندوبي Trio</h3>
-   <p class="muted" style="margin:0 0 12px">رشّح Trio للمحلات من حولك واحصل على عمولة عن كل عميل يشتري عن طريقك — بنفس حسابك وكلمة السر نفسها، دون تسجيل جديد.</p>
+   <p class="muted" style="margin:0 0 12px">رشّح Trio للمنشآت من حولك واحصل على عمولة عن كل عميل يشتري عن طريقك — بنفس حسابك وكلمة السر نفسها، دون تسجيل جديد.</p>
    <form id="fJoin" novalidate><div class="g2">
     <label>المحافظة / المنطقة التي تغطيها<input name="city" required></label>
-    <label>نبذة قصيرة عنك (اختياري)<input name="note" placeholder="خبرتك، المحلات التي تعرفها…"></label></div>
+    <label>نبذة قصيرة عنك (اختياري)<input name="note" placeholder="خبرتك، المنشآت التي تعرفها…"></label></div>
     <button class="btn gold wide">أرسل طلب الانضمام</button><div id="joinMsg"></div></form>
   </div>
  </section>
@@ -142,7 +142,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 16px 30p
    <div class="card">
     <div class="qr"><div class="box" id="qrBox"></div><div>
      <h2 style="margin:0 0 6px;font:800 22px var(--display)">رابطك وكود QR</h2>
-     <p class="muted" style="margin:0 0 12px">اعرض الكود على صاحب المحل ليصوّره بكاميرا هاتفه، أو أرسل له الرابط. أي عميل يسجّل أو يطلب البرنامج من خلاله يُحسب لك. نسبة عمولتك: <b id="rate"></b>.</p>
+     <p class="muted" style="margin:0 0 12px">اعرض الكود على المالك ليصوّره بكاميرا هاتفه، أو أرسل له الرابط. أي عميل يسجّل أو يطلب البرنامج من خلاله يُحسب لك. نسبة عمولتك: <b id="rate"></b>.</p>
      <div class="link"><code id="myLink"></code><button class="btn soft" type="button" id="copy">📋 نسخ</button></div>
      <div class="g2" style="margin-top:12px"><a class="btn brand" id="share" target="_blank" rel="noopener">مشاركة عبر واتساب</a><button class="btn soft" type="button" id="dlQr">⬇️ تنزيل الكود صورة</button></div>
     </div></div>
@@ -162,7 +162,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 16px 30p
   <h3 style="margin:0 0 10px">بياناتك</h3>
   <form id="fProf" novalidate><div class="g2">
    <label>الاسم<input name="name" required></label><label>رقم الهاتف<input name="phone" dir="ltr" disabled></label>
-   <label class="cOnly">اسم المحل<input name="shop"></label><label class="cOnly">النشاط<input name="biz"></label>
+   <label class="cOnly">اسم المنشأة<input name="shop"></label><label class="cOnly">النشاط<input name="biz"></label>
    <label>المحافظة / المنطقة<input name="city"></label><label>البريد الإلكتروني<input name="email" type="email" dir="ltr"></label>
   </div>
   <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:700;color:var(--brand-2)">تغيير كلمة السر</summary><div class="g2" style="margin-top:10px">
@@ -252,7 +252,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 16px 30p
         if (b.t === "steps") return (b.h ? "<p><b>" + ESC(b.h) + "</b></p>" : "") + "<ol>" + b.items.map(function (x) { return "<li>" + ESC(x) + "</li>"; }).join("") + "</ol>";
         if (b.t === "cards") return '<div class="cards">' + b.items.map(function (c) { return "<div><b>" + ESC(c.h) + "</b><span>" + ESC(c.x) + "</span></div>"; }).join("") + "</div>";
         if (b.t === "qa") return b.items.map(function (q) { return "<details><summary>" + ESC(q.q) + "</summary><div>" + ESC(q.a) + "</div></details>"; }).join("");
-        if (b.t === "calc") return '<div class="calc"><label>مبيعات المحل في اليوم (جنيه)<input type="number" id="cS" value="8000" min="0" inputmode="numeric"></label>' +
+        if (b.t === "calc") return '<div class="calc"><label>مبيعات المنشأة في اليوم (جنيه)<input type="number" id="cS" value="8000" min="0" inputmode="numeric"></label>' +
           '<label>نسبة الضائع المتوقعة %<input type="number" id="cP" value="2" min="0" max="30" step="0.5" inputmode="decimal"></label>' +
           '<div class="res"><div><span>في اليوم</span><b id="cD"></b></div><div><span>في الشهر</span><b id="cM"></b></div><div><span>في السنة</span><b id="cY"></b></div></div>' +
           '<p style="grid-column:1/-1;margin:0;font-size:14px">اشتراك Trio السنوي <b>' + money(b.price || 3000) + '</b> لكل البرنامج — يغطيه الضائع في <b id="cN"></b> فقط.</p></div>';
@@ -312,7 +312,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 16px 30p
       $("repOn").classList.remove("hide");
       $("kC").textContent = r.customers.length; $("kL").textContent = r.leads.length; $("kD").textContent = money(r.due); $("kP").textContent = money(r.paid);
       $("rate").textContent = r.rate + "% — أي " + money(Math.round(3000 * r.rate) / 100) + " عن كل اشتراك سنوي (3,000 ج)، و" + money(Math.round(500 * r.rate) / 100) + " عن كل فرع إضافي"; $("myLink").textContent = link;
-      $("share").href = "https://wa.me/?text=" + encodeURIComponent("برنامج Trio لإدارة المحلات (مبيعات ومخزن وحسابات) — جرّبه مجانًا 14 يومًا:\n" + link);
+      $("share").href = "https://wa.me/?text=" + encodeURIComponent("برنامج Trio لإدارة المنشآت التجارية (مبيعات ومخزن وحسابات) — جرّبه مجانًا 14 يومًا:\n" + link);
       var qr = qrcode(0, "M"); qr.addData(link); qr.make(); $("qrBox").innerHTML = qr.createSvgTag({ cellSize: 6, margin: 2, scalable: true });
       $("copy").onclick = function () { navigator.clipboard.writeText(link).then(function () { $("copy").textContent = "تم النسخ ✔"; }); };
       $("dlQr").onclick = function () {
@@ -325,7 +325,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 16px 30p
         };
         img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(svg));
       };
-      $("rCust").innerHTML = table(r.customers, ["العميل", "المحل", "الهاتف", "التاريخ"], function (c) { return [ESC(c.name), ESC(c.shop || "—"), '<span dir="ltr">' + ESC(c.phone) + "</span>", day(c.created)]; }, "لم يسجّل أحد عن طريقك بعد — شارك رابطك");
+      $("rCust").innerHTML = table(r.customers, ["العميل", "المنشأة", "الهاتف", "التاريخ"], function (c) { return [ESC(c.name), ESC(c.shop || "—"), '<span dir="ltr">' + ESC(c.phone) + "</span>", day(c.created)]; }, "لم يسجّل أحد عن طريقك بعد — شارك رابطك");
       $("rSales").innerHTML = table(r.sales, ["العميل", "قيمة البيع", "عمولتك", "التاريخ"], function (x) { return [ESC(x.who), money(x.amount), "<b>" + money(x.commission) + "</b>", day(x.at)]; }, "لا توجد مبيعات بعد");
       kit(r, link, u);
       $("rPays").innerHTML = table(r.pays, ["المبلغ", "ملاحظة", "التاريخ"], function (x) { return ["<b>" + money(x.amount) + "</b>", ESC(x.note || "—"), day(x.at)]; }, "لا توجد دفعات بعد");
