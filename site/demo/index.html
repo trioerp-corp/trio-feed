@@ -226,7 +226,7 @@ function refresh(){ $("mbar").innerHTML = ""; const f = V[S.view] || V.home; con
 function closeMenu(){ const s = $("side"); if (s) s.classList.remove("open"); const c = document.querySelector(".scrim"); if (c) c.remove(); }
 function toast(t){ const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); }
 function modal(h){ $("ov").innerHTML = `<div class="ov" data-a="ovx"><div class="md" role="dialog" aria-modal="true">${h}</div></div>`; const i = $("ov").querySelector("input:not([type=hidden])"); if (i && !isPhone) i.focus(); }
-const mclose = () => { $("ov").innerHTML = ""; };
+const mclose = () => { pend = null; $("ov").innerHTML = ""; };
 const mh = t => `<h2><span>${t}</span><button class="x" data-a="close" aria-label="إغلاق">×</button></h2>`;
 
 /* ---------- money ---------- */
@@ -253,7 +253,7 @@ V.home = () => { const t = totals(), r = recent(), cl = S.mode === "clinic";
   <p class="muted" style="font-size:13px;margin-top:8px">في البرنامج الكامل: تنبيه بالنواقص وطلب شراء بضغطة.</p></div></div>`; };
 
 const unitSt = x => x.s ? Math.floor(x.st / x.s) : x.st;
-const stTxt = x => x.st == null ? "—" : x.s ? `${Math.floor(x.st / x.s)} علبة${x.st % x.s ? " + " + (x.st % x.s) + " شريط" : ""}` : fmt(x.st);
+const stTxt = x => x.st == null ? "—" : x.st < 0 ? "عجز " + fmt(-x.st) : x.s ? `${Math.floor(x.st / x.s)} علبة${x.st % x.s ? " + " + (x.st % x.s) + " شريط" : ""}` : fmt(x.st);
 
 let tab = "الكل", qry = "";
 function tilesHtml(list){ return `<input id="srch" type="search" placeholder="ابحث باسم الصنف${S.f.length ? "، " + E(S.f.map(f => f[1]).join("، ")) : ""}…" value="${E(qry)}" data-in="srch">
@@ -270,7 +270,7 @@ function lines(c){ c = c || ctx; if (c === "pos") return S.cart; if (c[0] === "t
 const sub = l => l.reduce((a, x) => a + x.q * x.p, 0);
 function cartHtml(title, foot){ const l = lines();
   return `<div class="card cart" id="cart"><h2><span>${title}</span><span class="muted" style="font-size:13px;font-weight:400">${l.reduce((a, x) => a + x.q, 0)} صنف</span></h2>
-  ${l.length ? l.map((x, i) => `<div class="ln ${ctx[0] === "t" && !x.sent ? "new" : ""}"><span>${E(x.n)}<small>${fmt(x.p)} ج${x.sent ? " · اتبعت للمطبخ" : ctx[0] === "t" ? " · جديد" : ""}</small></span><b>${fmt(x.q * x.p)}</b>
+  ${l.length ? l.map((x, i) => `<div class="ln ${ctx[0] === "t" && !x.sent ? "new" : ""}"><span>${E(x.n)}<small>${x.sn ? `<bdi dir="ltr">${E(x.sn)}</bdi> · ` : ""}${fmt(x.p)} ج${x.sent ? " · اتبعت للمطبخ" : ctx[0] === "t" ? " · جديد" : ""}</small></span><b>${fmt(x.q * x.p)}</b>
    <span class="q"><button data-a="qty" data-v="${i}" data-d="-1" aria-label="أقل">−</button><b>${x.q}</b><button data-a="qty" data-v="${i}" data-d="1" aria-label="زيادة">+</button></span></div>`).join("") : `<p class="empty">الفاتورة فاضية — اضغط على صنف.</p>`}
   <div class="tot"><span>الإجمالي</span><span>${fmt(sub(l))} ج</span></div>${foot}</div>`; }
 function mbar(label, btn){ const l = lines(); $("mbar").innerHTML = `<div class="mbar"><div class="i">${fmt(sub(l))} ج<small>${label} · ${l.reduce((a, x) => a + x.q, 0)} صنف</small></div><button class="btn s" data-a="tocart">الفاتورة</button>${btn}</div>`; }
@@ -282,6 +282,7 @@ V.pos = () => { ctx = "pos"; const lab = S.mode === "gaming" ? "البوفيه (
 
 /* item pick → options by business */
 function pick(id){ const x = item(id); if (!x) return;
+  if (DEVC.includes(x.cat) && S.mode !== "pharmacy") return snModal(x);
   if (S.mode === "pharmacy" && x.st != null && x.st <= 0) return altModal(x);
   if (S.mode === "pharmacy" && x.s) { const sp = Math.ceil(x.p / x.s);
     return modal(mh(E(x.n)) + `<p class="muted" style="margin-top:-6px">${E(x.ex.generic || "")} · المخزون: ${stTxt(x)}</p><div class="opts">
@@ -293,7 +294,8 @@ function pick(id){ const x = item(id); if (!x) return;
 function sizes(x){ if (S.mode !== "cafe" && S.mode !== "gaming") return null; if (S.mode === "gaming") return null;
   if (/بيتزا/.test(x.n)) return [["صغير", -40], ["وسط", 0], ["كبير", 60]]; if (/سندوتش|ساندوتش/.test(x.n)) return [["عادي", 0], ["سوبر", 25]];
   if (/مشروبات ساخنة|باردة|عصائر|كوكتيل/.test(x.cat)) return [["صغير", 0], ["وسط", 10], ["كبير", 20]]; return null; }
-function addLine(x, name, price, per, vk){ const l = lines(); const key = x.id + "|" + name; const f = l.find(a => a.k === key && !a.sent);
+function addLine(x, name, price, per, vk, force){ const av = vk ? null : avail(x); if (!force && av != null && av < (per || 1) - 1e-9) return approve(overMsg(x, av), () => addLine(x, name, price, per, vk, true));
+  const l = lines(); const key = x.id + "|" + name; const f = l.find(a => a.k === key && !a.sent);
   if (f) f.q++; else l.push({ k: key, id: x.id, n: name, q: 1, p: price, c: Math.round(x.c * price / x.p), per: per, vk: vk || null });
   did("add"); save(); refresh(); toast("اتضاف: " + name); }
 function altModal(x){ const g = x.ex.generic; const alts = S.items.filter(a => a.id !== x.id && a.ex.generic && g && a.ex.generic === g && a.st > 0);
@@ -309,6 +311,16 @@ function varModal(x){ vSel = { id: x.id, s: vSel.id === x.id ? vSel.s : null, c:
   <button class="btn p w" data-a="vadd" ${vSel.s ? "" : "disabled"}>${vSel.s ? `ضيف ${E(vSel.s)} / ${E(vSel.c)}` : "اختر مقاسًا ولونًا"}</button>`); }
 
 /* payment */
+/* 1.26.2: what needs the manager — selling above the stock, a discount above the cashier's limit; devices need an IMEI */
+const MGR_PIN = "1234", DISC_MAX = 10, DEVC = ["موبايلات", "لابتوب", "كمبيوتر وشاشات", "شاشات", "ثلاجات وديب فريزر", "غسالات", "تكييفات", "بوتاجازات"];
+let pend = null;
+function approve(msg, then){ pend = then; modal(mh("موافقة المدير") + `<p class="muted" style="margin-top:-6px">${msg}</p><label>رمز المدير<input id="mpin" type="password" inputmode="numeric" autocomplete="off" placeholder="••••"></label><p class="note">في هذه التجربة رمز المدير هو 1234.</p><div class="mbtns"><button class="btn p" data-a="mok">موافقة</button><button class="btn" data-a="mback">رجوع</button></div>`); }
+function avail(x){ if (!x || x.st == null) return null; return x.st - lines().filter(l => l.id === x.id).reduce((a, l) => a + l.q * (l.per || 1), 0); }
+function availTxt(x, av){ return x.s ? Math.floor(av / x.s) + " علبة" + (av % x.s ? " + " + (av % x.s) + " شريط" : "") : fmt(Math.max(0, av)); }
+function overMsg(x, av){ return (av <= 0 ? `رصيد «${E(x.n)}» نفد.` : `الكمية المتاحة من «${E(x.n)}» ${availTxt(x, av)} فقط.`) + " البيع بأكثر من المتاح يجعل الرصيد بالسالب ويحتاج موافقة المدير."; }
+const luhn = d => { let s = 0; for (let k = 0; k < d.length; k++) { let n = +d[d.length - 1 - k]; if (k % 2) { n *= 2; if (n > 9) n -= 9; } s += n; } return s % 10 === 0; };
+let snFor = null;
+function snModal(x){ snFor = x.id; const im = x.cat === "موبايلات"; modal(mh(E(x.n)) + `<label>${im ? "رقم IMEI (15 رقمًا — اطلب *#06# على الهاتف)" : "الرقم التسلسلي (S/N)"}<input id="snv" inputmode="${im ? "numeric" : "text"}" autocomplete="off" dir="ltr"></label><p class="note">لكل جهاز رقمه، ويُطبع على الإيصال لضمان الجهاز.</p><div class="mbtns"><button class="btn p" data-a="snok">إضافة</button><button class="btn" data-a="close">رجوع</button></div>`); }
 let pay = null;
 function payModal(kind, extra){ // kind: pos | table | dev | clinic
   const l = kind === "clinic" ? [] : lines(); const s0 = kind === "clinic" ? extra.price : sub(l) + (extra && extra.time || 0);
@@ -327,19 +339,20 @@ function payModal(kind, extra){ // kind: pos | table | dev | clinic
    <div class="mrow big"><span>الباقي للزبون</span><span id="chg" class="ok">${fmt(Math.max(0, paid - tot))} ج</span></div>`
    : pay.m === "insta" ? `<p class="note">الزبون يحوّل على عنوان InstaPay الخاص بالمحل، والكاشير يكتب رقم العملية.</p><label>رقم العملية (اختياري)<input data-in="ref" placeholder="مثلًا 123456"></label>` : `<p class="note">ادفع بالماكينة وبعدين أكّد. البرنامج بيفصل فلوس البطاقة عن الكاش في الخزينة.</p>`}
   <div class="mbtns"><button class="btn p" data-a="confirm" id="cfm" ${pay.m === "cash" && paid < tot ? "disabled" : ""}>تأكيد الدفع${pay.m === "cash" ? "" : " — " + fmt(tot) + " ج"}</button><button class="btn" data-a="close">رجوع</button></div>`); }
-function confirmPay(){ const p = pay; if (!p) return; const kind = p.kind; let l, label = "", rx = null, pn = "";
+function confirmPay(){ const p = pay; if (!p) return;
+  if (p.disc > 0 && p.disc > p.s0 * DISC_MAX / 100 + 1e-9 && p.okd !== p.disc) return approve(`الخصم ${fmt(p.disc)} (${Math.round(p.disc / p.s0 * 1000) / 10}%) أكبر من المسموح للكاشير (${DISC_MAX}%).`, () => { p.okd = p.disc; pay = p; confirmPay(); }); const kind = p.kind; let l, label = "", rx = null, pn = "";
   if (kind === "clinic") { const pt = S.q.find(x => x.id === p.extra.pid); const sv = item(pt.svc); l = [{ n: sv.n, q: 1, p: sv.p, c: 0, id: sv.id }]; rx = pt; pn = pt.n; label = "مريض: " + pt.n; pt.stt = "done"; pt.ins = p.ins; }
   else { l = lines().slice(); if (p.extra && p.extra.time) l.unshift({ n: p.extra.timeN, q: 1, p: p.extra.time, c: 0 }); label = p.extra && p.extra.label || ""; }
   const cost = l.reduce((a, x) => a + x.q * (x.c || 0), 0);
   l.forEach(x => { const it = x.id && item(x.id); if (!it) return; it.sold += x.q; if (it.st == null) return;
-    if (it.v && x.vk) { it.v[x.vk] = Math.max(0, it.v[x.vk] - x.q); it.st -= x.q; } else it.st = Math.max(0, it.st - x.q * (x.per || 1)); });
-  const s = { no: ++S.seq, at: Date.now(), lines: l.map(x => ({ n: x.n, q: x.q, p: x.p })), sub: p.s0, disc: p.disc, ins: p.insAmt || 0, insN: (INS.find(i => i[0] === p.ins) || INS[0])[1], tot: p.tot, paid0: p.tot, pay: p.m, paid: p.m === "cash" ? p.paidV : p.tot, cost, label, rx: rx ? { dx: rx.dx || "", rx: rx.rx || [] } : null };
+    if (it.v && x.vk) { it.v[x.vk] = it.v[x.vk] - x.q; it.st -= x.q; } else it.st = it.st - x.q * (x.per || 1); });
+  const s = { no: ++S.seq, at: Date.now(), lines: l.map(x => ({ n: x.n, q: x.q, p: x.p, sn: x.sn || "" })), sub: p.s0, disc: p.disc, ins: p.insAmt || 0, insN: (INS.find(i => i[0] === p.ins) || INS[0])[1], tot: p.tot, paid0: p.tot, pay: p.m, paid: p.m === "cash" ? p.paidV : p.tot, cost, label, rx: rx ? { dx: rx.dx || "", rx: rx.rx || [] } : null };
   S.sales.push(s); S.last = { at: Date.now(), tot: s.tot + s.ins, prof: s.tot + s.ins - cost };
   if (kind === "pos") S.cart = []; if (kind === "table") delete S.tables[ctx.slice(2)]; if (kind === "dev") { S.dev.find(d => d.id === ctx.slice(2)).on = null; }
   if (p.disc) did("qty"); did("pay"); pay = null; save(); receipt(s); refresh(); renderHint(); }
 function receipt(s){ const d = new Date(s.at);
   modal(mh("الإيصال") + `<div class="paper"><h3>${E(S.shop)}</h3><div class="c">${E(S.an)}</div><div class="c">فاتورة ${s.no} · ${d.toLocaleDateString("en-GB")} ${hm(d)}</div>${s.label ? `<div class="c">${E(s.label)}</div>` : ""}<hr>
-  ${s.lines.map(x => `<div class="r"><span>${x.q > 1 ? x.q + " × " : ""}${E(x.n)}</span><span>${fmt(x.q * x.p)}</span></div>`).join("")}<hr>
+  ${s.lines.map(x => `<div class="r"><span>${x.q > 1 ? x.q + " × " : ""}${E(x.n)}${x.sn ? `<br><small>${x.sn.length === 15 && /^\d+$/.test(x.sn) ? "IMEI" : "S/N"}: <bdi dir="ltr">${E(x.sn)}</bdi></small>` : ""}</span><span>${fmt(x.q * x.p)}</span></div>`).join("")}<hr>
   <div class="r"><span>الإجمالي</span><span>${fmt(s.sub)}</span></div>${s.disc ? `<div class="r"><span>خصم</span><span>−${fmt(s.disc)}</span></div>` : ""}${s.ins ? `<div class="r"><span>على ${E(s.insN)}</span><span>−${fmt(s.ins)}</span></div>` : ""}
   <div class="r b"><span>${s.ins ? "يدفع المريض" : "المطلوب"}</span><span>${fmt(s.tot)} ج</span></div><div class="r"><span>${PAYN[s.pay]}</span><span>${fmt(s.paid)}</span></div>${s.pay === "cash" && s.paid > s.tot ? `<div class="r"><span>الباقي</span><span>${fmt(s.paid - s.tot)}</span></div>` : ""}
   ${s.rx && (s.rx.dx || s.rx.rx.length) ? `<hr><b>الروشتة</b>${s.rx.dx ? `<div>التشخيص: ${E(s.rx.dx)}</div>` : ""}${s.rx.rx.map(r => `<div>℞ ${E(r[0])} — ${E(r[1])}</div>`).join("")}` : ""}
@@ -462,13 +475,22 @@ const A = {
   vsel(v, el){ vSel.s = v; vSel.c = el.dataset.o; varModal(item(vSel.id)); },
   vadd(){ const x = item(vSel.id); const vk = vSel.s + "|" + vSel.c; const inCart = lines().filter(l => l.vk === vk && l.id === x.id).reduce((a, l) => a + l.q, 0);
     if (inCart >= x.v[vk]) { toast("لا يوجد أكثر من ذلك في المخزن"); return; } mclose(); addLine(x, `${x.n} — ${vSel.s} / ${vSel.c}`, x.p, 1, vk); vSel = {}; },
-  qty(v, el){ const l = lines(), i = +v, d = +el.dataset.d; if (!l[i]) return; l[i].q += d; if (l[i].q <= 0) l.splice(i, 1); else if (d > 0) did("qty"); save(); refresh(); if (ctx[0] === "d") bufModal(ctx.slice(2)); },
+  qty(v, el){ const l = lines(), i = +v, d = +el.dataset.d; if (!l[i]) return; if (d > 0 && l[i].sn) { const x = item(l[i].id); if (x) snModal(x); return; }
+    if (d > 0 && !l[i].vk) { const x = item(l[i].id), av = avail(x); if (av != null && av < (l[i].per || 1) - 1e-9 && !el.dataset.ok) return approve(overMsg(x, av), () => { l[i].q += d; did("qty"); save(); refresh(); }); }
+    l[i].q += d; if (l[i].q <= 0) l.splice(i, 1); else if (d > 0) did("qty"); save(); refresh(); if (ctx[0] === "d") bufModal(ctx.slice(2)); },
   clear(){ S.cart = []; save(); refresh(); },
   tocart(){ const c = $("cart"); if (c) c.scrollIntoView({ behavior: "smooth", block: "start" }); },
   pay(){ if (!S.cart.length) return; pay = null; payModal("pos"); },
   pm(v){ pay.m = v; payModal(pay.kind, pay.extra); },
   paidq(v){ pay.paid = +v; payModal(pay.kind, pay.extra); },
   confirm: confirmPay,
+  mback(){ mclose(); if (pay) payModal(pay.kind, pay.extra); },
+  mok(){ if (($("mpin").value || "").trim() !== MGR_PIN) { toast("رمز المدير غير صحيح"); return; } const f = pend; pend = null; mclose(); if (f) f(); },
+  snok(){ const x = item(snFor); if (!x) return; const im = x.cat === "موبايلات", d = ($("snv").value || "").replace(/\s+/g, "");
+    if (im && !/^\d{15}$/.test(d)) return toast("رقم IMEI يتكون من 15 رقمًا"); if (im && !luhn(d)) return toast("رقم IMEI غير صحيح — راجع الأرقام");
+    if (!im && d.length < 4) return toast("اكتب الرقم التسلسلي"); if (lines().some(l => l.sn === d) || S.sales.some(s => s.lines.some(l => l.sn === d))) return toast("هذا الرقم مسجّل من قبل");
+    const go = () => { lines().push({ k: x.id + "|sn|" + d, id: x.id, n: x.n, q: 1, p: x.p, c: x.c, per: 1, sn: d }); did("add"); save(); refresh(); toast("اتضاف: " + x.n); };
+    mclose(); const av = avail(x); if (av != null && av < 1 - 1e-9) return approve(overMsg(x, av), go); go(); },
   print(){ window.print(); }, print2(){ toast("في البرنامج: يُطبع التقرير على الطابعة أو يُرسل عبر واتساب"); },
   table(v){ ctx = "t:" + v; if (!S.tables[v]) { S.tables[v] = { lines: [], t0: Date.now() }; did("table"); } S.view = "table"; save(); closeMenu(); renderSide(); $("main").innerHTML = V.table(); window.scrollTo(0, 0); },
   kitchen, bill, paytbl(){ pay = null; payModal("table", { label: "طاولة " + ctx.slice(2) }); },
@@ -498,7 +520,7 @@ document.addEventListener("input", e => { const el = e.target, k = el.dataset &&
   if (k === "cc" || k === "dx") { rxDraft[k] = el.value; return; }
   if (k === "rxn" || k === "rxd") { rxDraft.rx[+el.dataset.i][k === "rxn" ? 0 : 1] = el.value; } });
 document.addEventListener("change", e => { const el = e.target; if (el.dataset && el.dataset.in === "ins") { pay.ins = el.value; pay.paid = null; payModal(pay.kind, pay.extra); }
-  if (el.dataset && el.dataset.in === "disc") { pay.paid = null; payModal(pay.kind, pay.extra); } });
+  if (el.dataset && el.dataset.in === "disc" && pay && !pend && document.body.contains(el)) { pay.paid = null; payModal(pay.kind, pay.extra); } });
 document.addEventListener("keydown", e => { if (e.key === "Escape") mclose(); });
 
 /* ---------- boot ---------- */
@@ -506,6 +528,7 @@ const qs = new URLSearchParams(location.search), qa = (qs.get("a") || "").trim()
 S = load();
 if (qa && (!S || S.an !== qa)) { const m = LIB.find(p => p.k === qa); S = newState(qsh, m ? m.n : qa); save(); history.replaceState(null, "", location.pathname); }
 if (S) { if (S.view === "table") S.view = "tables"; shell(); } else startScreen({ s: qsh });
+if (/[?&]test=1/.test(location.search)) window.__demo = { S: () => S, pay: () => pay, pick, lines, item, payModal, stTxt, addLine, mclose };  // automated checks only
 })();
 </script><!--lang--><style>.lsw-bar{display:flex;justify-content:center;padding:8px 0 6px;background:var(--bg,transparent)}.lsw{display:flex;width:max-content;border-radius:999px;overflow:hidden;background:var(--card,#fff);box-shadow:0 2px 10px rgba(0,0,0,.18),inset 0 0 0 1px var(--line,#ccc);font:700 13px/1 system-ui,sans-serif}
 .lsw a{padding:9px 14px;color:var(--ink,#123);text-decoration:none;cursor:pointer}.lsw a.on{background:var(--brand,#17698F);color:#fff}</style>
