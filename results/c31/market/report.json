@@ -1,0 +1,345 @@
+{
+ "runs": [
+  {
+   "run": 1,
+   "activity": "سوبر ماركت",
+   "business": "market",
+   "phone": false,
+   "secs": 76,
+   "steps": [
+    "wizard: samples on",
+    "✔ أول تشغيل (معالج التجربة) (3.8s)",
+    "pages in the menu: 31",
+    "✔ كل الصفحات (3.2s)",
+    "✔ إضافة منتجات بيد المالك (1.2s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.7s)",
+    "till: return refused with a wrong password, approved with the owner's",
+    "till: forged return refused by the server",
+    "till: blind close, float 0.00 cash sales 2924.00 expected 2924.0 (server 2924) counted 250",
+    "✔ الكاشير والبيع (40.0s)",
+    "purchase: 4 lines, 377.25, credit",
+    "✔ فاتورة مشتريات (0.7s)",
+    "dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.",
+    "stocktake: -1 → 2",
+    "✔ الجرد والتسوية (0.5s)",
+    "returns: expired 1 × 6",
+    "✔ مرتجع مشتريات / هالك (0.4s)",
+    "day close: 2231.0 (7 orders)",
+    "✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.4s)",
+    "orders in the books: 7",
+    "✔ الحسابات متوازنة (0.0s)",
+    "✔ النماذج (16.0s)"
+   ],
+   "slowest": [
+    [
+     "setup",
+     1.681710958480835
+    ],
+    [
+     "/ (أول تشغيل)",
+     0.9689385890960693
+    ],
+    [
+     "/ui/shop/settings/",
+     0.14594459533691406
+    ],
+    [
+     "/ui/shop/branches/",
+     0.13029789924621582
+    ],
+    [
+     "/ui/shop/items/",
+     0.10726499557495117
+    ]
+   ]
+  },
+  {
+   "run": 2,
+   "activity": "سوبر ماركت",
+   "business": "market",
+   "phone": false,
+   "secs": 72,
+   "steps": [
+    "wizard: samples on",
+    "✔ أول تشغيل (معالج التجربة) (3.1s)",
+    "pages in the menu: 31",
+    "✔ كل الصفحات (3.7s)",
+    "✔ إضافة منتجات بيد المالك (1.3s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.5s)",
+    "till: return refused with a wrong password, approved with the owner's",
+    "till: forged return refused by the server",
+    "till: blind close, float 0.00 cash sales 663.00 expected 1163.0 (server 1163) counted 1000",
+    "✔ الكاشير والبيع (41.5s)",
+    "purchase: 2 lines, 17.25, owner",
+    "✔ فاتورة مشتريات (0.6s)",
+    "dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.",
+    "stocktake: -2 → 5",
+    "✔ الجرد والتسوية (0.5s)",
+    "returns: expired 1 × 8",
+    "✔ مرتجع مشتريات / هالك (0.5s)",
+    "day close: 1276.0 (8 orders)",
+    "✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.3s)",
+    "orders in the books: 8",
+    "✔ الحسابات متوازنة (0.0s)",
+    "✔ النماذج (11.7s)"
+   ],
+   "slowest": [
+    [
+     "setup",
+     1.5831446647644043
+    ],
+    [
+     "/ui/shop/connect/",
+     0.7781839370727539
+    ],
+    [
+     "/ (أول تشغيل)",
+     0.4609074592590332
+    ],
+    [
+     "الأصناف",
+     0.1542360782623291
+    ],
+    [
+     "/ui/shop/settings/",
+     0.1256120204925537
+    ]
+   ]
+  },
+  {
+   "run": 3,
+   "activity": "بقالة وتموين",
+   "business": "market",
+   "phone": true,
+   "secs": 66,
+   "steps": [
+    "wizard: samples on",
+    "✔ أول تشغيل (معالج التجربة) (3.1s)",
+    "pages in the menu: 31",
+    "✔ كل الصفحات (3.5s)",
+    "✔ إضافة منتجات بيد المالك (1.2s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.5s)",
+    "till: return refused with a wrong password, approved with the owner's",
+    "till: forged return refused by the server",
+    "till: blind close, float 200.00 cash sales 1510.00 expected 1710.0 (server 1710) counted 1000",
+    "✔ الكاشير والبيع (34.6s)",
+    "purchase: 4 lines, 38.00, cash",
+    "✔ فاتورة مشتريات (0.7s)",
+    "dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.",
+    "stocktake: 0 → 7",
+    "✔ الجرد والتسوية (0.5s)",
+    "returns: expired 1 × 7",
+    "✔ مرتجع مشتريات / هالك (0.4s)",
+    "day close: 1510.0 (5 orders)",
+    "✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.4s)",
+    "orders in the books: 5",
+    "✔ الحسابات متوازنة (0.0s)",
+    "✔ النماذج (13.2s)"
+   ],
+   "slowest": [
+    [
+     "setup",
+     1.572537899017334
+    ],
+    [
+     "/ui/shop/connect/",
+     0.5641899108886719
+    ],
+    [
+     "/ (أول تشغيل)",
+     0.4719104766845703
+    ],
+    [
+     "/ui/shop/settings/",
+     0.11537337303161621
+    ],
+    [
+     "/ui/shop/count/",
+     0.10548043251037598
+    ]
+   ]
+  },
+  {
+   "run": 4,
+   "activity": "سوبر ماركت",
+   "business": "market",
+   "phone": false,
+   "secs": 70,
+   "steps": [
+    "wizard: samples on",
+    "✔ أول تشغيل (معالج التجربة) (4.8s)",
+    "pages in the menu: 31",
+    "✔ كل الصفحات (3.7s)",
+    "✔ إضافة منتجات بيد المالك (1.2s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.5s)",
+    "till: return refused with a wrong password, approved with the owner's",
+    "till: forged return refused by the server",
+    "till: blind close, float 0.00 cash sales 1313.00 expected 1513.0 (server 1513) counted 250",
+    "✔ الكاشير والبيع (39.2s)",
+    "purchase: 4 lines, 225.00, credit",
+    "✔ فاتورة مشتريات (0.7s)",
+    "dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.",
+    "stocktake: -2 → 0",
+    "✔ الجرد والتسوية (0.5s)",
+    "returns: expired 1 × 10",
+    "✔ مرتجع مشتريات / هالك (0.4s)",
+    "day close: 878.0 (7 orders)",
+    "✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.3s)",
+    "orders in the books: 7",
+    "✔ الحسابات متوازنة (0.0s)",
+    "✔ النماذج (10.4s)"
+   ],
+   "slowest": [
+    [
+     "setup",
+     3.162872552871704
+    ],
+    [
+     "/ui/shop/connect/",
+     0.535729169845581
+    ],
+    [
+     "/ (أول تشغيل)",
+     0.4899780750274658
+    ],
+    [
+     "/ui/shop/sales/",
+     0.1419963836669922
+    ],
+    [
+     "/ui/shop/settings/",
+     0.12181425094604492
+    ]
+   ]
+  },
+  {
+   "run": 5,
+   "activity": "بقالة وتموين",
+   "business": "market",
+   "phone": false,
+   "secs": 71,
+   "steps": [
+    "wizard: samples on",
+    "✔ أول تشغيل (معالج التجربة) (3.1s)",
+    "pages in the menu: 31",
+    "✔ كل الصفحات (3.5s)",
+    "✔ إضافة منتجات بيد المالك (1.2s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.5s)",
+    "till: return refused with a wrong password, approved with the owner's",
+    "till: forged return refused by the server",
+    "till: blind close, float 0.00 cash sales 1406.00 expected 1906.0 (server 1906) counted 250",
+    "✔ الكاشير والبيع (40.4s)",
+    "purchase: 3 lines, 212.00, owner",
+    "✔ فاتورة مشتريات (0.7s)",
+    "dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.",
+    "stocktake: -1 → 6",
+    "✔ الجرد والتسوية (0.5s)",
+    "returns: preturn 1 × 2",
+    "✔ مرتجع مشتريات / هالك (0.5s)",
+    "day close: 1459.0 (7 orders)",
+    "✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.4s)",
+    "orders in the books: 7",
+    "✔ الحسابات متوازنة (0.0s)",
+    "✔ النماذج (11.8s)"
+   ],
+   "slowest": [
+    [
+     "setup",
+     1.594778060913086
+    ],
+    [
+     "/ui/shop/connect/",
+     0.4978806972503662
+    ],
+    [
+     "/ (أول تشغيل)",
+     0.47751545906066895
+    ],
+    [
+     "/ui/shop/settings/",
+     0.12013626098632812
+    ],
+    [
+     "/ui/shop/branches/",
+     0.1085364818572998
+    ]
+   ]
+  },
+  {
+   "run": 6,
+   "activity": "بقالة وتموين",
+   "business": "market",
+   "phone": true,
+   "secs": 75,
+   "steps": [
+    "wizard: samples on",
+    "✔ أول تشغيل (معالج التجربة) (3.2s)",
+    "pages in the menu: 31",
+    "✔ كل الصفحات (3.5s)",
+    "✔ إضافة منتجات بيد المالك (1.2s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.5s)",
+    "till: return refused with a wrong password, approved with the owner's",
+    "till: forged return refused by the server",
+    "till: blind close, float 0.00 cash sales 2479.00 expected 2679.0 (server 2679) counted 1000",
+    "✔ الكاشير والبيع (45.0s)",
+    "purchase: 3 lines, 252.00, owner",
+    "✔ فاتورة مشتريات (0.7s)",
+    "dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.",
+    "stocktake: -1 → 1",
+    "✔ الجرد والتسوية (0.5s)",
+    "returns: preturn 1 × 5",
+    "✔ مرتجع مشتريات / هالك (0.4s)",
+    "day close: 3108.0 (9 orders)",
+    "✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.3s)",
+    "orders in the books: 9",
+    "✔ الحسابات متوازنة (0.0s)",
+    "✔ النماذج (11.5s)"
+   ],
+   "slowest": [
+    [
+     "setup",
+     1.6467316150665283
+    ],
+    [
+     "/ui/shop/connect/",
+     0.49812984466552734
+    ],
+    [
+     "/ (أول تشغيل)",
+     0.4606802463531494
+    ],
+    [
+     "/ui/shop/settings/",
+     0.13830804824829102
+    ],
+    [
+     "الرئيسية",
+     0.12558579444885254
+    ]
+   ]
+  }
+ ],
+ "issues": [
+  {
+   "kind": "ux-popup",
+   "where": "الكاشير",
+   "msg": "نافذة «أصناف وصلت لحد الطلب» تظهر بعد البيع وتوقف الكاشير حتى يضغط «تمام»",
+   "sev": "low",
+   "runs": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "shot": ""
+  }
+ ]
+}
