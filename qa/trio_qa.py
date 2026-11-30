@@ -415,6 +415,9 @@ class Run:
 
     def till(self):
         p = self.page
+        if self.act[1] == "clinic":  # 1.26: a clinic checks out at the reception (/ui/clinic/), it has no till
+            self.steps.append("till: none in a clinic (reception checkout)")
+            return
         self.goto(p, "/pos/", "الكاشير")
         self.pair(p)
         p.wait_for_timeout(2500)
@@ -848,7 +851,7 @@ class Run:
             self.I.add("purchase", "فاتورة مشتريات", f"الإجمالي على الشاشة {grand} والصحيح {total:.2f}", self.n, p, "medium")
         last = self.q1("SELECT MAX(id) FROM inventory_stockmove") or 0
         with p.expect_navigation(timeout=30000):
-            p.click("#pf .actions button:not([type=button])")
+            p.click("#pf .actions button:not([type=button])", timeout=60000, no_wait_after=True)
         self.page_checks(p, "فاتورة مشتريات ← حفظ")
         errs = self.errors_on(p)
         if "/purchases/new" in p.url or errs:
@@ -857,7 +860,7 @@ class Run:
                 p.locator("#pf .paysel label").filter(has=p.locator("input[value=credit]")).click()
                 pay = "credit"
                 with p.expect_navigation(timeout=30000) as nav:
-                    p.click("#pf .actions button:not([type=button])")
+                    p.click("#pf .actions button:not([type=button])", timeout=60000, no_wait_after=True)
                 errs = self.errors_on(p)
                 st = nav.value.status if nav.value else "?"
                 if "/purchases/new" in p.url and not errs:
