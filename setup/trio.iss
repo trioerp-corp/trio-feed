@@ -40,25 +40,34 @@ VersionInfoProductName=Trio
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern
-ShowLanguageDialog=auto
+ShowLanguageDialog=yes
 CloseApplications=yes
 RestartApplications=no
 
 [Languages]
 Name: "ar"; MessagesFile: "compiler:Languages\Arabic.isl"
 Name: "en"; MessagesFile: "compiler:Default.isl"
+Name: "fr"; MessagesFile: "compiler:Languages\French.isl"
 
 [CustomMessages]
-ar.DelData=هل تريد مسح بيانات المحل أيضًا (المبيعات والأصناف والحسابات في C:\Trio\data)؟%n%nاختر «لا» للاحتفاظ بها (ينفع ترجع تسطّب البرنامج وتلاقيها زي ما هي).
-en.DelData=Also delete the shop data (sales, items, accounts in C:\Trio\data)?%n%nChoose «No» to keep it (a new install finds it as it is).
+ar.DelData=هل تريد حذف بيانات المنشأة أيضًا (المبيعات والأصناف والحسابات في C:\Trio\data)؟%n%nاختر «لا» للاحتفاظ بها، فتجدها كما هي إذا ثبّت البرنامج من جديد.
+en.DelData=Also delete the business data (sales, items, accounts in C:\Trio\data)?%n%nChoose «No» to keep it (a new install finds it as it is).
 ar.Cashier=Trio Cashier
 en.Cashier=Trio Cashier
 ar.StopTrio=إيقاف Trio
 en.StopTrio=Stop Trio
-ar.WebView=بنجهّز Microsoft Edge WebView2 ...
+ar.WebView=جارٍ تثبيت Microsoft Edge WebView2 ...
 en.WebView=Installing Microsoft Edge WebView2 ...
-ar.Launch=شغّل Trio
+ar.Launch=تشغيل Trio
 en.Launch=Start Trio
+fr.DelData=Supprimer aussi les données de l’établissement (ventes, articles, comptes dans C:\Trio\data) ?%n%nChoisissez « Non » pour les conserver : une nouvelle installation les retrouvera telles quelles.
+fr.Cashier=Trio Cashier
+fr.StopTrio=Arrêter Trio
+fr.WebView=Installation de Microsoft Edge WebView2 ...
+fr.Launch=Lancer Trio
+ar.LangNote=لغة البرنامج هي لغة التثبيت التي اخترتها، ولا تتغير بعد ذلك.
+en.LangNote=The program will use the language you chose for this installation; it does not change later.
+fr.LangNote=Le programme utilisera la langue choisie pour cette installation ; elle ne change pas ensuite.
 
 [Dirs]
 Name: "{app}"; Permissions: users-modify
@@ -118,6 +127,14 @@ begin
       '', SW_HIDE, ewWaitUntilTerminated, rc);
   end;
   Exec('taskkill.exe', '/F /IM TrioWindow.exe', '', SW_HIDE, ewWaitUntilTerminated, rc);
+end;
+
+// the program's language = the language chosen for this installation (the program reads install_lang.txt once;
+// a copy already in use keeps the language it was set up in)
+procedure CurStepChanged(CurStep: TSetupStep);
+begin
+  if CurStep = ssPostInstall then
+    SaveStringToFile(ExpandConstant('{app}\install_lang.txt'), ActiveLanguage(), False);
 end;
 
 function PrepareToInstall(var NeedsRestart: Boolean): String;
