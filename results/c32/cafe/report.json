@@ -1,0 +1,336 @@
+{
+ "runs": [
+  {
+   "run": 1,
+   "activity": "كافيه",
+   "business": "cafe",
+   "phone": false,
+   "secs": 86,
+   "steps": [
+    "wizard: samples on",
+    "✔ أول تشغيل (معالج التجربة) (3.3s)",
+    "pages in the menu: 30",
+    "✔ كل الصفحات (2.5s)",
+    "✔ إضافة منتجات بيد المالك (0.9s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.5s)",
+    "till: return refused with a wrong password, approved with the owner's",
+    "till: forged return refused by the server",
+    "till: blind close, float 0.00 cash sales 986.00 expected 986.0 (server 986) counted 1000",
+    "✔ الكاشير والبيع (45.3s)",
+    "✔ الترابيزات (13.7s)",
+    "purchase: 1 lines, 50.00, split",
+    "✔ فاتورة مشتريات (0.5s)",
+    "dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.",
+    "stocktake: -3 → 0",
+    "✔ الجرد والتسوية (0.4s)",
+    "returns: nothing in stock — skipped (the till already sells a return)",
+    "✔ مرتجع مشتريات / هالك (0.0s)",
+    "day close: 1587.0 (9 orders)",
+    "✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.3s)",
+    "orders in the books: 9",
+    "✔ الحسابات متوازنة (0.0s)",
+    "✔ النماذج (11.0s)"
+   ],
+   "slowest": [
+    [
+     "setup",
+     1.2670049667358398
+    ],
+    [
+     "/ (أول تشغيل)",
+     0.8645570278167725
+    ],
+    [
+     "/ui/shop/settings/",
+     0.10569548606872559
+    ],
+    [
+     "/ui/shop/items/",
+     0.10495400428771973
+    ],
+    [
+     "/ui/shop/branches/",
+     0.10107612609863281
+    ]
+   ]
+  },
+  {
+   "run": 2,
+   "activity": "محل عصير",
+   "business": "cafe",
+   "phone": false,
+   "secs": 79,
+   "steps": [
+    "wizard: samples off",
+    "✔ أول تشغيل (معالج التجربة) (2.5s)",
+    "pages in the menu: 30",
+    "✔ كل الصفحات (2.4s)",
+    "✔ إضافة منتجات بيد المالك (0.8s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.4s)",
+    "till: return refused with a wrong password, approved with the owner's",
+    "till: forged return refused by the server",
+    "till: blind close, float 200.00 cash sales 803.00 expected 1003.0 (server 1003) counted 1000",
+    "✔ الكاشير والبيع (38.3s)",
+    "✔ الترابيزات (13.7s)",
+    "purchase: 1 lines, 12.00, credit",
+    "✔ فاتورة مشتريات (0.5s)",
+    "dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.",
+    "stocktake: 3 → 6",
+    "✔ الجرد والتسوية (0.4s)",
+    "returns: preturn 1 × 7",
+    "✔ مرتجع مشتريات / هالك (0.3s)",
+    "day close: 1044.0 (7 orders)",
+    "✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.2s)",
+    "orders in the books: 7",
+    "✔ الحسابات متوازنة (0.0s)",
+    "✔ النماذج (13.7s)"
+   ],
+   "slowest": [
+    [
+     "setup",
+     1.123633861541748
+    ],
+    [
+     "/ (أول تشغيل)",
+     0.3398878574371338
+    ],
+    [
+     "/ui/shop/settings/",
+     0.09378314018249512
+    ],
+    [
+     "/ui/shop/branches/",
+     0.08550906181335449
+    ],
+    [
+     "/ui/tax/",
+     0.08144259452819824
+    ]
+   ]
+  },
+  {
+   "run": 3,
+   "activity": "محل عصير",
+   "business": "cafe",
+   "phone": true,
+   "secs": 84,
+   "steps": [
+    "wizard: samples off",
+    "✔ أول تشغيل (معالج التجربة) (2.5s)",
+    "pages in the menu: 30",
+    "✔ كل الصفحات (3.0s)",
+    "✔ إضافة منتجات بيد المالك (0.8s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.4s)",
+    "till: return refused with a wrong password, approved with the owner's",
+    "till: forged return refused by the server",
+    "till: blind close, float 0.00 cash sales 1131.00 expected 1631.0 (server 1631) counted 0",
+    "✔ الكاشير والبيع (44.2s)",
+    "✔ الترابيزات (14.7s)",
+    "purchase: 1 lines, 12.00, credit",
+    "✔ فاتورة مشتريات (0.5s)",
+    "dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.",
+    "stocktake: 3 → 1",
+    "✔ الجرد والتسوية (0.4s)",
+    "returns: preturn 1 × 7",
+    "✔ مرتجع مشتريات / هالك (0.3s)",
+    "day close: 1648.0 (8 orders)",
+    "✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.2s)",
+    "orders in the books: 8",
+    "✔ الحسابات متوازنة (0.0s)",
+    "✔ النماذج (11.2s)"
+   ],
+   "slowest": [
+    [
+     "setup",
+     1.0828948020935059
+    ],
+    [
+     "/ui/shop/connect/",
+     0.7874386310577393
+    ],
+    [
+     "/ (أول تشغيل)",
+     0.35456132888793945
+    ],
+    [
+     "فاتورة مشتريات",
+     0.09624481201171875
+    ],
+    [
+     "/ui/shop/settings/",
+     0.08464193344116211
+    ]
+   ]
+  },
+  {
+   "run": 4,
+   "activity": "محل عصير",
+   "business": "cafe",
+   "phone": false,
+   "secs": 79,
+   "steps": [
+    "wizard: samples on",
+    "✔ أول تشغيل (معالج التجربة) (2.5s)",
+    "pages in the menu: 30",
+    "✔ كل الصفحات (2.8s)",
+    "✔ إضافة منتجات بيد المالك (0.8s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.4s)",
+    "till: return refused with a wrong password, approved with the owner's",
+    "till: forged return refused by the server",
+    "till: blind close, float 200.00 cash sales 551.00 expected 751.0 (server 751) counted 0",
+    "✔ الكاشير والبيع (38.1s)",
+    "✔ الترابيزات (14.1s)",
+    "purchase: 1 lines, 12.00, split",
+    "✔ فاتورة مشتريات (0.5s)",
+    "dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.",
+    "stocktake: 3 → 10",
+    "✔ الجرد والتسوية (0.4s)",
+    "returns: preturn 1 × 13",
+    "✔ مرتجع مشتريات / هالك (0.4s)",
+    "day close: 621.0 (6 orders)",
+    "✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.3s)",
+    "orders in the books: 6",
+    "✔ الحسابات متوازنة (0.0s)",
+    "✔ النماذج (12.1s)"
+   ],
+   "slowest": [
+    [
+     "setup",
+     1.1337711811065674
+    ],
+    [
+     "/ui/shop/connect/",
+     0.5111935138702393
+    ],
+    [
+     "/ (أول تشغيل)",
+     0.3513503074645996
+    ],
+    [
+     "/ui/shop/settings/",
+     0.12177276611328125
+    ],
+    [
+     "/ui/shop/items/",
+     0.09581136703491211
+    ]
+   ]
+  },
+  {
+   "run": 5,
+   "activity": "كافيه",
+   "business": "cafe",
+   "phone": false,
+   "secs": 91,
+   "steps": [
+    "wizard: samples off",
+    "✔ أول تشغيل (معالج التجربة) (2.9s)",
+    "pages in the menu: 30",
+    "✔ كل الصفحات (3.1s)",
+    "✔ إضافة منتجات بيد المالك (0.9s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.6s)",
+    "till: cash refund above the drawer refused — refunded by card",
+    "till: return refused with a wrong password, approved with the owner's",
+    "till: forged return refused by the server",
+    "till: blind close, float 0.00 cash sales 656.00 expected 856.0 (server 856) counted 250",
+    "✔ الكاشير والبيع (45.1s)",
+    "✔ الترابيزات (17.3s)",
+    "purchase: 1 lines, 12.00, credit",
+    "✔ فاتورة مشتريات (0.7s)",
+    "dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.",
+    "stocktake: 3 → 1",
+    "✔ الجرد والتسوية (0.4s)",
+    "returns: preturn 1 × 7",
+    "✔ مرتجع مشتريات / هالك (0.3s)",
+    "day close: 1021.0 (8 orders)",
+    "✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.2s)",
+    "orders in the books: 8",
+    "✔ الحسابات متوازنة (0.0s)",
+    "✔ النماذج (12.8s)"
+   ],
+   "slowest": [
+    [
+     "setup",
+     1.254878044128418
+    ],
+    [
+     "/ui/shop/connect/",
+     0.662384033203125
+    ],
+    [
+     "/ (أول تشغيل)",
+     0.6151256561279297
+    ],
+    [
+     "/ui/shop/settings/",
+     0.12636971473693848
+    ],
+    [
+     "/ui/shop/items/",
+     0.1040334701538086
+    ]
+   ]
+  },
+  {
+   "run": 6,
+   "activity": "محل عصير",
+   "business": "cafe",
+   "phone": true,
+   "secs": 85,
+   "steps": [
+    "wizard: samples on",
+    "✔ أول تشغيل (معالج التجربة) (2.5s)",
+    "pages in the menu: 30",
+    "✔ كل الصفحات (2.7s)",
+    "✔ إضافة منتجات بيد المالك (0.9s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.4s)",
+    "till: return refused with a wrong password, approved with the owner's",
+    "till: forged return refused by the server",
+    "till: blind close, float 0.00 cash sales 463.00 expected 463.0 (server 463) counted 100",
+    "✔ الكاشير والبيع (44.4s)",
+    "✔ الترابيزات (14.7s)",
+    "purchase: 1 lines, 12.00, cash",
+    "✔ فاتورة مشتريات (0.5s)",
+    "dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.",
+    "stocktake: 3 → 6",
+    "✔ الجرد والتسوية (0.4s)",
+    "returns: preturn 1 × 13",
+    "✔ مرتجع مشتريات / هالك (0.3s)",
+    "day close: 1361.0 (9 orders)",
+    "✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.2s)",
+    "orders in the books: 9",
+    "✔ الحسابات متوازنة (0.0s)",
+    "✔ النماذج (11.2s)"
+   ],
+   "slowest": [
+    [
+     "setup",
+     1.1024725437164307
+    ],
+    [
+     "/ui/shop/connect/",
+     0.5178670883178711
+    ],
+    [
+     "/ (أول تشغيل)",
+     0.36071109771728516
+    ],
+    [
+     "فاتورة مشتريات",
+     0.0927119255065918
+    ],
+    [
+     "/ui/shop/count/",
+     0.08052682876586914
+    ]
+   ]
+  }
+ ],
+ "issues": []
+}
