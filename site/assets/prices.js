@@ -3,8 +3,13 @@
    Country: ALWAYS the Worker's GET /geo (Cloudflare country of the visitor) — no picker, no stored override.
    /geo failed → one retry → USD ("other country") prices, never Egypt's.
    Fills [data-p="year|branch|visit|custom"], [data-cname] and [data-egp]; fires «trio:price» so the order form rebuilds.
-   The card payment is still priced by the Worker from the real country — the page never decides what is charged. */
+   The card payment is still priced by the Worker from the real country — the page never decides what is charged.
+   Egypt (11/2026): no fixed price list — the pages show two packages (Offline / Online) when <html data-mkt="eg">;
+   every other country gets data-mkt="intl" and its prices below. */
 (function () {
+  // ONLINE CARD PAYMENT (Paymob) — paused for everyone; all orders go by WhatsApp.
+  // Set to true to show «ادفع بالبطاقة الآن» again (other countries only: Egypt has no fixed basket price).
+  var PAY_ONLINE = false;
   var AR = ["en", "fr"].indexOf(document.documentElement.lang) < 0, FR = document.documentElement.lang === "fr";
   var FRN = { EG: "Égypte", SA: "Arabie saoudite", AE: "Émirats arabes unis", QA: "Qatar", KW: "Koweït", BH: "Bahreïn", OM: "Oman", JO: "Jordanie",
     IQ: "Irak", MA: "Maroc", DZ: "Algérie", TN: "Tunisie", LY: "Libye", LB: "Liban", SY: "Syrie", PS: "Palestine", YE: "Yémen", SD: "Soudan",
@@ -21,7 +26,7 @@
   var src = (document.currentScript && document.currentScript.src) || "assets/prices.js";
   var T = null;
   var P = window.TrioPrice = {
-    country: "", m: null, ready: false,
+    country: "", m: null, ready: false, PAY_ONLINE: PAY_ONLINE,
     p: { year: 0, branch: 0, visit: 0, custom: 0 },
     money: function (n) {
       var m = P.m, s = m ? m[AR ? "ar" : "en"] : "$", v = Number(n || 0).toLocaleString("en-US");
@@ -37,6 +42,7 @@
   function set(cc) {
     cc = /^[A-Z]{2}$/.test(String(cc || "").toUpperCase()) ? String(cc).toUpperCase() : "ZZ";
     P.country = cc;
+    document.documentElement.setAttribute("data-mkt", cc === "EG" ? "eg" : "intl");
     P.m = T.markets[(T.countries[cc] || [0, 0, "USD"])[2]] || T.markets.USD;
     P.p = { year: P.m.year, branch: P.m.branch, visit: P.m.visit || 0, custom: P.m.custom };
     paint();
