@@ -1,0 +1,735 @@
+{
+ "runs": [
+  {
+   "run": 1,
+   "activity": "صيدلية",
+   "business": "retail",
+   "phone": false,
+   "secs": 66,
+   "steps": [
+    "wizard: samples on",
+    "✔ أول تشغيل (معالج التجربة) (3.6s)",
+    "pages in the menu: 32",
+    "✔ كل الصفحات (3.3s)",
+    "✔ إضافة منتجات بيد المالك (1.1s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.6s)",
+    "till: every item is out of stock — a purchase invoice first",
+    "purchase: cash refused (رصيد الخزينة (درج الكاشير) الآن 0.00 ولا يكفي لدفع 174.75 — اختر «من المالك (من ) — on credit",
+    "purchase: 3 lines, 349.50, credit",
+    "till: return refused with a wrong password, approved with the owner's",
+    "till: forged return refused by the server",
+    "till: blind close, float 0.00 cash sales 1932.00 expected 1932.0 (server 1932) counted 100",
+    "✔ الكاشير والبيع (36.2s)",
+    "purchase: 4 lines, 387.00, credit",
+    "✔ فاتورة مشتريات (0.6s)",
+    "dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.",
+    "stocktake: 12 → 10",
+    "✔ الجرد والتسوية (0.5s)",
+    "returns: preturn 1 × 5",
+    "✔ مرتجع مشتريات / هالك (0.4s)",
+    "day close: 1009.0 (5 orders)",
+    "✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.4s)",
+    "orders in the books: 5",
+    "✔ الحسابات متوازنة (0.0s)",
+    "✔ النماذج (10.6s)"
+   ],
+   "slowest": [
+    [
+     "setup",
+     1.5908927917480469
+    ],
+    [
+     "/ (أول تشغيل)",
+     0.9014749526977539
+    ],
+    [
+     "/ui/shop/pharmacy/",
+     0.1871509552001953
+    ],
+    [
+     "/ui/shop/settings/",
+     0.1334679126739502
+    ],
+    [
+     "/ui/shop/branches/",
+     0.12249398231506348
+    ]
+   ]
+  },
+  {
+   "run": 2,
+   "activity": "صيدلية",
+   "business": "retail",
+   "phone": false,
+   "secs": 57,
+   "steps": [
+    "wizard: samples on",
+    "✔ أول تشغيل (معالج التجربة) (3.1s)",
+    "pages in the menu: 32",
+    "✔ كل الصفحات (3.5s)",
+    "✔ إضافة منتجات بيد المالك (1.3s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.7s)",
+    "till: every item is out of stock — a purchase invoice first",
+    "✖ الكاشير والبيع: Page.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator(\"#pf .actions button:not([type=button])\")\n  -     - locator resolved to <button>حفظ الفاتورة</button>\n  -   - attempting click action\n  -     - waiting for element to be visible, enabled and stable\n  -     - element is visible, enabled and stable\n  -     - scrolling into view if needed\n  -     - done scrolling\n  -     - performing click action\n  -     - click action done\n  -     - waiting for scheduled navigations to finish\n",
+    "purchase: 3 lines, 1285.00, credit",
+    "✔ فاتورة مشتريات (0.6s)",
+    "dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.",
+    "stocktake: 2 → 1",
+    "✔ الجرد والتسوية (0.5s)",
+    "returns: preturn 1 × 6",
+    "✔ مرتجع مشتريات / هالك (0.4s)",
+    "day close: 0.0 (0 orders)",
+    "✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.4s)",
+    "orders in the books: 0",
+    "✔ الحسابات متوازنة (0.0s)",
+    "✔ النماذج (16.3s)"
+   ],
+   "slowest": [
+    [
+     "setup",
+     1.5299975872039795
+    ],
+    [
+     "/ (أول تشغيل)",
+     0.4635453224182129
+    ],
+    [
+     "/ui/shop/pharmacy/",
+     0.18280625343322754
+    ],
+    [
+     "/ui/shop/settings/",
+     0.16619348526000977
+    ],
+    [
+     "قيمة المخزون",
+     0.1639866828918457
+    ]
+   ]
+  },
+  {
+   "run": 3,
+   "activity": "صيدلية",
+   "business": "retail",
+   "phone": true,
+   "secs": 72,
+   "steps": [
+    "wizard: samples off",
+    "✔ أول تشغيل (معالج التجربة) (5.5s)",
+    "pages in the menu: 32",
+    "✔ كل الصفحات (4.5s)",
+    "✔ إضافة منتجات بيد المالك (4.3s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (1.5s)",
+    "till: every item is out of stock — a purchase invoice first",
+    "purchase: cash refused (رصيد الخزينة (درج الكاشير) الآن 0.00 ولا يكفي لدفع 34.25 — اختر «من المالك (من ج) — on credit",
+    "purchase: 3 lines, 34.25, credit",
+    "till: cash refund above the drawer refused — refunded by card",
+    "till: return refused with a wrong password, approved with the owner's",
+    "till: forged return refused by the server",
+    "till: blind close, float 500.00 cash sales 393.00 expected 893.0 (server 893) counted 1000",
+    "✔ الكاشير والبيع (35.2s)",
+    "purchase: 3 lines, 200.00, credit",
+    "✔ فاتورة مشتريات (0.6s)",
+    "dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.",
+    "stocktake: 4 → 2",
+    "✔ الجرد والتسوية (0.5s)",
+    "returns: expired 1 × 4",
+    "✔ مرتجع مشتريات / هالك (0.4s)",
+    "day close: 786.0 (4 orders)",
+    "✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.3s)",
+    "orders in the books: 4",
+    "✔ الحسابات متوازنة (0.0s)",
+    "✔ النماذج (10.1s)"
+   ],
+   "slowest": [
+    [
+     "setup",
+     3.8331198692321777
+    ],
+    [
+     "/ (أول تشغيل)",
+     0.5852968692779541
+    ],
+    [
+     "/ui/shop/supply/orders/",
+     0.5814845561981201
+    ],
+    [
+     "/ui/shop/settings/",
+     0.3000142574310303
+    ],
+    [
+     "/ui/shop/pharmacy/",
+     0.2026221752166748
+    ]
+   ]
+  },
+  {
+   "run": 4,
+   "activity": "صيدلية",
+   "business": "retail",
+   "phone": false,
+   "secs": 49,
+   "steps": [
+    "wizard: samples on",
+    "✔ أول تشغيل (معالج التجربة) (2.9s)",
+    "pages in the menu: 32",
+    "✔ كل الصفحات (3.1s)",
+    "✔ إضافة منتجات بيد المالك (1.2s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.5s)",
+    "till: every item is out of stock — a purchase invoice first",
+    "✖ الكاشير والبيع: Page.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator(\"#pf .actions button:not([type=button])\")\n  -     - locator resolved to <button>حفظ الفاتورة</button>\n  -   - attempting click action\n  -     - waiting for element to be visible, enabled and stable\n  -     - element is visible, enabled and stable\n  -     - scrolling into view if needed\n  -     - done scrolling\n  -     - performing click action\n  -     - click action done\n  -     - waiting for scheduled navigations to finish\n",
+    "purchase: 3 lines, 31.00, credit",
+    "✔ فاتورة مشتريات (3.4s)",
+    "dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.",
+    "stocktake: 3 → 6",
+    "✔ الجرد والتسوية (0.5s)",
+    "returns: preturn 1 × 10",
+    "✔ مرتجع مشتريات / هالك (0.4s)",
+    "day close: 0.0 (0 orders)",
+    "✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.3s)",
+    "orders in the books: 0",
+    "✔ الحسابات متوازنة (0.0s)",
+    "✔ النماذج (10.4s)"
+   ],
+   "slowest": [
+    [
+     "فاتورة مشتريات",
+     2.29801869392395
+    ],
+    [
+     "setup",
+     1.4676427841186523
+    ],
+    [
+     "/ (أول تشغيل)",
+     0.43626880645751953
+    ],
+    [
+     "/ui/shop/pharmacy/",
+     0.17033004760742188
+    ],
+    [
+     "/ui/shop/settings/",
+     0.11495208740234375
+    ]
+   ]
+  },
+  {
+   "run": 5,
+   "activity": "صيدلية",
+   "business": "retail",
+   "phone": false,
+   "secs": 44,
+   "steps": [
+    "wizard: samples off",
+    "✔ أول تشغيل (معالج التجربة) (3.0s)",
+    "pages in the menu: 32",
+    "✔ كل الصفحات (3.1s)",
+    "✔ إضافة منتجات بيد المالك (1.1s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.4s)",
+    "till: every item is out of stock — a purchase invoice first",
+    "purchase: cash refused (رصيد الخزينة (درج الكاشير) الآن 0.00 ولا يكفي لدفع 21.50 — اختر «من المالك (من ج) — on credit",
+    "purchase: 3 lines, 21.50, credit",
+    "till: return refused with a wrong password, approved with the owner's",
+    "✖ الكاشير والبيع: empty range for randrange()",
+    "✖ فاتورة مشتريات: Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:53757/ui/shop/purchases/new/\nCall log:\n  - navigating to \"http://127.0.0.1:53757/ui/shop/purchases/new/\", waiting until \"load\"\n",
+    "✖ الجرد والتسوية: Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:53757/ui/shop/count/\nCall log:\n  - navigating to \"http://127.0.0.1:53757/ui/shop/count/\", waiting until \"load\"\n",
+    "returns: nothing in stock — skipped (the till already sells a return)",
+    "✔ مرتجع مشتريات / هالك (0.0s)",
+    "✖ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون): Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:53757/ui/shop/close/\nCall log:\n  - navigating to \"http://127.0.0.1:53757/ui/shop/close/\", waiting until \"load\"\n",
+    "orders in the books: 8",
+    "✔ الحسابات متوازنة (0.0s)",
+    "✔ النماذج (0.4s)"
+   ],
+   "slowest": [
+    [
+     "setup",
+     1.4305894374847412
+    ],
+    [
+     "/ (أول تشغيل)",
+     0.45510339736938477
+    ],
+    [
+     "/ui/shop/pharmacy/",
+     0.16343045234680176
+    ],
+    [
+     "/ui/data/",
+     0.1336994171142578
+    ],
+    [
+     "/ui/shop/settings/",
+     0.12105154991149902
+    ]
+   ]
+  },
+  {
+   "run": 6,
+   "activity": "صيدلية",
+   "business": "retail",
+   "phone": true,
+   "secs": 52,
+   "steps": [
+    "wizard: samples on",
+    "✔ أول تشغيل (معالج التجربة) (3.0s)",
+    "pages in the menu: 32",
+    "✔ كل الصفحات (3.1s)",
+    "✔ إضافة منتجات بيد المالك (1.1s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.4s)",
+    "till: every item is out of stock — a purchase invoice first",
+    "✖ الكاشير والبيع: Page.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator(\"#pf .actions button:not([type=button])\")\n  -     - locator resolved to <button>حفظ الفاتورة</button>\n  -   - attempting click action\n  -     - waiting for element to be visible, enabled and stable\n  -     - element is visible, enabled and stable\n  -     - scrolling into view if needed\n  -     - done scrolling\n  -     - performing click action\n  -     - click action done\n  -     - waiting for scheduled navigations to finish\n",
+    "purchase: 2 lines, 250.00, credit",
+    "✔ فاتورة مشتريات (4.0s)",
+    "dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.",
+    "stocktake: 0 → 3",
+    "✔ الجرد والتسوية (0.5s)",
+    "returns: expired 1 × 2",
+    "✔ مرتجع مشتريات / هالك (0.5s)",
+    "day close: 0.0 (0 orders)",
+    "✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.3s)",
+    "orders in the books: 0",
+    "✔ الحسابات متوازنة (0.0s)",
+    "✔ النماذج (12.9s)"
+   ],
+   "slowest": [
+    [
+     "فاتورة مشتريات",
+     2.098513603210449
+    ],
+    [
+     "setup",
+     1.5079762935638428
+    ],
+    [
+     "/ (أول تشغيل)",
+     0.38642406463623047
+    ],
+    [
+     "/ui/shop/pharmacy/",
+     0.17521190643310547
+    ],
+    [
+     "/ui/shop/settings/",
+     0.11192703247070312
+    ]
+   ]
+  },
+  {
+   "run": 7,
+   "activity": "صيدلية",
+   "business": "retail",
+   "phone": false,
+   "secs": 68,
+   "steps": [
+    "wizard: samples on",
+    "✔ أول تشغيل (معالج التجربة) (2.9s)",
+    "pages in the menu: 32",
+    "✔ كل الصفحات (3.9s)",
+    "✔ إضافة منتجات بيد المالك (1.1s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.5s)",
+    "till: every item is out of stock — a purchase invoice first",
+    "purchase: 4 lines, 1540.00, credit",
+    "till: return refused with a wrong password, approved with the owner's",
+    "till: forged return refused by the server",
+    "till: blind close, float 0.00 cash sales 1764.00 expected 2264.0 (server 2264) counted 250",
+    "✔ الكاشير والبيع (37.3s)",
+    "purchase: 2 lines, 117.50, split",
+    "✔ فاتورة مشتريات (0.6s)",
+    "dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.",
+    "stocktake: 0 → 2",
+    "✔ الجرد والتسوية (1.2s)",
+    "returns: preturn 1 × 8",
+    "✔ مرتجع مشتريات / هالك (0.5s)",
+    "day close: 1764.0 (4 orders)",
+    "✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.4s)",
+    "orders in the books: 4",
+    "✔ الحسابات متوازنة (0.0s)",
+    "✔ النماذج (11.9s)"
+   ],
+   "slowest": [
+    [
+     "setup",
+     1.4450595378875732
+    ],
+    [
+     "/ui/shop/connect/",
+     0.7751402854919434
+    ],
+    [
+     "/ (أول تشغيل)",
+     0.45152974128723145
+    ],
+    [
+     "/ui/shop/pharmacy/",
+     0.1670081615447998
+    ],
+    [
+     "/ui/shop/upgrade/",
+     0.13273143768310547
+    ]
+   ]
+  },
+  {
+   "run": 8,
+   "activity": "صيدلية",
+   "business": "retail",
+   "phone": false,
+   "secs": 57,
+   "steps": [
+    "wizard: samples on",
+    "✔ أول تشغيل (معالج التجربة) (3.0s)",
+    "pages in the menu: 32",
+    "✔ كل الصفحات (3.6s)",
+    "✔ إضافة منتجات بيد المالك (1.2s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.5s)",
+    "till: every item is out of stock — a purchase invoice first",
+    "✖ الكاشير والبيع: Page.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator(\"#pf .actions button:not([type=button])\")\n  -     - locator resolved to <button>حفظ الفاتورة</button>\n  -   - attempting click action\n  -     - waiting for element to be visible, enabled and stable\n  -     - element is visible, enabled and stable\n  -     - scrolling into view if needed\n  -     - done scrolling\n  -     - performing click action\n  -     - click action done\n  -     - waiting for scheduled navigations to finish\n",
+    "purchase: 4 lines, 149.50, credit",
+    "✔ فاتورة مشتريات (3.5s)",
+    "dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.",
+    "stocktake: 10 → 8",
+    "✔ الجرد والتسوية (0.5s)",
+    "returns: preturn 1 × 8",
+    "✔ مرتجع مشتريات / هالك (0.4s)",
+    "day close: 0.0 (0 orders)",
+    "✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.3s)",
+    "orders in the books: 0",
+    "✔ الحسابات متوازنة (0.0s)",
+    "✔ النماذج (18.0s)"
+   ],
+   "slowest": [
+    [
+     "فاتورة مشتريات",
+     2.158970355987549
+    ],
+    [
+     "setup",
+     1.493497371673584
+    ],
+    [
+     "/ui/shop/connect/",
+     1.2546699047088623
+    ],
+    [
+     "/ (أول تشغيل)",
+     0.4544084072113037
+    ],
+    [
+     "/ui/shop/pharmacy/",
+     0.16691946983337402
+    ]
+   ]
+  },
+  {
+   "run": 9,
+   "activity": "صيدلية",
+   "business": "retail",
+   "phone": true,
+   "secs": 92,
+   "steps": [
+    "wizard: samples on",
+    "✔ أول تشغيل (معالج التجربة) (2.9s)",
+    "pages in the menu: 32",
+    "✔ كل الصفحات (3.6s)",
+    "✔ إضافة منتجات بيد المالك (1.1s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.4s)",
+    "till: every item is out of stock — a purchase invoice first",
+    "purchase: 3 lines, 77.00, credit",
+    "till: return refused with a wrong password, approved with the owner's",
+    "till: forged return refused by the server",
+    "till: blind close, float 0.00 cash sales 957.00 expected 1457.0 (server 1457) counted 1000",
+    "✔ الكاشير والبيع (43.1s)",
+    "✖ فاتورة مشتريات: Page.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator(\"#pf .actions button:not([type=button])\")\n  -     - locator resolved to <button>حفظ الفاتورة</button>\n  -   - attempting click action\n  -     - waiting for element to be visible, enabled and stable\n  -     - element is visible, enabled and stable\n  -     - scrolling into view if needed\n  -     - done scrolling\n  -     - performing click action\n  -     - click action done\n  -     - waiting for scheduled navigations to finish\n",
+    "dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.",
+    "stocktake: 5 → 4",
+    "✔ الجرد والتسوية (0.5s)",
+    "returns: expired 1 × 11",
+    "✔ مرتجع مشتريات / هالك (0.4s)",
+    "day close: 1674.0 (7 orders)",
+    "✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.3s)",
+    "orders in the books: 7",
+    "✔ الحسابات متوازنة (0.0s)",
+    "✔ النماذج (13.2s)"
+   ],
+   "slowest": [
+    [
+     "setup",
+     1.454139232635498
+    ],
+    [
+     "/ui/shop/connect/",
+     0.577430009841919
+    ],
+    [
+     "/ (أول تشغيل)",
+     0.438037633895874
+    ],
+    [
+     "/ui/shop/reports/",
+     0.18048858642578125
+    ],
+    [
+     "/ui/shop/pharmacy/",
+     0.17634820938110352
+    ]
+   ]
+  },
+  {
+   "run": 10,
+   "activity": "صيدلية",
+   "business": "retail",
+   "phone": false,
+   "secs": 86,
+   "steps": [
+    "wizard: samples on",
+    "✔ أول تشغيل (معالج التجربة) (3.0s)",
+    "pages in the menu: 32",
+    "✔ كل الصفحات (3.9s)",
+    "✔ إضافة منتجات بيد المالك (1.2s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.5s)",
+    "till: every item is out of stock — a purchase invoice first",
+    "purchase: 3 lines, 200.00, credit",
+    "till: return refused with a wrong password, approved with the owner's",
+    "till: forged return refused by the server",
+    "till: blind close, float 200.00 cash sales 1386.00 expected 1586.0 (server 1586) counted 0",
+    "✔ الكاشير والبيع (39.2s)",
+    "✖ فاتورة مشتريات: Page.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator(\"#pf .actions button:not([type=button])\")\n  -     - locator resolved to <button>حفظ الفاتورة</button>\n  -   - attempting click action\n  -     - waiting for element to be visible, enabled and stable\n  -     - element is visible, enabled and stable\n  -     - scrolling into view if needed\n  -     - done scrolling\n  -     - performing click action\n  -     - click action done\n  -     - waiting for scheduled navigations to finish\n",
+    "dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.",
+    "stocktake: 0 → 1",
+    "✔ الجرد والتسوية (3.6s)",
+    "returns: expired 1 × 6",
+    "✔ مرتجع مشتريات / هالك (0.4s)",
+    "day close: 1485.0 (6 orders)",
+    "✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.3s)",
+    "orders in the books: 6",
+    "✔ الحسابات متوازنة (0.0s)",
+    "✔ النماذج (10.2s)"
+   ],
+   "slowest": [
+    [
+     "الجرد",
+     2.533878803253174
+    ],
+    [
+     "setup",
+     1.4728622436523438
+    ],
+    [
+     "/ui/shop/connect/",
+     0.6297328472137451
+    ],
+    [
+     "/ (أول تشغيل)",
+     0.4355196952819824
+    ],
+    [
+     "/ui/start/",
+     0.2138524055480957
+    ]
+   ]
+  }
+ ],
+ "issues": [
+  {
+   "kind": "flow",
+   "where": "الكاشير والبيع",
+   "msg": "TimeoutError: Page.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator(\"#pf .actions button:not([type=button])\")\n  -     - locator resolved to <button>حفظ الفاتورة</button>\n  -   - attempting click action\n  -     - waiting for element to be visible, enabled and stable\n  -     - element is visible, enabled and stable\n  -     - scrolling into view if needed\n  -     - done scrolling\n  -     - perfor",
+   "sev": "high",
+   "runs": [
+    2,
+    4,
+    6,
+    8
+   ],
+   "shot": "shots/issue-1.jpg"
+  },
+  {
+   "kind": "flow",
+   "where": "فاتورة مشتريات",
+   "msg": "TimeoutError: Page.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator(\"#pf .actions button:not([type=button])\")\n  -     - locator resolved to <button>حفظ الفاتورة</button>\n  -   - attempting click action\n  -     - waiting for element to be visible, enabled and stable\n  -     - element is visible, enabled and stable\n  -     - scrolling into view if needed\n  -     - done scrolling\n  -     - perfor",
+   "sev": "high",
+   "runs": [
+    9,
+    10
+   ],
+   "shot": "shots/issue-14.jpg"
+  },
+  {
+   "kind": "flow",
+   "where": "الكاشير والبيع",
+   "msg": "ValueError: empty range for randrange()",
+   "sev": "high",
+   "runs": [
+    5
+   ],
+   "shot": "shots/issue-2.jpg"
+  },
+  {
+   "kind": "flow",
+   "where": "فاتورة مشتريات",
+   "msg": "Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:53757/ui/shop/purchases/new/\nCall log:\n  - navigating to \"http://127.0.0.1:53757/ui/shop/purchases/new/\", waiting until \"load\"\n",
+   "sev": "high",
+   "runs": [
+    5
+   ],
+   "shot": "shots/issue-3.jpg"
+  },
+  {
+   "kind": "flow",
+   "where": "الجرد والتسوية",
+   "msg": "Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:53757/ui/shop/count/\nCall log:\n  - navigating to \"http://127.0.0.1:53757/ui/shop/count/\", waiting until \"load\"\n",
+   "sev": "high",
+   "runs": [
+    5
+   ],
+   "shot": "shots/issue-4.jpg"
+  },
+  {
+   "kind": "flow",
+   "where": "التقارير (تقفيل اليوم، الأرباح، قيمة المخزون)",
+   "msg": "Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:53757/ui/shop/close/\nCall log:\n  - navigating to \"http://127.0.0.1:53757/ui/shop/close/\", waiting until \"load\"\n",
+   "sev": "high",
+   "runs": [
+    5
+   ],
+   "shot": "shots/issue-5.jpg"
+  },
+  {
+   "kind": "purchase-stock",
+   "where": "فاتورة مشتريات",
+   "msg": "الصنف 2: الرصيد زاد 12 والمفروض 2",
+   "sev": "high",
+   "runs": [
+    6
+   ],
+   "shot": ""
+  },
+  {
+   "kind": "purchase-stock",
+   "where": "فاتورة مشتريات",
+   "msg": "الصنف 9: الرصيد زاد 7 والمفروض 2",
+   "sev": "high",
+   "runs": [
+    8
+   ],
+   "shot": ""
+  },
+  {
+   "kind": "purchase-stock",
+   "where": "فاتورة مشتريات",
+   "msg": "الصنف 3: الرصيد زاد 13 والمفروض 1",
+   "sev": "high",
+   "runs": [
+    8
+   ],
+   "shot": ""
+  },
+  {
+   "kind": "ux-popup",
+   "where": "الكاشير",
+   "msg": "نافذة «أصناف وصلت لحد الطلب» تظهر بعد البيع وتوقف الكاشير حتى يضغط «تمام»",
+   "sev": "low",
+   "runs": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    10
+   ],
+   "shot": ""
+  },
+  {
+   "kind": "form",
+   "where": "/ui/shop/pharmacy/",
+   "msg": "Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:53757/ui/shop/pharmacy/\nCall log:\n  - navigating to \"http://127.0.0.1:53757/ui/shop/pharmacy/\", waiting until \"load\"\n",
+   "sev": "low",
+   "runs": [
+    5
+   ],
+   "shot": "shots/issue-6.jpg"
+  },
+  {
+   "kind": "form",
+   "where": "/ui/staff/",
+   "msg": "Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:53757/ui/staff/\nCall log:\n  - navigating to \"http://127.0.0.1:53757/ui/staff/\", waiting until \"load\"\n",
+   "sev": "low",
+   "runs": [
+    5
+   ],
+   "shot": "shots/issue-7.jpg"
+  },
+  {
+   "kind": "form",
+   "where": "/ui/shop/platforms/",
+   "msg": "Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:53757/ui/shop/platforms/\nCall log:\n  - navigating to \"http://127.0.0.1:53757/ui/shop/platforms/\", waiting until \"load\"\n",
+   "sev": "low",
+   "runs": [
+    5
+   ],
+   "shot": "shots/issue-8.jpg"
+  },
+  {
+   "kind": "form",
+   "where": "/ui/shop/promos/",
+   "msg": "Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:53757/ui/shop/promos/\nCall log:\n  - navigating to \"http://127.0.0.1:53757/ui/shop/promos/\", waiting until \"load\"\n",
+   "sev": "low",
+   "runs": [
+    5
+   ],
+   "shot": "shots/issue-9.jpg"
+  },
+  {
+   "kind": "form",
+   "where": "/ui/shop/labels/",
+   "msg": "Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:53757/ui/shop/labels/\nCall log:\n  - navigating to \"http://127.0.0.1:53757/ui/shop/labels/\", waiting until \"load\"\n",
+   "sev": "low",
+   "runs": [
+    5
+   ],
+   "shot": "shots/issue-10.jpg"
+  },
+  {
+   "kind": "form",
+   "where": "/ui/tax/",
+   "msg": "Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:53757/ui/tax/\nCall log:\n  - navigating to \"http://127.0.0.1:53757/ui/tax/\", waiting until \"load\"\n",
+   "sev": "low",
+   "runs": [
+    5
+   ],
+   "shot": "shots/issue-11.jpg"
+  },
+  {
+   "kind": "form",
+   "where": "/ui/shop/profit/",
+   "msg": "Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:53757/ui/shop/profit/\nCall log:\n  - navigating to \"http://127.0.0.1:53757/ui/shop/profit/\", waiting until \"load\"\n",
+   "sev": "low",
+   "runs": [
+    5
+   ],
+   "shot": "shots/issue-12.jpg"
+  },
+  {
+   "kind": "form",
+   "where": "/ui/shop/delivery/",
+   "msg": "Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:53757/ui/shop/delivery/\nCall log:\n  - navigating to \"http://127.0.0.1:53757/ui/shop/delivery/\", waiting until \"load\"\n",
+   "sev": "low",
+   "runs": [
+    5
+   ],
+   "shot": "shots/issue-13.jpg"
+  }
+ ]
+}
