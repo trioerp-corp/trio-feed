@@ -440,7 +440,10 @@ class Run:
             self.sale(k)
         if self.rnd.random() < 0.5:
             p.context.set_offline(True)
-            self.sale(99, offline=True)
+            try:
+                self.sale(99, offline=True)
+            finally:
+                p.context.set_offline(False)  # never leave the rest of the run offline
             p.context.set_offline(False)
             p.wait_for_timeout(1500)
         p.wait_for_timeout(9000)  # the till syncs
@@ -614,6 +617,18 @@ class Run:
                     p.click("#dlgOk")
                 break
             p.click("#vrCancel")  # every size sold out: another item
+        for _ in range(3):  # 1.26.2: a phone asks for its IMEI (15 digits, Luhn); a quantity above the stock asks to confirm
+            p.wait_for_timeout(200)
+            if not p.is_visible("#dlgModal"):
+                break
+            title = p.inner_text("#dlgT")
+            if "IMEI" in title or "التسلسلي" in title:
+                d = [self.rnd.randint(0, 9) for _ in range(14)]
+                s = sum((x * 2 - 9 if x * 2 > 9 else x * 2) if (i % 2 == 0) else x for i, x in enumerate(reversed(d)))
+                imei = "".join(map(str, d)) + str((10 - s % 10) % 10)
+                p.fill("#dlgF input", imei if "IMEI" in title else f"SN{self.rnd.randint(10000, 99999)}")
+                self.steps.append(f"till: device number {imei if 'IMEI' in title else 'S/N'} entered")
+            p.click("#dlgOk")
         if p.is_visible("#szList"):
             b = p.locator("#szList button")
             b.nth(self.rnd.randrange(b.count())).click()
