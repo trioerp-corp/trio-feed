@@ -1,114 +1,115 @@
-18:52:25 == printer: «TrioPDF» (Microsoft Print to PDF on a file port = no Save dialog), default
-18:52:28 default printer: TrioPDF
-18:52:28 == 1. install: Trio-Setup.exe /VERYSILENT
-18:52:28 WebView2 runtime before setup: 157.0.4341.60
-18:52:50 setup took 23 s
-18:52:50 PASS C:\Trio\Trio.exe
-18:52:50 PASS C:\Trio\Trio Cashier.exe
-18:52:50 PASS C:\Trio\window\TrioWindow.exe
-18:52:50 PASS C:\Trio\python\python.exe
-18:52:50 PASS no .acc-flash mark in C:\Trio
-18:52:50 PASS shortcut C:\Users\Public\Desktop\Trio.lnk
-18:52:50 PASS shortcut C:\Users\Public\Desktop\Trio Cashier.lnk
-18:52:50 PASS shortcut C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Trio\Trio.lnk
-18:52:50 PASS shortcut C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Trio\Trio Cashier.lnk
-18:52:50 desktop Trio.lnk → C:\Trio\Trio.exe icon C:\Trio\trio.ico,0
-18:52:50 PASS Apps entry: Trio 1.26.3 icon C:\Trio\trio.ico
-18:52:50 PASS WebView2 runtime after setup: 157.0.4341.60
-18:52:50 == 2. open from the desktop shortcut «Trio»
-18:52:53 PASS a Trio window appears (loading page)
-18:52:59 screenshot 01-loading.png (1024x768)
-18:53:14 PASS server answers on :8000
-18:53:26 window: «Developer interface — Trio» -8,-8,1040x736 maximized=True
-18:53:26 PASS window title has Trio
-18:53:26 PASS first open = maximized
-18:53:26 screenshot 02-window.png (1024x768)
-18:53:26 visible top-level windows:
-18:53:26    explorer | Shell_TrayWnd |  | 0,720,1024x48
-18:53:26    TrioWindow | WindowsForms10.Window.8.app.0.34f5582_r6_ad1 | Developer interface — Trio | -8,-8,1040x736
-18:53:26    WindowsTerminal | CASCADIA_HOSTING_WINDOW_CLASS | C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent | 18,26,1044x635
-18:53:26    OpenConsole | PseudoConsoleWindow |  | 0,0,0x0
-18:53:26    explorer | DummyDWMListenerWindow |  | 0,0,0x0
-18:53:26    explorer | EdgeUiInputTopWndClass |  | 15,0,1009x4
-18:53:26    explorer | DummyDWMListenerWindow |  | 0,0,0x0
-18:53:26    explorer | DummyDWMListenerWindow |  | 0,0,0x0
-18:53:26    explorer | DummyDWMListenerWindow |  | 0,0,0x0
-18:53:26    explorer | DummyDWMListenerWindow |  | 0,0,0x0
-18:53:26    explorer | Progman | Program Manager | 0,0,1024x768
-18:53:26 PASS no console / browser window ()
-18:53:26 PASS python (the server) runs in the background
-18:53:26 == 3. printing: silent on the till (/pos/), a printer dialog elsewhere (test pages on :8123)
-18:53:37 PASS till page: window.print() printed to the default printer (10915 bytes)
-18:53:37 PASS till page: no print dialog
-18:53:37 screenshot 03-till-print.png (1024x768)
-18:53:59 printed: 1 page(s): 
-18:53:59 INFO Microsoft Print to PDF keeps no text layer — the printed page is 03-till-printed-page.png (must show RECEIPT-ONE-123, not CHANGED-AFTER-PRINT)
-18:54:02 PASS report page: window.print() shows a printer dialog
-18:54:02 screenshot 04-report-print-dialog.png (1024x768)
-18:54:02 == 4. size the window (900x650 at 100,100), open Trio Cashier too
-18:54:05 after move: 100,100,900x650
-18:54:06 PASS Trio Cashier opens a second window (through the running copy)
-18:54:14 screenshot 05-two-windows.png (1024x768)
-18:54:14 cashier window command line: C:\Trio\window\TrioWindow.exe http://localhost:8000/cashier/ --title Trio --key till --till
-18:54:14 cashier window: «Developer interface — Trio»
-18:54:22 PASS closing ONE window keeps the server (the other window is open)
-18:54:22 == 5. close the last window → the server stops
-18:54:27 PASS port 8000 free after the last window closed
-18:54:30 PASS no Trio python left
-18:54:30 PASS no Trio.exe left
-18:54:30 window.json: {"till":{"x":-1,"y":-1,"w":1280,"h":800,"max":true},"main":{"x":100,"y":100,"w":900,"h":650,"max":false}}
-18:54:30 == 6. reopen → the same size and place
-18:54:31 PASS window again
-18:54:36 PASS server again
-18:54:46 window: «Developer interface — Trio» 100,100,900x650 maximized=False
-18:54:46 PASS size/place remembered (100,100,900x650)
-18:54:46 screenshot 06-reopened.png (1024x768)
-18:54:51 PASS stopped again
-18:54:51 == 7. uninstall (silent) — data kept
-18:55:05 PASS program files removed
-18:55:05 PASS data kept: .fw-udp8001, .installed, .last_check, .last_vacuum, acc-erp.sqlite3, feed.json, i18n_prefs.json, mobile.json, secret.txt, trio.log
-18:55:05 PASS desktop shortcut removed
-18:55:05 PASS Apps entry removed
-18:55:05 screenshot 07-after-uninstall.png (1024x768)
-18:55:05 trio.log:
-18:55:05      Applying gaming.0003_stop_stations_outside_gaming... OK
-18:55:05      Applying gaming.0004_hall_settings_daily_no... OK
-18:55:05      Applying gaming.0005_bookings_packages... OK
-18:55:05      Applying inventory.0007_transfer_transferline... OK
-18:55:05      Applying ledger.0003_owner_names... OK
-18:55:05      Applying pos.0011_order_paid_insta... OK
-18:55:05      Applying pos.0012_delivery_stages... OK
-18:55:05      Applying pos.0013_line_serial... OK
-18:55:05      Applying sessions.0001_initial... OK
-18:55:05      Applying staff.0001_initial... OK
-18:55:05      Applying staff.0002_msa_labels... OK
-18:55:05    جاهز — افتح البرنامج وادخل واجهة المطور باسم ACC
-18:55:05    2026-11-30 18:53:11 === الجهاز جاهز ✔ ===
-18:55:05    Operations to perform:
-18:55:05      Apply all migrations: accruals, admin, auth, clinic, contenttypes, core, credit, gaming, inventory, ledger, pos, sessions, staff, treasury
-18:55:05    Running migrations:
-18:55:05      No migrations to apply.
-18:55:05      Your models in app(s): 'clinic', 'core', 'credit', 'gaming', 'pos' have changes that are not yet reflected in a migration, and so won't be applied.
-18:55:05      Run 'manage.py makemigrations' to make new migrations, and then re-run 'manage.py migrate' to apply them.
-18:55:05    2026-11-30 18:53:14 البرنامج شغال — http://localhost:8000 (ومن موبايل على نفس الواي فاي: http://اسم-الجهاز:8000)
-18:55:05    قناة الأوامر ✔ الإيقاف: شغال — الحضور ✔ — التجربة ✔
-18:55:05    لا يوجد بريد إرسال ولا رابط تحكم
-18:55:05    لا يوجد بريد البرنامج
-18:55:05    نسخة على الجهاز: C:\Trio\backups\shop_2026-11-30_205317.zip
-18:55:05    صيانة قاعدة البيانات: الفحص سليم — ضُغطت ونُظّفت
-18:55:05    2026-11-30 18:54:24 آخر شباك اتقفل — بقفل البرنامج
-18:55:05    2026-11-30 18:54:30 Trio · 01228827915 · 01121460640
-18:55:05    Operations to perform:
-18:55:05      Apply all migrations: accruals, admin, auth, clinic, contenttypes, core, credit, gaming, inventory, ledger, pos, sessions, staff, treasury
-18:55:05    Running migrations:
-18:55:05      No migrations to apply.
-18:55:05      Your models in app(s): 'clinic', 'core', 'credit', 'gaming', 'pos' have changes that are not yet reflected in a migration, and so won't be applied.
-18:55:05      Run 'manage.py makemigrations' to make new migrations, and then re-run 'manage.py migrate' to apply them.
-18:55:05    2026-11-30 18:54:36 البرنامج شغال — http://localhost:8000 (ومن موبايل على نفس الواي فاي: http://اسم-الجهاز:8000)
-18:55:05    قناة الأوامر ✔ الإيقاف: قديم —  — التجربة ✔
-18:55:05    لا يوجد بريد إرسال ولا رابط تحكم
-18:55:05    لا يوجد بريد البرنامج
-18:55:05    آخر نسخة ما زالت حديثة
-18:55:05    صيانة قاعدة البيانات: لم يحن وقتها بعد
-18:55:05    2026-11-30 18:54:49 آخر شباك اتقفل — بقفل البرنامج
-18:55:05 == 0 failure(s)
+18:57:29 == printer: «TrioPDF» (Microsoft Print to PDF on a file port = no Save dialog), default
+18:57:32 default printer: TrioPDF
+18:57:32 == 1. install: Trio-Setup.exe /VERYSILENT
+18:57:32 WebView2 runtime before setup: 157.0.4341.60
+18:58:05 setup took 33 s
+18:58:05 PASS C:\Trio\Trio.exe
+18:58:05 PASS C:\Trio\Trio Cashier.exe
+18:58:05 PASS C:\Trio\window\TrioWindow.exe
+18:58:05 PASS C:\Trio\python\python.exe
+18:58:05 PASS no .acc-flash mark in C:\Trio
+18:58:05 PASS shortcut C:\Users\Public\Desktop\Trio.lnk
+18:58:05 PASS shortcut C:\Users\Public\Desktop\Trio Cashier.lnk
+18:58:05 PASS shortcut C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Trio\Trio.lnk
+18:58:05 PASS shortcut C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Trio\Trio Cashier.lnk
+18:58:07 desktop Trio.lnk → C:\Trio\Trio.exe icon C:\Trio\trio.ico,0
+18:58:07 PASS Apps entry: Trio 1.26.3 icon C:\Trio\trio.ico
+18:58:07 PASS WebView2 runtime after setup: 157.0.4341.60
+18:58:07 == 2. open from the desktop shortcut «Trio»
+18:58:14 PASS a Trio window appears (loading page)
+18:58:21 screenshot 01-loading.png (1024x768)
+18:58:30 PASS server answers on :8000
+18:58:43 window: «Developer interface — Trio» -8,-8,1040x736 maximized=True
+18:58:43 PASS window title has Trio
+18:58:43 PASS first open = maximized
+18:58:43 screenshot 02-window.png (1024x768)
+18:58:43 visible top-level windows:
+18:58:43    explorer | Shell_TrayWnd |  | 0,720,1024x48
+18:58:43    TrioWindow | WindowsForms10.Window.8.app.0.34f5582_r6_ad1 | Developer interface — Trio | -8,-8,1040x736
+18:58:43    WindowsTerminal | CASCADIA_HOSTING_WINDOW_CLASS | C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent | 44,52,1044x635
+18:58:43    hosted-compute-agent | PseudoConsoleWindow |  | 0,0,0x0
+18:58:43    SystemPropertiesPerformance | #32770 | System Properties | 311,319,420x192
+18:58:43    explorer | DummyDWMListenerWindow |  | 0,0,0x0
+18:58:43    explorer | EdgeUiInputTopWndClass |  | 15,0,1009x4
+18:58:43    explorer | DummyDWMListenerWindow |  | 0,0,0x0
+18:58:43    explorer | DummyDWMListenerWindow |  | 0,0,0x0
+18:58:43    explorer | DummyDWMListenerWindow |  | 0,0,0x0
+18:58:43    explorer | DummyDWMListenerWindow |  | 0,0,0x0
+18:58:43    explorer | Progman | Program Manager | 0,0,1024x768
+18:58:43 PASS no console / browser window ()
+18:58:43 PASS python (the server) runs in the background
+18:58:43 == 3. printing: silent on the till (/pos/), a printer dialog elsewhere (test pages on :8123)
+18:59:00 PASS till page: window.print() printed to the default printer (11119 bytes)
+18:59:00 PASS till page: no print dialog
+18:59:00 screenshot 03-till-print.png (1024x768)
+18:59:24 printed: 1 page(s): 
+18:59:24 INFO Microsoft Print to PDF keeps no text layer — the printed page is 03-till-printed-page.png (must show RECEIPT-ONE-123, not CHANGED-AFTER-PRINT)
+18:59:27 PASS report page: window.print() shows a printer dialog
+18:59:27 screenshot 04-report-print-dialog.png (1024x768)
+18:59:27 == 4. size the window (900x650 at 100,100), open Trio Cashier too
+18:59:30 after move: 100,100,900x650
+18:59:31 PASS Trio Cashier opens a second window (through the running copy)
+18:59:39 screenshot 05-two-windows.png (1024x768)
+18:59:39 cashier window command line: C:\Trio\window\TrioWindow.exe http://localhost:8000/cashier/ --title Trio --key till --till
+18:59:39 cashier window: «Developer interface — Trio»
+18:59:47 PASS closing ONE window keeps the server (the other window is open)
+18:59:47 == 5. close the last window → the server stops
+18:59:52 PASS port 8000 free after the last window closed
+18:59:55 PASS no Trio python left
+18:59:55 PASS no Trio.exe left
+18:59:55 window.json: {"till":{"x":-1,"y":-1,"w":1280,"h":800,"max":true},"main":{"x":100,"y":100,"w":900,"h":650,"max":false}}
+18:59:55 == 6. reopen → the same size and place
+18:59:56 PASS window again
+19:00:01 PASS server again
+19:00:11 window: «Developer interface — Trio» 100,100,900x650 maximized=False
+19:00:11 PASS size/place remembered (100,100,900x650)
+19:00:11 screenshot 06-reopened.png (1024x768)
+19:00:15 PASS stopped again
+19:00:15 == 7. uninstall (silent) — data kept
+19:00:32 PASS program files removed
+19:00:32 PASS data kept: .fw-udp8001, .installed, .last_check, .last_vacuum, acc-erp.sqlite3, feed.json, i18n_prefs.json, mobile.json, secret.txt, trio.log
+19:00:32 PASS desktop shortcut removed
+19:00:32 PASS Apps entry removed
+19:00:32 screenshot 07-after-uninstall.png (1024x768)
+19:00:32 trio.log:
+19:00:32      Applying gaming.0003_stop_stations_outside_gaming... OK
+19:00:32      Applying gaming.0004_hall_settings_daily_no... OK
+19:00:32      Applying gaming.0005_bookings_packages... OK
+19:00:32      Applying inventory.0007_transfer_transferline... OK
+19:00:32      Applying ledger.0003_owner_names... OK
+19:00:32      Applying pos.0011_order_paid_insta... OK
+19:00:32      Applying pos.0012_delivery_stages... OK
+19:00:32      Applying pos.0013_line_serial... OK
+19:00:32      Applying sessions.0001_initial... OK
+19:00:32      Applying staff.0001_initial... OK
+19:00:32      Applying staff.0002_msa_labels... OK
+19:00:32    جاهز — افتح البرنامج وادخل واجهة المطور باسم ACC
+19:00:32    2026-11-30 18:58:27 === الجهاز جاهز ✔ ===
+19:00:32    Operations to perform:
+19:00:32      Apply all migrations: accruals, admin, auth, clinic, contenttypes, core, credit, gaming, inventory, ledger, pos, sessions, staff, treasury
+19:00:32    Running migrations:
+19:00:32      No migrations to apply.
+19:00:32      Your models in app(s): 'clinic', 'core', 'credit', 'gaming', 'pos' have changes that are not yet reflected in a migration, and so won't be applied.
+19:00:32      Run 'manage.py makemigrations' to make new migrations, and then re-run 'manage.py migrate' to apply them.
+19:00:32    2026-11-30 18:58:30 البرنامج شغال — http://localhost:8000 (ومن موبايل على نفس الواي فاي: http://اسم-الجهاز:8000)
+19:00:32    قناة الأوامر ✔ الإيقاف: شغال — الحضور ✔ — التجربة ✔
+19:00:32    لا يوجد بريد إرسال ولا رابط تحكم
+19:00:32    لا يوجد بريد البرنامج
+19:00:32    نسخة على الجهاز: C:\Trio\backups\shop_2026-11-30_205833.zip
+19:00:32    صيانة قاعدة البيانات: الفحص سليم — ضُغطت ونُظّفت
+19:00:32    2026-11-30 18:59:49 آخر شباك اتقفل — بقفل البرنامج
+19:00:32    2026-11-30 18:59:55 Trio · 01228827915 · 01121460640
+19:00:32    Operations to perform:
+19:00:32      Apply all migrations: accruals, admin, auth, clinic, contenttypes, core, credit, gaming, inventory, ledger, pos, sessions, staff, treasury
+19:00:32    Running migrations:
+19:00:32      No migrations to apply.
+19:00:32      Your models in app(s): 'clinic', 'core', 'credit', 'gaming', 'pos' have changes that are not yet reflected in a migration, and so won't be applied.
+19:00:32      Run 'manage.py makemigrations' to make new migrations, and then re-run 'manage.py migrate' to apply them.
+19:00:32    2026-11-30 19:00:01 البرنامج شغال — http://localhost:8000 (ومن موبايل على نفس الواي فاي: http://اسم-الجهاز:8000)
+19:00:32    قناة الأوامر ✔ الإيقاف: قديم —  — التجربة ✔
+19:00:32    لا يوجد بريد إرسال ولا رابط تحكم
+19:00:32    لا يوجد بريد البرنامج
+19:00:32    آخر نسخة ما زالت حديثة
+19:00:32    صيانة قاعدة البيانات: لم يحن وقتها بعد
+19:00:32    2026-11-30 19:00:13 آخر شباك اتقفل — بقفل البرنامج
+19:00:32 == 0 failure(s)
