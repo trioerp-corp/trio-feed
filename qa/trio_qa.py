@@ -114,6 +114,8 @@ class Run:
         self.rnd = random.Random(args.seed * 1000 + n)
         pool = [a for a in ACTIVITIES if not args.only or a[2] == args.only or a[1] == args.only]
         self.act = pool[(n - 1) % len(pool)] if not args.only else self.rnd.choice(pool)
+        if getattr(args, "act", ""):
+            self.act = next((x for x in pool if args.act in x[0]), self.act)
         self.phone = n % 3 == 0  # every third run on a phone-size screen
         self.base = ""
         self.steps = []
@@ -1242,6 +1244,7 @@ def main():
     ap.add_argument("--only", default="", help="one business: market / retail / cafe / gaming / clinic / pharmacy")
     ap.add_argument("--forms", type=int, default=8, help="pages per run whose forms are tried")
     ap.add_argument("--seed", type=int, default=7)
+    ap.add_argument("--act", default="", help="an activity whose name contains this text (e.g. موبايلات)")
     ap.add_argument("--headed", action="store_true", help="show the browser")
     ap.add_argument("--shots", action="store_true", help="a full screenshot of every page (first runs only)")
     ap.add_argument("--keep", action="store_true", help="keep each run's database")
