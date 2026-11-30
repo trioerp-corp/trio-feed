@@ -1,0 +1,476 @@
+{
+ "runs": [
+  {
+   "run": 1,
+   "activity": "صيدلية",
+   "business": "retail",
+   "phone": false,
+   "secs": 45,
+   "steps": [
+    "wizard: samples on",
+    "✔ أول تشغيل (معالج التجربة) (3.8s)",
+    "pages in the menu: 32",
+    "✔ كل الصفحات (3.3s)",
+    "✔ إضافة منتجات بيد المالك (1.2s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.7s)",
+    "till: every item is out of stock — a purchase invoice first",
+    "purchase: cash refused (رصيد الخزينة (درج الكاشير) الآن 0.00 ولا يكفي لدفع 7.00 — اختر «من المالك (من جي) — on credit",
+    "purchase: 2 lines, 7.00, credit",
+    "✖ الكاشير والبيع: empty range for randrange()",
+    "purchase: cash refused (رصيد الخزينة (درج الكاشير) الآن 200.00 ولا يكفي لدفع 253.50 — اختر «من المالك (م) — on credit",
+    "purchase: 3 lines, 507.00, credit",
+    "✔ فاتورة مشتريات (0.8s)",
+    "dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.",
+    "stocktake: 13 → 12",
+    "✔ الجرد والتسوية (0.5s)",
+    "returns: expired 1 × 7",
+    "✔ مرتجع مشتريات / هالك (0.4s)",
+    "day close: 0.0 (0 orders)",
+    "✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.4s)",
+    "orders in the books: 0",
+    "✔ الحسابات متوازنة (0.0s)",
+    "✔ النماذج (14.9s)"
+   ],
+   "slowest": [
+    [
+     "setup",
+     1.5282583236694336
+    ],
+    [
+     "/ (أول تشغيل)",
+     1.0529992580413818
+    ],
+    [
+     "/ui/shop/pharmacy/",
+     0.17049360275268555
+    ],
+    [
+     "/ui/shop/settings/",
+     0.1464998722076416
+    ],
+    [
+     "/ui/shop/count/",
+     0.1396796703338623
+    ]
+   ]
+  },
+  {
+   "run": 2,
+   "activity": "محل ملابس حريمي",
+   "business": "retail",
+   "phone": false,
+   "secs": 88,
+   "steps": [
+    "wizard: samples on",
+    "✔ أول تشغيل (معالج التجربة) (3.1s)",
+    "pages in the menu: 28",
+    "✔ كل الصفحات (3.6s)",
+    "✔ إضافة منتجات بيد المالك (1.7s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.5s)",
+    "till: return refused with a wrong password, approved with the owner's",
+    "till: forged return refused by the server",
+    "till: blind close, float 0.00 cash sales 2544.00 expected 3044.0 (server 3044) counted 250",
+    "✔ الكاشير والبيع (54.1s)",
+    "purchase: cash refused (رصيد الخزينة (درج الكاشير) الآن 250.00 ولا يكفي لدفع 849.75 — اختر «من المالك (م) — on credit",
+    "purchase: 4 lines, 1699.50, credit",
+    "✔ فاتورة مشتريات (1.0s)",
+    "dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.",
+    "stocktake: 12 → 15",
+    "✔ الجرد والتسوية (0.6s)",
+    "returns: preturn 1 × 25",
+    "✔ مرتجع مشتريات / هالك (0.4s)",
+    "day close: 2898.0 (8 orders)",
+    "✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.3s)",
+    "orders in the books: 8",
+    "✔ الحسابات متوازنة (0.0s)",
+    "✔ النماذج (14.6s)"
+   ],
+   "slowest": [
+    [
+     "setup",
+     1.6038475036621094
+    ],
+    [
+     "/ui/shop/connect/",
+     0.7967922687530518
+    ],
+    [
+     "/ (أول تشغيل)",
+     0.4337952136993408
+    ],
+    [
+     "فاتورة مشتريات",
+     0.16858220100402832
+    ],
+    [
+     "الأصناف",
+     0.1435680389404297
+    ]
+   ]
+  },
+  {
+   "run": 3,
+   "activity": "محل موبايلات واكسسوارات",
+   "business": "retail",
+   "phone": true,
+   "secs": 53,
+   "steps": [
+    "wizard: samples on",
+    "✔ أول تشغيل (معالج التجربة) (3.0s)",
+    "pages in the menu: 31",
+    "✔ كل الصفحات (3.7s)",
+    "✔ إضافة منتجات بيد المالك (1.2s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.5s)",
+    "✖ الكاشير والبيع: Page.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator(\"#pay\")\n  -     - locator resolved to <button id=\"pay\" class=\"btn\" type=\"button\">تحصيل وطباعة</button>\n  -   - attempting click action\n  -     2 × waiting for element to be visible, enabled and stable\n  -       - element is visible, enabled and stable\n  -       - scrolling into view if needed\n  -       - done scrolling\n  -       - <div class=\"modal\" id=\"dlgModal\">…</div> intercepts pointer events\n  -     - retrying click action\n  -     - waiting 20ms\n  -     2 × waiting for element to be visible, enabled and stable\n  -       - element is visible, enabled and stable\n  -       - scrolling into view if needed\n  -       - done scrolling\n  -       - <div class=\"modal\" id=\"dlgModal\">…</div> intercepts pointer events\n  -     - retrying click action\n  -       - waiting 100ms\n  -     29 × waiting for element to be visible, enabled and stable\n  -        - element is visible, enabled and stable\n  -        - scrolling into view if needed\n  -        - done scrolling\n  -        - <div class=\"modal\" id=\"dlgModal\">…</div> intercepts pointer events\n  -      - retrying click action\n  -        - waiting 500ms\n",
+    "purchase: 5 lines, 394.00, credit",
+    "✔ فاتورة مشتريات (0.8s)",
+    "dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.",
+    "stocktake: 5 → 4",
+    "✔ الجرد والتسوية (0.5s)",
+    "returns: preturn 1 × 5",
+    "✔ مرتجع مشتريات / هالك (0.4s)",
+    "day close: 0.0 (0 orders)",
+    "✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.3s)",
+    "orders in the books: 0",
+    "✔ الحسابات متوازنة (0.0s)",
+    "✔ النماذج (11.4s)"
+   ],
+   "slowest": [
+    [
+     "setup",
+     1.4795515537261963
+    ],
+    [
+     "/ui/shop/connect/",
+     0.6260294914245605
+    ],
+    [
+     "/ (أول تشغيل)",
+     0.44121313095092773
+    ],
+    [
+     "/ui/shop/settings/",
+     0.1282033920288086
+    ],
+    [
+     "/ui/shop/branches/",
+     0.1074676513671875
+    ]
+   ]
+  },
+  {
+   "run": 4,
+   "activity": "صيدلية",
+   "business": "retail",
+   "phone": false,
+   "secs": 82,
+   "steps": [
+    "wizard: samples on",
+    "✔ أول تشغيل (معالج التجربة) (3.0s)",
+    "pages in the menu: 32",
+    "✔ كل الصفحات (3.6s)",
+    "✔ إضافة منتجات بيد المالك (1.2s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.5s)",
+    "till: every item is out of stock — a purchase invoice first",
+    "purchase: 3 lines, 74.00, owner",
+    "till: return refused with a wrong password, approved with the owner's",
+    "till: forged return refused by the server",
+    "till: blind close, float 500.00 cash sales 1565.00 expected 2065.0 (server 2065) counted 0",
+    "✔ الكاشير والبيع (48.4s)",
+    "purchase: cash refused (رصيد الخزينة (درج الكاشير) الآن -500.00 ولا يكفي لدفع 626.25 — اختر «من المالك () — on credit",
+    "purchase: 3 lines, 1252.50, credit",
+    "✔ فاتورة مشتريات (0.9s)",
+    "dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.",
+    "stocktake: 0 → 3",
+    "✔ الجرد والتسوية (0.5s)",
+    "returns: preturn 1 × 5",
+    "✔ مرتجع مشتريات / هالك (0.4s)",
+    "day close: 1700.0 (9 orders)",
+    "✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.3s)",
+    "orders in the books: 9",
+    "✔ الحسابات متوازنة (0.0s)",
+    "✔ النماذج (15.2s)"
+   ],
+   "slowest": [
+    [
+     "setup",
+     1.3745150566101074
+    ],
+    [
+     "/ui/shop/connect/",
+     0.5449001789093018
+    ],
+    [
+     "/ (أول تشغيل)",
+     0.5350613594055176
+    ],
+    [
+     "/ui/shop/pharmacy/",
+     0.1680765151977539
+    ],
+    [
+     "/ui/shop/settings/",
+     0.13504862785339355
+    ]
+   ]
+  },
+  {
+   "run": 5,
+   "activity": "محل موبايلات واكسسوارات",
+   "business": "retail",
+   "phone": false,
+   "secs": 53,
+   "steps": [
+    "wizard: samples on",
+    "✔ أول تشغيل (معالج التجربة) (2.9s)",
+    "pages in the menu: 31",
+    "✔ كل الصفحات (3.6s)",
+    "✔ إضافة منتجات بيد المالك (1.2s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.5s)",
+    "✖ الكاشير والبيع: Page.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator(\"#pay\")\n  -     - locator resolved to <button id=\"pay\" class=\"btn\" type=\"button\">تحصيل وطباعة</button>\n  -   - attempting click action\n  -     2 × waiting for element to be visible, enabled and stable\n  -       - element is visible, enabled and stable\n  -       - scrolling into view if needed\n  -       - done scrolling\n  -       - <div class=\"modal\" id=\"dlgModal\">…</div> intercepts pointer events\n  -     - retrying click action\n  -     - waiting 20ms\n  -     2 × waiting for element to be visible, enabled and stable\n  -       - element is visible, enabled and stable\n  -       - scrolling into view if needed\n  -       - done scrolling\n  -       - <div class=\"modal\" id=\"dlgModal\">…</div> intercepts pointer events\n  -     - retrying click action\n  -       - waiting 100ms\n  -     28 × waiting for element to be visible, enabled and stable\n  -        - element is visible, enabled and stable\n  -        - scrolling into view if needed\n  -        - done scrolling\n  -        - <div class=\"modal\" id=\"dlgModal\">…</div> intercepts pointer events\n  -      - retrying click action\n  -        - waiting 500ms\n",
+    "purchase: 3 lines, 363.50, owner",
+    "✔ فاتورة مشتريات (0.8s)",
+    "dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.",
+    "stocktake: 0 → 2",
+    "✔ الجرد والتسوية (0.5s)",
+    "returns: preturn 1 × 8",
+    "✔ مرتجع مشتريات / هالك (0.4s)",
+    "day close: 0.0 (0 orders)",
+    "✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.3s)",
+    "orders in the books: 0",
+    "✔ الحسابات متوازنة (0.0s)",
+    "✔ النماذج (12.1s)"
+   ],
+   "slowest": [
+    [
+     "setup",
+     1.415884017944336
+    ],
+    [
+     "/ui/shop/connect/",
+     0.7017073631286621
+    ],
+    [
+     "/ (أول تشغيل)",
+     0.45069003105163574
+    ],
+    [
+     "فاتورة مشتريات",
+     0.20487475395202637
+    ],
+    [
+     "/ui/shop/settings/",
+     0.11973786354064941
+    ]
+   ]
+  },
+  {
+   "run": 6,
+   "activity": "محل موبايلات واكسسوارات",
+   "business": "retail",
+   "phone": true,
+   "secs": 58,
+   "steps": [
+    "wizard: samples on",
+    "✔ أول تشغيل (معالج التجربة) (2.9s)",
+    "pages in the menu: 31",
+    "✔ كل الصفحات (3.5s)",
+    "✔ إضافة منتجات بيد المالك (1.2s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.5s)",
+    "till: return refused with a wrong password, approved with the owner's",
+    "✖ الكاشير والبيع: Locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator(\"#items .it:not(.open):not(.out)\").nth(6)\n  -     - locator resolved to <button class=\"it\" type=\"button\" title=\"سلعة يدوي 6-1\">…</button>\n  -   - attempting click action\n  -     2 × waiting for element to be visible, enabled and stable\n  -       - element is visible, enabled and stable\n  -       - scrolling into view if needed\n  -       - done scrolling\n  -       - <div class=\"modal\" id=\"dlgModal\">…</div> intercepts pointer events\n  -     - retrying click action\n  -     - waiting 20ms\n  -     - waiting for element to be visible, enabled and stable\n  -     - element is visible, enabled and stable\n  -     - scrolling into view if needed\n  -     - done scrolling\n  -     - <label>…</label> from <div class=\"modal\" id=\"dlgModal\">…</div> subtree intercepts pointer events\n  -   2 × retrying click action\n  -       - waiting 100ms\n  -       - waiting for element to be visible, enabled and stable\n  -       - element is visible, enabled and stable\n  -       - scrolling into view if needed\n  -       - done scrolling\n  -       - <div class=\"modal\" id=\"dlgModal\">…</div> intercepts pointer events\n  -   7 × retrying click action\n  -       - waiting 500ms\n  -       - waiting for element to be visible, enabled and stable\n  -       - element is visible, enabled and stable\n  -       - scrolling into view if needed\n  -       - done scrolling\n  -       - <div class=\"modal\" id=\"dlgModal\">…</div> intercepts pointer events\n  -     - retrying click action\n  -       - waiting 500ms\n  -       - waiting for element to be visible, enabled and stable\n  -       - element is visible, enabled and stable\n  -       - scrolling into view if needed\n  -       - done scrolling\n  -       - <label>…</label> from <div class=\"modal\" id=\"dlgModal\">…</div> subtree intercepts pointer events\n  -     - retrying click action\n  -       - waiting 500ms\n  -       - waiting for element to be visible, enabled and stable\n  -       - element is visible, enabled and stable\n  -       - scrolling into view if needed\n  -       - done scrolling\n  -       - <div class=\"modal\" id=\"dlgModal\">…</div> intercepts pointer events\n  -     - retrying click action\n  -       - waiting 500ms\n  -       - waiting for element to be visible, enabled and stable\n  -       - element is visible, enabled and stable\n  -       - scrolling into view if needed\n  -       - done scrolling\n  -       - <div class=\"modal\" id=\"dlgModal\">…</div> intercepts pointer events\n  -   - retrying click action\n  -     - waiting 500ms\n",
+    "✖ فاتورة مشتريات: Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:61120/ui/shop/purchases/new/\nCall log:\n  - navigating to \"http://127.0.0.1:61120/ui/shop/purchases/new/\", waiting until \"load\"\n",
+    "✖ الجرد والتسوية: Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:61120/ui/shop/count/\nCall log:\n  - navigating to \"http://127.0.0.1:61120/ui/shop/count/\", waiting until \"load\"\n",
+    "returns: nothing in stock — skipped (the till already sells a return)",
+    "✔ مرتجع مشتريات / هالك (0.0s)",
+    "✖ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون): Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:61120/ui/shop/close/\nCall log:\n  - navigating to \"http://127.0.0.1:61120/ui/shop/close/\", waiting until \"load\"\n",
+    "orders in the books: 8",
+    "✔ الحسابات متوازنة (0.0s)",
+    "✔ النماذج (0.6s)"
+   ],
+   "slowest": [
+    [
+     "setup",
+     1.383241891860962
+    ],
+    [
+     "/ui/shop/connect/",
+     0.5969765186309814
+    ],
+    [
+     "/ (أول تشغيل)",
+     0.4472191333770752
+    ],
+    [
+     "/ui/shop/expiry/",
+     0.15323877334594727
+    ],
+    [
+     "/ui/shop/settings/",
+     0.11454963684082031
+    ]
+   ]
+  }
+ ],
+ "issues": [
+  {
+   "kind": "flow",
+   "where": "الكاشير والبيع",
+   "msg": "TimeoutError: Page.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator(\"#pay\")\n  -     - locator resolved to <button id=\"pay\" class=\"btn\" type=\"button\">تحصيل وطباعة</button>\n  -   - attempting click action\n  -     2 × waiting for element to be visible, enabled and stable\n  -       - element is visible, enabled and stable\n  -       - scrolling into view if needed\n  -       - done scrolling\n  -    ",
+   "sev": "high",
+   "runs": [
+    3,
+    5
+   ],
+   "shot": "shots/issue-2.jpg"
+  },
+  {
+   "kind": "flow",
+   "where": "الكاشير والبيع",
+   "msg": "ValueError: empty range for randrange()",
+   "sev": "high",
+   "runs": [
+    1
+   ],
+   "shot": "shots/issue-1.jpg"
+  },
+  {
+   "kind": "flow",
+   "where": "الكاشير والبيع",
+   "msg": "TimeoutError: Locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator(\"#items .it:not(.open):not(.out)\").nth(6)\n  -     - locator resolved to <button class=\"it\" type=\"button\" title=\"سلعة يدوي 6-1\">…</button>\n  -   - attempting click action\n  -     2 × waiting for element to be visible, enabled and stable\n  -       - element is visible, enabled and stable\n  -       - scrolling into view if nee",
+   "sev": "high",
+   "runs": [
+    6
+   ],
+   "shot": "shots/issue-3.jpg"
+  },
+  {
+   "kind": "flow",
+   "where": "فاتورة مشتريات",
+   "msg": "Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:61120/ui/shop/purchases/new/\nCall log:\n  - navigating to \"http://127.0.0.1:61120/ui/shop/purchases/new/\", waiting until \"load\"\n",
+   "sev": "high",
+   "runs": [
+    6
+   ],
+   "shot": "shots/issue-4.jpg"
+  },
+  {
+   "kind": "flow",
+   "where": "الجرد والتسوية",
+   "msg": "Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:61120/ui/shop/count/\nCall log:\n  - navigating to \"http://127.0.0.1:61120/ui/shop/count/\", waiting until \"load\"\n",
+   "sev": "high",
+   "runs": [
+    6
+   ],
+   "shot": "shots/issue-5.jpg"
+  },
+  {
+   "kind": "flow",
+   "where": "التقارير (تقفيل اليوم، الأرباح، قيمة المخزون)",
+   "msg": "Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:61120/ui/shop/close/\nCall log:\n  - navigating to \"http://127.0.0.1:61120/ui/shop/close/\", waiting until \"load\"\n",
+   "sev": "high",
+   "runs": [
+    6
+   ],
+   "shot": "shots/issue-6.jpg"
+  },
+  {
+   "kind": "ux-popup",
+   "where": "الكاشير",
+   "msg": "نافذة «أصناف وصلت لحد الطلب» تظهر بعد البيع وتوقف الكاشير حتى يضغط «تمام»",
+   "sev": "low",
+   "runs": [
+    2,
+    4,
+    6
+   ],
+   "shot": ""
+  },
+  {
+   "kind": "form",
+   "where": "/ui/shop/delivery/",
+   "msg": "Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:61120/ui/shop/delivery/\nCall log:\n  - navigating to \"http://127.0.0.1:61120/ui/shop/delivery/\", waiting until \"load\"\n",
+   "sev": "low",
+   "runs": [
+    6
+   ],
+   "shot": "shots/issue-7.jpg"
+  },
+  {
+   "kind": "form",
+   "where": "/ui/staff/",
+   "msg": "Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:61120/ui/staff/\nCall log:\n  - navigating to \"http://127.0.0.1:61120/ui/staff/\", waiting until \"load\"\n",
+   "sev": "low",
+   "runs": [
+    6
+   ],
+   "shot": "shots/issue-8.jpg"
+  },
+  {
+   "kind": "form",
+   "where": "/ui/shop/purchases/",
+   "msg": "Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:61120/ui/shop/purchases/\nCall log:\n  - navigating to \"http://127.0.0.1:61120/ui/shop/purchases/\", waiting until \"load\"\n",
+   "sev": "low",
+   "runs": [
+    6
+   ],
+   "shot": "shots/issue-9.jpg"
+  },
+  {
+   "kind": "form",
+   "where": "/ui/shop/upgrade/",
+   "msg": "Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:61120/ui/shop/upgrade/\nCall log:\n  - navigating to \"http://127.0.0.1:61120/ui/shop/upgrade/\", waiting until \"load\"\n",
+   "sev": "low",
+   "runs": [
+    6
+   ],
+   "shot": "shots/issue-10.jpg"
+  },
+  {
+   "kind": "form",
+   "where": "/ui/moves/",
+   "msg": "Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:61120/ui/moves/\nCall log:\n  - navigating to \"http://127.0.0.1:61120/ui/moves/\", waiting until \"load\"\n",
+   "sev": "low",
+   "runs": [
+    6
+   ],
+   "shot": "shots/issue-11.jpg"
+  },
+  {
+   "kind": "form",
+   "where": "/ui/tax/",
+   "msg": "Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:61120/ui/tax/\nCall log:\n  - navigating to \"http://127.0.0.1:61120/ui/tax/\", waiting until \"load\"\n",
+   "sev": "low",
+   "runs": [
+    6
+   ],
+   "shot": "shots/issue-12.jpg"
+  },
+  {
+   "kind": "form",
+   "where": "/ui/shop/supply/returns/",
+   "msg": "Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:61120/ui/shop/supply/returns/\nCall log:\n  - navigating to \"http://127.0.0.1:61120/ui/shop/supply/returns/\", waiting until \"load\"\n",
+   "sev": "low",
+   "runs": [
+    6
+   ],
+   "shot": "shots/issue-13.jpg"
+  },
+  {
+   "kind": "form",
+   "where": "/ui/shop/units/",
+   "msg": "Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:61120/ui/shop/units/\nCall log:\n  - navigating to \"http://127.0.0.1:61120/ui/shop/units/\", waiting until \"load\"\n",
+   "sev": "low",
+   "runs": [
+    6
+   ],
+   "shot": "shots/issue-14.jpg"
+  }
+ ]
+}

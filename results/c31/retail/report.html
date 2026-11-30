@@ -1,0 +1,170 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>Trio QA</title>
+<style>body{font-family:Tahoma,Arial;margin:20px;color:#0B1F3A}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #DCE5EF;padding:6px 8px;vertical-align:top;font-size:13px}
+th{background:#EEF2F7}tr.high td:first-child{background:#FDECEA}tr.medium td:first-child{background:#FFF4E0}pre{white-space:pre-wrap;margin:0;font:12px monospace;max-height:160px;overflow:auto}</style>
+<h1>تقرير اختبار Trio</h1><p>6 تشغيلة · الأنشطة: صيدلية، محل ملابس حريمي، محل موبايلات واكسسوارات · مشاكل: 🔴 6 · 🟠 0 · ⚪ 9</p>
+<h2>المشاكل (مرتبة بالأهمية ثم بعدد التشغيلات التي ظهرت فيها)</h2><table><tr><th>الأهمية</th><th>النوع</th><th>المكان</th><th>التفاصيل</th><th>تكررت</th><th></th></tr><tr class='high'><td>🔴 عالية</td><td>flow</td><td>الكاشير والبيع</td><td><pre>TimeoutError: Page.click: Timeout 15000ms exceeded.
+Call log:
+  - waiting for locator(&quot;#pay&quot;)
+  -     - locator resolved to &lt;button id=&quot;pay&quot; class=&quot;btn&quot; type=&quot;button&quot;&gt;تحصيل وطباعة&lt;/button&gt;
+  -   - attempting click action
+  -     2 × waiting for element to be visible, enabled and stable
+  -       - element is visible, enabled and stable
+  -       - scrolling into view if needed
+  -       - done scrolling
+  -    </pre></td><td>2</td><td><a href=shots/issue-2.jpg>صورة</a></td></tr><tr class='high'><td>🔴 عالية</td><td>flow</td><td>الكاشير والبيع</td><td><pre>ValueError: empty range for randrange()</pre></td><td>1</td><td><a href=shots/issue-1.jpg>صورة</a></td></tr><tr class='high'><td>🔴 عالية</td><td>flow</td><td>الكاشير والبيع</td><td><pre>TimeoutError: Locator.click: Timeout 15000ms exceeded.
+Call log:
+  - waiting for locator(&quot;#items .it:not(.open):not(.out)&quot;).nth(6)
+  -     - locator resolved to &lt;button class=&quot;it&quot; type=&quot;button&quot; title=&quot;سلعة يدوي 6-1&quot;&gt;…&lt;/button&gt;
+  -   - attempting click action
+  -     2 × waiting for element to be visible, enabled and stable
+  -       - element is visible, enabled and stable
+  -       - scrolling into view if nee</pre></td><td>1</td><td><a href=shots/issue-3.jpg>صورة</a></td></tr><tr class='high'><td>🔴 عالية</td><td>flow</td><td>فاتورة مشتريات</td><td><pre>Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:61120/ui/shop/purchases/new/
+Call log:
+  - navigating to &quot;http://127.0.0.1:61120/ui/shop/purchases/new/&quot;, waiting until &quot;load&quot;
+</pre></td><td>1</td><td><a href=shots/issue-4.jpg>صورة</a></td></tr><tr class='high'><td>🔴 عالية</td><td>flow</td><td>الجرد والتسوية</td><td><pre>Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:61120/ui/shop/count/
+Call log:
+  - navigating to &quot;http://127.0.0.1:61120/ui/shop/count/&quot;, waiting until &quot;load&quot;
+</pre></td><td>1</td><td><a href=shots/issue-5.jpg>صورة</a></td></tr><tr class='high'><td>🔴 عالية</td><td>flow</td><td>التقارير (تقفيل اليوم، الأرباح، قيمة المخزون)</td><td><pre>Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:61120/ui/shop/close/
+Call log:
+  - navigating to &quot;http://127.0.0.1:61120/ui/shop/close/&quot;, waiting until &quot;load&quot;
+</pre></td><td>1</td><td><a href=shots/issue-6.jpg>صورة</a></td></tr><tr class='low'><td>⚪ بسيطة</td><td>ux-popup</td><td>الكاشير</td><td><pre>نافذة «أصناف وصلت لحد الطلب» تظهر بعد البيع وتوقف الكاشير حتى يضغط «تمام»</pre></td><td>3</td><td></td></tr><tr class='low'><td>⚪ بسيطة</td><td>form</td><td>/ui/shop/delivery/</td><td><pre>Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:61120/ui/shop/delivery/
+Call log:
+  - navigating to &quot;http://127.0.0.1:61120/ui/shop/delivery/&quot;, waiting until &quot;load&quot;
+</pre></td><td>1</td><td><a href=shots/issue-7.jpg>صورة</a></td></tr><tr class='low'><td>⚪ بسيطة</td><td>form</td><td>/ui/staff/</td><td><pre>Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:61120/ui/staff/
+Call log:
+  - navigating to &quot;http://127.0.0.1:61120/ui/staff/&quot;, waiting until &quot;load&quot;
+</pre></td><td>1</td><td><a href=shots/issue-8.jpg>صورة</a></td></tr><tr class='low'><td>⚪ بسيطة</td><td>form</td><td>/ui/shop/purchases/</td><td><pre>Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:61120/ui/shop/purchases/
+Call log:
+  - navigating to &quot;http://127.0.0.1:61120/ui/shop/purchases/&quot;, waiting until &quot;load&quot;
+</pre></td><td>1</td><td><a href=shots/issue-9.jpg>صورة</a></td></tr><tr class='low'><td>⚪ بسيطة</td><td>form</td><td>/ui/shop/upgrade/</td><td><pre>Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:61120/ui/shop/upgrade/
+Call log:
+  - navigating to &quot;http://127.0.0.1:61120/ui/shop/upgrade/&quot;, waiting until &quot;load&quot;
+</pre></td><td>1</td><td><a href=shots/issue-10.jpg>صورة</a></td></tr><tr class='low'><td>⚪ بسيطة</td><td>form</td><td>/ui/moves/</td><td><pre>Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:61120/ui/moves/
+Call log:
+  - navigating to &quot;http://127.0.0.1:61120/ui/moves/&quot;, waiting until &quot;load&quot;
+</pre></td><td>1</td><td><a href=shots/issue-11.jpg>صورة</a></td></tr><tr class='low'><td>⚪ بسيطة</td><td>form</td><td>/ui/tax/</td><td><pre>Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:61120/ui/tax/
+Call log:
+  - navigating to &quot;http://127.0.0.1:61120/ui/tax/&quot;, waiting until &quot;load&quot;
+</pre></td><td>1</td><td><a href=shots/issue-12.jpg>صورة</a></td></tr><tr class='low'><td>⚪ بسيطة</td><td>form</td><td>/ui/shop/supply/returns/</td><td><pre>Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:61120/ui/shop/supply/returns/
+Call log:
+  - navigating to &quot;http://127.0.0.1:61120/ui/shop/supply/returns/&quot;, waiting until &quot;load&quot;
+</pre></td><td>1</td><td><a href=shots/issue-13.jpg>صورة</a></td></tr><tr class='low'><td>⚪ بسيطة</td><td>form</td><td>/ui/shop/units/</td><td><pre>Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:61120/ui/shop/units/
+Call log:
+  - navigating to &quot;http://127.0.0.1:61120/ui/shop/units/&quot;, waiting until &quot;load&quot;
+</pre></td><td>1</td><td><a href=shots/issue-14.jpg>صورة</a></td></tr></table>
+<h2>التشغيلات</h2><table><tr><th>#</th><th>النشاط</th><th>الشاشة</th><th>المدة</th><th>الخطوات</th></tr><tr><td>1</td><td>صيدلية</td><td>🖥</td><td>45 ث</td><td><small>wizard: samples on<br>✔ أول تشغيل (معالج التجربة) (3.8s)<br>pages in the menu: 32<br>✔ كل الصفحات (3.3s)<br>✔ إضافة منتجات بيد المالك (1.2s)<br>logo: uploaded and shown in the top bar<br>✔ تجهيز المحل: الشعار (0.7s)<br>till: every item is out of stock — a purchase invoice first<br>purchase: cash refused (رصيد الخزينة (درج الكاشير) الآن 0.00 ولا يكفي لدفع 7.00 — اختر «من المالك (من جي) — on credit<br>purchase: 2 lines, 7.00, credit<br>✖ الكاشير والبيع: empty range for randrange()<br>purchase: cash refused (رصيد الخزينة (درج الكاشير) الآن 200.00 ولا يكفي لدفع 253.50 — اختر «من المالك (م) — on credit<br>purchase: 3 lines, 507.00, credit<br>✔ فاتورة مشتريات (0.8s)<br>dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.<br>stocktake: 13 → 12<br>✔ الجرد والتسوية (0.5s)<br>returns: expired 1 × 7<br>✔ مرتجع مشتريات / هالك (0.4s)<br>day close: 0.0 (0 orders)<br>✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.4s)<br>orders in the books: 0<br>✔ الحسابات متوازنة (0.0s)<br>✔ النماذج (14.9s)</small></td></tr><tr><td>2</td><td>محل ملابس حريمي</td><td>🖥</td><td>88 ث</td><td><small>wizard: samples on<br>✔ أول تشغيل (معالج التجربة) (3.1s)<br>pages in the menu: 28<br>✔ كل الصفحات (3.6s)<br>✔ إضافة منتجات بيد المالك (1.7s)<br>logo: uploaded and shown in the top bar<br>✔ تجهيز المحل: الشعار (0.5s)<br>till: return refused with a wrong password, approved with the owner&#x27;s<br>till: forged return refused by the server<br>till: blind close, float 0.00 cash sales 2544.00 expected 3044.0 (server 3044) counted 250<br>✔ الكاشير والبيع (54.1s)<br>purchase: cash refused (رصيد الخزينة (درج الكاشير) الآن 250.00 ولا يكفي لدفع 849.75 — اختر «من المالك (م) — on credit<br>purchase: 4 lines, 1699.50, credit<br>✔ فاتورة مشتريات (1.0s)<br>dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.<br>stocktake: 12 → 15<br>✔ الجرد والتسوية (0.6s)<br>returns: preturn 1 × 25<br>✔ مرتجع مشتريات / هالك (0.4s)<br>day close: 2898.0 (8 orders)<br>✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.3s)<br>orders in the books: 8<br>✔ الحسابات متوازنة (0.0s)<br>✔ النماذج (14.6s)</small></td></tr><tr><td>3</td><td>محل موبايلات واكسسوارات</td><td>📱</td><td>53 ث</td><td><small>wizard: samples on<br>✔ أول تشغيل (معالج التجربة) (3.0s)<br>pages in the menu: 31<br>✔ كل الصفحات (3.7s)<br>✔ إضافة منتجات بيد المالك (1.2s)<br>logo: uploaded and shown in the top bar<br>✔ تجهيز المحل: الشعار (0.5s)<br>✖ الكاشير والبيع: Page.click: Timeout 15000ms exceeded.
+Call log:
+  - waiting for locator(&quot;#pay&quot;)
+  -     - locator resolved to &lt;button id=&quot;pay&quot; class=&quot;btn&quot; type=&quot;button&quot;&gt;تحصيل وطباعة&lt;/button&gt;
+  -   - attempting click action
+  -     2 × waiting for element to be visible, enabled and stable
+  -       - element is visible, enabled and stable
+  -       - scrolling into view if needed
+  -       - done scrolling
+  -       - &lt;div class=&quot;modal&quot; id=&quot;dlgModal&quot;&gt;…&lt;/div&gt; intercepts pointer events
+  -     - retrying click action
+  -     - waiting 20ms
+  -     2 × waiting for element to be visible, enabled and stable
+  -       - element is visible, enabled and stable
+  -       - scrolling into view if needed
+  -       - done scrolling
+  -       - &lt;div class=&quot;modal&quot; id=&quot;dlgModal&quot;&gt;…&lt;/div&gt; intercepts pointer events
+  -     - retrying click action
+  -       - waiting 100ms
+  -     29 × waiting for element to be visible, enabled and stable
+  -        - element is visible, enabled and stable
+  -        - scrolling into view if needed
+  -        - done scrolling
+  -        - &lt;div class=&quot;modal&quot; id=&quot;dlgModal&quot;&gt;…&lt;/div&gt; intercepts pointer events
+  -      - retrying click action
+  -        - waiting 500ms
+<br>purchase: 5 lines, 394.00, credit<br>✔ فاتورة مشتريات (0.8s)<br>dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.<br>stocktake: 5 → 4<br>✔ الجرد والتسوية (0.5s)<br>returns: preturn 1 × 5<br>✔ مرتجع مشتريات / هالك (0.4s)<br>day close: 0.0 (0 orders)<br>✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.3s)<br>orders in the books: 0<br>✔ الحسابات متوازنة (0.0s)<br>✔ النماذج (11.4s)</small></td></tr><tr><td>4</td><td>صيدلية</td><td>🖥</td><td>82 ث</td><td><small>wizard: samples on<br>✔ أول تشغيل (معالج التجربة) (3.0s)<br>pages in the menu: 32<br>✔ كل الصفحات (3.6s)<br>✔ إضافة منتجات بيد المالك (1.2s)<br>logo: uploaded and shown in the top bar<br>✔ تجهيز المحل: الشعار (0.5s)<br>till: every item is out of stock — a purchase invoice first<br>purchase: 3 lines, 74.00, owner<br>till: return refused with a wrong password, approved with the owner&#x27;s<br>till: forged return refused by the server<br>till: blind close, float 500.00 cash sales 1565.00 expected 2065.0 (server 2065) counted 0<br>✔ الكاشير والبيع (48.4s)<br>purchase: cash refused (رصيد الخزينة (درج الكاشير) الآن -500.00 ولا يكفي لدفع 626.25 — اختر «من المالك () — on credit<br>purchase: 3 lines, 1252.50, credit<br>✔ فاتورة مشتريات (0.9s)<br>dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.<br>stocktake: 0 → 3<br>✔ الجرد والتسوية (0.5s)<br>returns: preturn 1 × 5<br>✔ مرتجع مشتريات / هالك (0.4s)<br>day close: 1700.0 (9 orders)<br>✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.3s)<br>orders in the books: 9<br>✔ الحسابات متوازنة (0.0s)<br>✔ النماذج (15.2s)</small></td></tr><tr><td>5</td><td>محل موبايلات واكسسوارات</td><td>🖥</td><td>53 ث</td><td><small>wizard: samples on<br>✔ أول تشغيل (معالج التجربة) (2.9s)<br>pages in the menu: 31<br>✔ كل الصفحات (3.6s)<br>✔ إضافة منتجات بيد المالك (1.2s)<br>logo: uploaded and shown in the top bar<br>✔ تجهيز المحل: الشعار (0.5s)<br>✖ الكاشير والبيع: Page.click: Timeout 15000ms exceeded.
+Call log:
+  - waiting for locator(&quot;#pay&quot;)
+  -     - locator resolved to &lt;button id=&quot;pay&quot; class=&quot;btn&quot; type=&quot;button&quot;&gt;تحصيل وطباعة&lt;/button&gt;
+  -   - attempting click action
+  -     2 × waiting for element to be visible, enabled and stable
+  -       - element is visible, enabled and stable
+  -       - scrolling into view if needed
+  -       - done scrolling
+  -       - &lt;div class=&quot;modal&quot; id=&quot;dlgModal&quot;&gt;…&lt;/div&gt; intercepts pointer events
+  -     - retrying click action
+  -     - waiting 20ms
+  -     2 × waiting for element to be visible, enabled and stable
+  -       - element is visible, enabled and stable
+  -       - scrolling into view if needed
+  -       - done scrolling
+  -       - &lt;div class=&quot;modal&quot; id=&quot;dlgModal&quot;&gt;…&lt;/div&gt; intercepts pointer events
+  -     - retrying click action
+  -       - waiting 100ms
+  -     28 × waiting for element to be visible, enabled and stable
+  -        - element is visible, enabled and stable
+  -        - scrolling into view if needed
+  -        - done scrolling
+  -        - &lt;div class=&quot;modal&quot; id=&quot;dlgModal&quot;&gt;…&lt;/div&gt; intercepts pointer events
+  -      - retrying click action
+  -        - waiting 500ms
+<br>purchase: 3 lines, 363.50, owner<br>✔ فاتورة مشتريات (0.8s)<br>dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.<br>stocktake: 0 → 2<br>✔ الجرد والتسوية (0.5s)<br>returns: preturn 1 × 8<br>✔ مرتجع مشتريات / هالك (0.4s)<br>day close: 0.0 (0 orders)<br>✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.3s)<br>orders in the books: 0<br>✔ الحسابات متوازنة (0.0s)<br>✔ النماذج (12.1s)</small></td></tr><tr><td>6</td><td>محل موبايلات واكسسوارات</td><td>📱</td><td>58 ث</td><td><small>wizard: samples on<br>✔ أول تشغيل (معالج التجربة) (2.9s)<br>pages in the menu: 31<br>✔ كل الصفحات (3.5s)<br>✔ إضافة منتجات بيد المالك (1.2s)<br>logo: uploaded and shown in the top bar<br>✔ تجهيز المحل: الشعار (0.5s)<br>till: return refused with a wrong password, approved with the owner&#x27;s<br>✖ الكاشير والبيع: Locator.click: Timeout 15000ms exceeded.
+Call log:
+  - waiting for locator(&quot;#items .it:not(.open):not(.out)&quot;).nth(6)
+  -     - locator resolved to &lt;button class=&quot;it&quot; type=&quot;button&quot; title=&quot;سلعة يدوي 6-1&quot;&gt;…&lt;/button&gt;
+  -   - attempting click action
+  -     2 × waiting for element to be visible, enabled and stable
+  -       - element is visible, enabled and stable
+  -       - scrolling into view if needed
+  -       - done scrolling
+  -       - &lt;div class=&quot;modal&quot; id=&quot;dlgModal&quot;&gt;…&lt;/div&gt; intercepts pointer events
+  -     - retrying click action
+  -     - waiting 20ms
+  -     - waiting for element to be visible, enabled and stable
+  -     - element is visible, enabled and stable
+  -     - scrolling into view if needed
+  -     - done scrolling
+  -     - &lt;label&gt;…&lt;/label&gt; from &lt;div class=&quot;modal&quot; id=&quot;dlgModal&quot;&gt;…&lt;/div&gt; subtree intercepts pointer events
+  -   2 × retrying click action
+  -       - waiting 100ms
+  -       - waiting for element to be visible, enabled and stable
+  -       - element is visible, enabled and stable
+  -       - scrolling into view if needed
+  -       - done scrolling
+  -       - &lt;div class=&quot;modal&quot; id=&quot;dlgModal&quot;&gt;…&lt;/div&gt; intercepts pointer events
+  -   7 × retrying click action
+  -       - waiting 500ms
+  -       - waiting for element to be visible, enabled and stable
+  -       - element is visible, enabled and stable
+  -       - scrolling into view if needed
+  -       - done scrolling
+  -       - &lt;div class=&quot;modal&quot; id=&quot;dlgModal&quot;&gt;…&lt;/div&gt; intercepts pointer events
+  -     - retrying click action
+  -       - waiting 500ms
+  -       - waiting for element to be visible, enabled and stable
+  -       - element is visible, enabled and stable
+  -       - scrolling into view if needed
+  -       - done scrolling
+  -       - &lt;label&gt;…&lt;/label&gt; from &lt;div class=&quot;modal&quot; id=&quot;dlgModal&quot;&gt;…&lt;/div&gt; subtree intercepts pointer events
+  -     - retrying click action
+  -       - waiting 500ms
+  -       - waiting for element to be visible, enabled and stable
+  -       - element is visible, enabled and stable
+  -       - scrolling into view if needed
+  -       - done scrolling
+  -       - &lt;div class=&quot;modal&quot; id=&quot;dlgModal&quot;&gt;…&lt;/div&gt; intercepts pointer events
+  -     - retrying click action
+  -       - waiting 500ms
+  -       - waiting for element to be visible, enabled and stable
+  -       - element is visible, enabled and stable
+  -       - scrolling into view if needed
+  -       - done scrolling
+  -       - &lt;div class=&quot;modal&quot; id=&quot;dlgModal&quot;&gt;…&lt;/div&gt; intercepts pointer events
+  -   - retrying click action
+  -     - waiting 500ms
+<br>✖ فاتورة مشتريات: Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:61120/ui/shop/purchases/new/
+Call log:
+  - navigating to &quot;http://127.0.0.1:61120/ui/shop/purchases/new/&quot;, waiting until &quot;load&quot;
+<br>✖ الجرد والتسوية: Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:61120/ui/shop/count/
+Call log:
+  - navigating to &quot;http://127.0.0.1:61120/ui/shop/count/&quot;, waiting until &quot;load&quot;
+<br>returns: nothing in stock — skipped (the till already sells a return)<br>✔ مرتجع مشتريات / هالك (0.0s)<br>✖ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون): Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:61120/ui/shop/close/
+Call log:
+  - navigating to &quot;http://127.0.0.1:61120/ui/shop/close/&quot;, waiting until &quot;load&quot;
+<br>orders in the books: 8<br>✔ الحسابات متوازنة (0.0s)<br>✔ النماذج (0.6s)</small></td></tr></table></html>
