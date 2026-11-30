@@ -36,8 +36,8 @@
 
 <div class="split">
 <div class="main">
-<div class="card" id="paid" style="margin-bottom:16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><h2 style="margin:0 0 4px">الفروع المدفوعة: {{ br_used }} من {{ br_cap }}</h2><p class="muted" style="margin:0">البرنامج يأتي بفرع واحد، وكل فرع إضافي {{ br_price }} ج سنويًا مع الاشتراك.</p></div></div>
-{% if br_full %}<div class="card" style="margin-bottom:16px"><h2 style="margin-top:0">فرع إضافي {{ br_price }} ج سنويًا</h2><p class="muted">وصلت لعدد الفروع المدفوعة. ادفع فرعًا إضافيًا ويفتح فور تركيب كود التفعيل الجديد.</p>
+<div class="card" id="paid" style="margin-bottom:16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><h2 style="margin:0 0 4px">الفروع المدفوعة: {{ br_used }} من {{ br_cap }}</h2><p class="muted" style="margin:0">البرنامج يأتي بفرع واحد، والفروع الإضافية تُضاف إلى اشتراكك بالاتفاق مع Trio.</p></div></div>
+{% if br_full %}<div class="card" style="margin-bottom:16px"><h2 style="margin-top:0">فرع إضافي</h2><p class="muted">وصلت لعدد الفروع المدفوعة. ادفع فرعًا إضافيًا ويفتح فور تركيب كود التفعيل الجديد.</p>
 {% if br_pay %}<form method="post" action="{% url 'license' %}">{% csrf_token %}<input type="hidden" name="action" value="renew"><input type="hidden" name="what" value="extra"><input type="hidden" name="branches" value="{{ br_next }}"><input type="hidden" name="next" value="/ui/shop/branches/">
 <label><input type="checkbox" name="agree" value="1" required> قرأت <a href="https://trioerp.pages.dev/terms/" target="_blank" rel="noopener">الشروط</a> و<a href="https://trioerp.pages.dev/refund/" target="_blank" rel="noopener">سياسة الاسترجاع</a> ووافقت عليها</label> <button>💳 ادفع الفرع الإضافي</button></form>
 {% else %}<a class="btn" href="{{ br_wa }}" target="_blank" rel="noopener">📲 اطلب فرعًا إضافيًا على واتساب 01228827915</a>{% endif %}</div>{% endif %}
@@ -63,9 +63,9 @@
 <div class="actions" style="margin-top:10px"><button>إضافة الموظف</button></div></form>
 <script>const rl=document.getElementById('role');function rc(){const c=(rl.selectedOptions[0].dataset.caps||'').split(',');document.querySelectorAll('input[name=caps]').forEach(x=>x.checked=c.includes(x.value))}rl.onchange=rc;rc();</script>
 </div>
-<div class="side"><div class="card"><h2>الإدارة (كل الفروع)</h2>{% for st in head_office %}<div class="attn" style="margin-bottom:6px"><span>{{ st.user.first_name|default:st.user.username }}</span><b>{{ st.title }}</b></div>{% empty %}<p class="muted">يرى صاحب النشاط كل الفروع.</p>{% endfor %}</div>
+<div class="side"><div class="card"><h2>الإدارة (كل الفروع)</h2>{% for st in head_office %}<div class="attn" style="margin-bottom:6px"><span>{{ st.user.first_name|default:st.user.username }}</span><b>{{ st.title }}</b></div>{% empty %}<p class="muted">يرى المالك كل الفروع.</p>{% endfor %}</div>
 <div class="card"><h2>التقارير المرسلة</h2><ul style="margin:0;padding-inline-start:18px;font-size:14px;line-height:1.9">
-<li>كل يوم: مدير كل فرع ← تقرير فرعه</li><li>كل يوم: صاحب النشاط ← تقرير مفصل لكل الفروع</li><li>أول كل شهر: مدير الفرع ← شهر فرعه، وصاحب النشاط ← شهر كل الفروع</li><li>أول كل سنة: صاحب النشاط ← سنة كل الفروع</li></ul>
+<li>كل يوم: مدير كل فرع ← تقرير فرعه</li><li>كل يوم: المالك ← تقرير مفصل لكل الفروع</li><li>أول كل شهر: مدير الفرع ← شهر فرعه، والمالك ← شهر كل الفروع</li><li>أول كل سنة: المالك ← سنة كل الفروع</li></ul>
 <p class="muted" style="font-size:13px;margin:8px 0 0">على البريد وتليجرام المحددين في الإعدادات (ولمدير الفرع على بريده).</p></div></div>
 </div>
 {% endblock %}

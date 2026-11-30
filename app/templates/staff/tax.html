@@ -5,7 +5,7 @@
 <div class="msg warning">⚠ هذه <b>مسودة</b> محسوبة من حسابات البرنامج بأرقام القانون وقت الإصدار — راجعها مع المحاسب قبل تقديمها على بوابة مصلحة الضرائب أو التأمينات.</div>
 
 <section class="card" style="margin-bottom:16px" id="vat"><h2 style="margin-top:0">ضريبة القيمة المضافة {% if quarterly %}(ربع سنوي — النظام المبسّط){% else %}(شهري){% endif %}</h2>
-{% if not vat %}<p class="muted">المحل غير مسجّل في القيمة المضافة — إن سُجّلت فعلّم عليها في <a href="{% url 'start' %}#tax">تجهيز المحل</a>.</p>
+{% if not vat %}<p class="muted">المنشأة غير مسجّلة في القيمة المضافة — إن سُجّلت فعلّم عليها في <a href="{% url 'start' %}#tax">تجهيز المنشأة</a>.</p>
 {% else %}<form method="get" class="filters noprint"><label>الفترة التي تبدأ<input type="month" name="p" value="{{ d1|date:'Y-m' }}"></label><input type="hidden" name="y" value="{{ y|unlocalize }}"><button>عرض</button></form>
 <p class="muted">من {{ d1|date:"d/m/Y" }} حتى {{ d2|date:"d/m/Y" }}</p>
 <div class="table-wrap"><table><thead><tr><th>النسبة</th><th class="n">المبيعات (بدون الضريبة)</th><th class="n">الضريبة</th></tr></thead><tbody>
@@ -30,7 +30,7 @@
 <p class="muted" style="font-size:13px">يُقدَّم الإقرار السنوي{% if income.regime == 'simplified' %} على نموذج الإقرار المبسّط{% endif %} بعد نهاية السنة — يضبط المحاسب المصروفات القابلة للخصم وغير القابلة.</p></section>
 
 <section class="card" style="margin-bottom:16px" id="payroll"><h2 style="margin-top:0">كسب العمل والتأمينات — {{ y }}</h2>
-<div class="table-wrap"><table><thead><tr><th>الشهر</th><th class="n">موظفين</th><th class="n">إجمالي المرتبات</th><th class="n">تأمينات الموظفين</th><th class="n">تأمينات المحل</th><th class="n">ضريبة كسب العمل</th><th class="n">صندوق الشهداء</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>الشهر</th><th class="n">موظفين</th><th class="n">إجمالي المرتبات</th><th class="n">تأمينات الموظفين</th><th class="n">تأمينات المنشأة</th><th class="n">ضريبة كسب العمل</th><th class="n">صندوق الشهداء</th></tr></thead><tbody>
 {% for r in payroll.rows %}<tr><td><a href="{% url 'staff_payroll' %}?m={{ r.month|date:'Y-m' }}">{{ r.month|date:"F" }}</a></td><td class="n">{{ r.n }}</td><td class="n">{{ r.gross|money }}</td><td class="n">{{ r.emp_ins|money }}</td><td class="n">{{ r.er_ins|money }}</td><td class="n">{{ r.tax|money }}</td><td class="n">{{ r.martyrs|money }}</td></tr>
 {% empty %}<tr><td colspan="7" class="muted">لا توجد مسيرات معتمدة في هذه السنة — <a href="{% url 'staff_list' %}">الموظفين والمرتبات</a></td></tr>{% endfor %}</tbody>
 <tfoot><tr><th>السنة</th><th></th><th class="n">{{ payroll.total.gross|money }}</th><th class="n">{{ payroll.total.emp_ins|money }}</th><th class="n">{{ payroll.total.er_ins|money }}</th><th class="n">{{ payroll.total.tax|money }}</th><th class="n">{{ payroll.total.martyrs|money }}</th></tr></tfoot></table></div>

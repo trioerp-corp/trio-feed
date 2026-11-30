@@ -7,7 +7,7 @@
 <form method="post">{% csrf_token %}<input type="hidden" name="op" value="prepare"><input type="hidden" name="m" value="{{ m|date:'Y-m' }}"><button {% if not employees %}disabled{% endif %}>أنشئ مسير الشهر</button>{% if not employees %} <a href="{% url 'staff_list' %}">أضف الموظفين أولًا</a>{% endif %}</form></div>
 {% else %}
 <form method="post">{% csrf_token %}<input type="hidden" name="m" value="{{ m|date:'Y-m' }}">
-<div class="table-wrap"><table><thead><tr><th>الموظف</th><th class="n">الأساسي + البدلات</th><th class="n">إضافي / مكافأة</th><th class="n">غياب</th><th class="n">جزاءات</th><th class="n">سلفة</th><th class="n">الإجمالي</th><th class="n">تأمينات</th><th class="n">ضريبة</th><th class="n">الشهداء</th><th class="n">الصافي</th><th class="n">على المحل (تأمينات)</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>الموظف</th><th class="n">الأساسي + البدلات</th><th class="n">إضافي / مكافأة</th><th class="n">غياب</th><th class="n">جزاءات</th><th class="n">سلفة</th><th class="n">الإجمالي</th><th class="n">تأمينات</th><th class="n">ضريبة</th><th class="n">الشهداء</th><th class="n">الصافي</th><th class="n">على المنشأة (تأمينات)</th></tr></thead><tbody>
 {% for s in slips %}<tr><td><b>{{ s.employee.name }}</b></td><td class="n">{{ s.salary|add:s.allowances|money }}</td>
 <td class="n">{% if run.state == 'draft' and not printing %}<input name="bonus_{{ s.pk|unlocalize }}" value="{{ s.bonus|unlocalize }}" inputmode="decimal" dir="ltr" style="width:90px">{% else %}{{ s.bonus|money }}{% endif %}</td>
 <td class="n">{% if run.state == 'draft' and not printing %}<input name="absence_{{ s.pk|unlocalize }}" value="{{ s.absence|unlocalize }}" inputmode="decimal" dir="ltr" style="width:90px">{% else %}{{ s.absence|money }}{% endif %}</td>

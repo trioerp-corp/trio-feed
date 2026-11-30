@@ -6,7 +6,7 @@
 {% if soon %}<a class="card kpi" href="{% url 'shop_expiry' %}" style="color:inherit;text-decoration:none"><span class="k">أصناف تنتهي صلاحيتها خلال شهر</span><span class="v bad">{{ soon|length }}</span><span class="k">اعرضها أولًا / أنشئ عليها عرضًا</span></a>{% endif %}</section>
 <datalist id="itemlist">{% for i in items %}<option value="{{ i.name }} | {{ i.code }}">رصيد {{ i.qty_on_hand|floatformat:"-3" }}</option>{% endfor %}</datalist>
 <form method="post" class="card" style="margin-bottom:16px">{% csrf_token %}<h2>تسجيل تالف</h2><div class="form-grid">
-<label class="field">السبب<select name="reason"><option>تالف / كسر</option><option>منتهي الصلاحية</option><option>تلف (تخزين / حرارة)</option><option>فاقد / سرقة</option><option>استهلاك المحل</option></select></label>
+<label class="field">السبب<select name="reason"><option>تالف / كسر</option><option>منتهي الصلاحية</option><option>تلف (تخزين / حرارة)</option><option>فاقد / سرقة</option><option>استهلاك المنشأة</option></select></label>
 <label class="field">من مخزن<select name="warehouse">{% for w in whs %}<option value="{{ w.pk|unlocalize }}">{{ w.name }}</option>{% endfor %}</select></label>
 <label class="field">التاريخ<input type="date" name="date" value="{{ today }}"></label><label class="field">ملاحظة<input name="note"></label></div>
 <div class="table-wrap" style="margin-top:12px;box-shadow:none"><table class="lines-table"><thead><tr><th style="min-width:240px">الصنف</th><th>الرصيد</th><th style="width:140px">الكمية التالفة</th><th class="n">الخسارة التقريبية</th></tr></thead><tbody id="rows"></tbody></table></div>

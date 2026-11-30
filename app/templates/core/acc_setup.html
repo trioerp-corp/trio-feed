@@ -59,8 +59,8 @@
   <label class="field">التليفون<input name="phone" dir="ltr" value="{{ s.phone }}" maxlength="60"></label>
   <label class="field">العنوان<input name="address" value="{{ s.address }}" maxlength="200"></label>
   {% include "core/_currency.html" %}
-  <label class="field">واتساب صاحب المحل (لملخص اليوم)<input name="owner_whatsapp" dir="ltr" value="{{ s.owner_whatsapp }}" maxlength="20" placeholder="01xxxxxxxxx" inputmode="tel"></label>
-  <label class="field">بريد صاحب المحل (لملخص اليوم)<input name="email_to" dir="ltr" value="{{ s.email_to }}" maxlength="300" placeholder="name@gmail.com" inputmode="email"></label>
+  <label class="field">واتساب المالك (لملخص اليوم)<input name="owner_whatsapp" dir="ltr" value="{{ s.owner_whatsapp }}" maxlength="20" placeholder="01xxxxxxxxx" inputmode="tel"></label>
+  <label class="field">بريد المالك (لملخص اليوم)<input name="email_to" dir="ltr" value="{{ s.email_to }}" maxlength="300" placeholder="name@gmail.com" inputmode="email"></label>
 </div>
 <p class="muted" style="font-size:13px;margin:6px 0 0">إن اخترت ملخص اليوم أو المتابعة من الهاتف في الخطة — تُرسل إلى هؤلاء، ويُربط تليجرام بعد التثبيت من «📱 الموبايل والتقارير».</p>
 <div style="display:flex;gap:16px;align-items:center;margin-top:14px;flex-wrap:wrap">
@@ -76,7 +76,7 @@
 <section class="card sec" id="s2"><h2><i>2</i>نوع النشاط</h2>
 {% if first %}<div style="margin-bottom:12px">{% include "core/_activity.html" %}</div>{% endif %}
 {% if not first %}<input type="hidden" name="business" value="{{ s.business }}">{% if s.activity.name %}<p style="margin:0 0 6px">النشاط: <b>{{ s.activity.name }}</b></p>{% endif %}
-<p style="margin:0">النوع الأساسي: <b>{% for k, b in business %}{% if k == s.business %}{{ b.0 }}{% endif %}{% endfor %}</b> — <span class="muted">ثابت ولا يتغير بعد تجهيز المحل.</span></p>
+<p style="margin:0">النوع الأساسي: <b>{% for k, b in business %}{% if k == s.business %}{{ b.0 }}{% endif %}{% endfor %}</b> — <span class="muted">ثابت ولا يتغير بعد تجهيز المنشأة.</span></p>
 {% else %}<p class="muted" style="margin:0 0 8px;font-size:13px">النوع الأساسي (يُحدَّد تلقائيًا من النشاط المكتوب):</p>
 <div class="choice">{% for k, b in business %}
 <label><input type="radio" name="business" value="{{ k }}" {% if s.business == k and not first or first and k == 'market' or business|length == 1 %}checked{% endif %}><b>{{ b.0 }}</b>
@@ -96,7 +96,7 @@
 </section>
 
 <section class="card sec branches-only" id="sB"><h2><i>4</i>الفروع</h2>
-<p class="muted" style="margin-top:0">الفرع الرئيسي موجود تلقائيًا (باسم المشروع). أضف الفروع الأخرى: يُنشأ لكل فرع مخزن وخزينة وأجهزة كاشير، ويرى مديره فرعه فقط — ويرى صاحب النشاط الجميع.
+<p class="muted" style="margin-top:0">الفرع الرئيسي موجود تلقائيًا (باسم المشروع). أضف الفروع الأخرى: يُنشأ لكل فرع مخزن وخزينة وأجهزة كاشير، ويرى مديره فرعه فقط — ويرى المالك الجميع.
 تعمل الفروع على البرنامج المثبت على جهاز الفرع الرئيسي من خلال رابط آمن (يستمر الكاشير في البيع إن انقطع الإنترنت ويزامن عند عودته).</p>
 {% if branches_existing %}<div class="attn" style="margin-bottom:8px"><span>الفروع الموجودة</span><b>{% for b in branches_existing %}{{ b.name }}{% if not forloop.last %} · {% endif %}{% endfor %}</b></div>{% endif %}
 <div class="g2" style="max-width:520px"><label class="field">{% if first %}عدد الفروع غير الرئيسي{% else %}فروع جديدة تتضاف{% endif %}<input type="number" id="bcount" min="0" max="30" value="{% if first %}1{% else %}0{% endif %}" dir="ltr"></label></div>
@@ -105,7 +105,7 @@
 </section>
 
 <section class="card sec" id="s4"><h2><i>4</i>المستخدمين</h2>
-<p class="muted" style="margin-top:0">لكل مستخدم اسمه وكلمة سره. «صاحب المحل / المدير» هو من يعتمد الإلغاء والتعديل ويطّلع على الأموال. والكاشير يبيع ويفتح الأجهزة فقط.</p>
+<p class="muted" style="margin-top:0">لكل مستخدم اسمه وكلمة سره. «المالك / المدير» هو من يعتمد الإلغاء والتعديل ويطّلع على الأموال. والكاشير يبيع ويفتح الأجهزة فقط.</p>
 <div class="g2" style="max-width:520px"><label class="field">عدد المستخدمين<input type="number" id="ucount" min="1" max="50" value="2" dir="ltr"></label></div>
 <div class="rows" id="users" style="margin-top:10px"></div>
 <input type="hidden" name="user_rows" id="user_rows" value="0">
@@ -255,7 +255,7 @@ function renum(){
 }
 function setUsers(n){
   n=Math.max(1,Math.min(50,n|0));
-  while(users.children.length<n){const k=users.children.length;users.appendChild(userRow(k===0&&!D.existing.length?{name:'صاحب المحل',username:'',role:'owner'}:{name:'',username:'',role:'cashier'},k,false));}
+  while(users.children.length<n){const k=users.children.length;users.appendChild(userRow(k===0&&!D.existing.length?{name:'المالك',username:'',role:'owner'}:{name:'',username:'',role:'cashier'},k,false));}
   while(users.children.length>n && users.lastElementChild.querySelector('.x')) users.lastElementChild.remove();
   renum();
 }

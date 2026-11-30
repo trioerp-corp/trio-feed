@@ -33,7 +33,7 @@ def summary_text(day):
 
     text = whatsapp_text(day)
     if mobile.on() and mobile.link():
-        text += f"\nتابع محلك لحظة بلحظة: {mobile.link()}"
+        text += f"\nتابع منشأتك لحظة بلحظة: {mobile.link()}"
     return text
 
 
@@ -105,7 +105,7 @@ def _deliver(s, subject, text, out, label=""):
             out.append((f"تليجرام{tag}", False, str(e)))
     if s.report_email and not via_mail:
         if not s.email_to:
-            out.append((f"البريد{tag}", False, "اكتب بريد صاحب المحل في الإعدادات ← ملخص اليوم"))
+            out.append((f"البريد{tag}", False, "اكتب بريد المالك في الإعدادات ← ملخص اليوم"))
         else:
             try:
                 send_email(s, subject, text)

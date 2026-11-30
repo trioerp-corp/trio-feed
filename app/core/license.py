@@ -267,7 +267,7 @@ def renew_wa(s=None):
     from urllib.parse import quote
 
     name = getattr(s, "name", "") if s else ""
-    return f"https://wa.me/{RENEW_WA}?text=" + quote(f"أرغب في تجديد اشتراك Trio السنوي\nالمحل: {name}\nكود الجهاز: {machine_code()}")
+    return f"https://wa.me/{RENEW_WA}?text=" + quote(f"أرغب في تجديد اشتراك Trio السنوي\nالمنشأة: {name}\nكود الجهاز: {machine_code()}")
 
 
 def blocked(st):
@@ -296,4 +296,4 @@ def branch_room(exclude=None):
         qs = qs.exclude(pk=exclude)
     n, cap = qs.count(), allowed_branches()
     if n >= cap:
-        raise ValidationError(f"الفروع المدفوعة {cap} من {cap} — كل فرع إضافي 500 ج سنويًا. ادفع الفرع الإضافي من صفحة «الفروع» أو تواصل مع Trio: 01228827915")
+        raise ValidationError(f"الفروع المدفوعة {cap} من {cap} — لإضافة فرع اطلبه من صفحة «الفروع» أو تواصل مع Trio: 01228827915")

@@ -88,7 +88,7 @@ def page(request):
     ok = feed.state().get("ok")
     from urllib.parse import quote
 
-    wa = "https://wa.me/201228827915?text=" + quote(f"أرغب في الاشتراك في Trio\nالمحل: {s.name}\nكود الجهاز: {LIC.machine_code()}")
+    wa = "https://wa.me/201228827915?text=" + quote(f"أرغب في الاشتراك في Trio\nالمنشأة: {s.name}\nكود الجهاز: {LIC.machine_code()}")
     from . import pay
     from .modules import shop_prices
 

@@ -21,7 +21,7 @@ def _owner(request):
     from pos.branches import is_owner_level
 
     if not (request.user.is_superuser or is_owner_level(request.user)):
-        raise PermissionDenied("هذه الصفحة لصاحب النشاط")
+        raise PermissionDenied("هذه الصفحة للمالك")
 
 
 def _fetch_now():

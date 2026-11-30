@@ -46,7 +46,7 @@ def _can_files(u):
 
 def _owner(request):
     if not V.is_owner(request.user):
-        raise PermissionDenied("هذه الصفحة لصاحب العيادة")
+        raise PermissionDenied("هذه الصفحة للمالك")
 
 
 def _errs(request, e):
@@ -226,7 +226,7 @@ def home(request, reception=False):
                 messages.success(request, f"فُتح الدرج باسم {sh.cashier} ✔")
             elif a == "drawer_close":
                 sh = C.end_shift(request.user, request.POST.get("counted"))
-                messages.success(request, f"أُغلق الدرج — المبلغ المعدود {_CUR.fmt(sh.counted_cash)}. يراجع صاحب العيادة الفرق عند تقفيل اليوم ✔")
+                messages.success(request, f"أُغلق الدرج — المبلغ المعدود {_CUR.fmt(sh.counted_cash)}. يراجع المالك الفرق عند تقفيل اليوم ✔")
             elif a in ("online_ok", "online_no"):  # 1.25 a booking request from the clinic's page
                 from . import online as ON
                 from .models import OnlineBooking
@@ -332,7 +332,7 @@ def doctor_screen(request):
 
 @guard
 def owner_board(request):
-    """«لوحة صاحب العيادة»: the money of the clinic in one page — today, this month, by doctor, what is owed."""
+    """«لوحة المالك»: the money of the clinic in one page — today, this month, by doctor, what is owed."""
     _owner(request)
     from pos.services import customer_balance  # noqa: F401
 
@@ -557,7 +557,7 @@ def visit(request, pk):
                             price = _dec(request.POST.get(f"price_{ln.pk}"), ln.price) if f"price_{ln.pk}" in request.POST else ln.price
                             if not can_price:  # the price list is the owner's: the reception / doctor cannot lower a service
                                 if price != ln.price:
-                                    raise ValidationError(f"تغيير سعر «{ln.item.name}» لصاحب العيادة فقط")
+                                    raise ValidationError(f"تغيير سعر «{ln.item.name}» للمالك فقط")
                                 if ln.item.item_type == "service" and qty != qty.to_integral_value():
                                     raise ValidationError(f"كمية «{ln.item.name}» عدد صحيح")
                             elif price != ln.price:

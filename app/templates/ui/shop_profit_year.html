@@ -22,7 +22,7 @@
 
 <div class="split">
 <div class="main"><div class="card"><h2>نصيب كل شريك في السنة</h2>
-<div class="table-wrap" style="border:0"><table><thead><tr><th>الشريك</th><th class="n">النسبة</th><th class="n">نصيبه</th><th class="n">سحب في السنة</th><th class="n">المتبقي له داخل المحل</th><th class="n">منه نقدي</th><th class="n">منه بضاعة</th><th class="n">منه أخرى</th></tr></thead><tbody>
+<div class="table-wrap" style="border:0"><table><thead><tr><th>الشريك</th><th class="n">النسبة</th><th class="n">نصيبه</th><th class="n">سحب في السنة</th><th class="n">المتبقي له داخل المنشأة</th><th class="n">منه نقدي</th><th class="n">منه بضاعة</th><th class="n">منه أخرى</th></tr></thead><tbody>
 {% for r in rows %}<tr><td><b>{{ r.name }}</b></td><td class="n">{{ r.pct|floatformat:"-2" }}%</td><td class="n"><b>{{ r.share|money:0 }}</b></td><td class="n">{{ r.drawn|money:0 }}</td><td class="n"><b>{{ r.left|money:0 }}</b></td>
 <td class="n">{{ r.cash|money:0 }}</td><td class="n">{{ r.stock|money:0 }}</td><td class="n">{{ r.other|money:0 }}</td></tr>{% endfor %}</tbody></table></div>
 {% if untagged %}<p class="note">مسحوبات {{ untagged|money:0 }} من درج الكاشير دون تحديد شريك.</p>{% endif %}</div></div>

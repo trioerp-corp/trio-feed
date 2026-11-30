@@ -16,7 +16,7 @@ from . import modules as M
 from .models import CompanySettings, UserFlag
 
 DEV_USER = "Trio"
-ROLES = {"owner": ("مدير المحل", "صاحب المحل / المدير"), "branch_manager": ("", "مدير فرع"), "cashier": ("كاشير", "كاشير"),
+ROLES = {"owner": ("مدير المحل", "المالك / المدير"), "branch_manager": ("", "مدير فرع"), "cashier": ("كاشير", "كاشير"),
          "storekeeper": ("أمين مخزن", "أمين مخزن"), "accountant": ("محاسب", "محاسب"), "custom": ("", "مسمى خاص (اختر الصلاحيات)")}
 LEGACY_GROUPS = ("أمين مخزن", "محاسب")
 LOGO_TYPES = {"png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg", "webp": "image/webp", "gif": "image/gif", "svg": "image/svg+xml"}
@@ -62,7 +62,7 @@ SHOP_NAME_MAX = 60  # the name on the receipt, the top bar and the reports
 
 def check_shop_name(name):
     if len(name) > SHOP_NAME_MAX:
-        raise ValidationError(f"اسم المحل طويل ({len(name)} حرفًا) — الحد الأقصى {SHOP_NAME_MAX} حرفًا، اكتب الاسم المختصر الذي يظهر على الإيصال")
+        raise ValidationError(f"اسم المنشأة طويل ({len(name)} حرفًا) — الحد الأقصى {SHOP_NAME_MAX} حرفًا، اكتب الاسم المختصر الذي يظهر على الإيصال")
 
 
 def clean(data):
@@ -132,7 +132,7 @@ def clean(data):
                                  m_email=(b.get("m_email") or "").strip()))
     if not any(u["role"] == "owner" and u["active"] and not u["branch"] for u in users) and not get_user_model().objects.filter(
             groups__name="مدير المحل", is_active=True).exists():
-        raise ValidationError("يجب وجود مستخدم واحد على الأقل بصلاحية «صاحب المحل / المدير»")
+        raise ValidationError("يجب وجود مستخدم واحد على الأقل بصلاحية «المالك / المدير»")
     stations = []
     if "gaming" in mods:
         for g in data.get("stations", []):
@@ -186,9 +186,9 @@ def wa_number(v):
 
 
 def shop_store_name(business, act=None):
-    """The shop's only store in its own word: a market's «المحل», a hall's «البوفيه», a café's bar, a restaurant's store."""
+    """The shop's only store in its own word: a market's «المنشأة», a hall's «البوفيه», a café's bar, a restaurant's store."""
     if business in ("market", "retail"):
-        return "المحل"
+        return "المنشأة"
     if business == "gaming":
         return "البوفيه"
     if business == "cafe" and (act or {}).get("key") in ("cafe", "juice"):
@@ -257,6 +257,14 @@ def apply(data, logo=None, logo_name=""):
 
         s.control_url = control.url(s)
     s.setup_done = True
+    try:  # 1.26.4: the language the business was set up in is its language from now on
+        from core.currency import lang as _cur_lang
+        from core.i18n_mw import lock, prefs
+
+        if not prefs().get("locked"):
+            lock(_cur_lang() or "ar")
+    except Exception:  # noqa: BLE001
+        pass
     s.save()
     made = {}
     if cfg["branches"]:

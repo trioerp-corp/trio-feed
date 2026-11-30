@@ -246,7 +246,7 @@ def advance(d, to, *, by="", at=None, rider=None, device=None, uid=""):
     if d.stage == "void" or d.order.cancelled:
         raise ValidationError("الطلب ملغي")
     if to not in FLOW:
-        raise ValidationError("مرحلة غير معروفة" if to != "void" else "الإلغاء من صاحب المحل فقط (طلب إلغاء الفاتورة)")
+        raise ValidationError("مرحلة غير معروفة" if to != "void" else "الإلغاء من المالك فقط (طلب إلغاء الفاتورة)")
     if device is not None and d.order.device_id and d.order.device.branch_id != device.branch_id:
         raise ValidationError("طلب الدليفري من فرع آخر")
     if FLOW.index(to) <= FLOW.index(d.stage):

@@ -1,6 +1,6 @@
-{% extends "base.html" %}{% load gg %}{% block title %}لوحة صاحب العيادة{% endblock %}
+{% extends "base.html" %}{% load gg %}{% block title %}لوحة المالك{% endblock %}
 {% block content %}
-<div class="page-head"><div><h1>📊 لوحة صاحب العيادة</h1><p class="muted" style="margin:0">{{ d1|date:"d/m/Y" }} — {{ d2|date:"d/m/Y" }}</p></div></div>
+<div class="page-head"><div><h1>📊 لوحة المالك</h1><p class="muted" style="margin:0">{{ d1|date:"d/m/Y" }} — {{ d2|date:"d/m/Y" }}</p></div></div>
 <form class="filters" method="get"><label>من<input type="date" name="d1" value="{{ d1|date:'Y-m-d' }}"></label><label>حتى<input type="date" name="d2" value="{{ d2|date:'Y-m-d' }}"></label><button>عرض</button></form>
 <section class="grid" style="margin-bottom:16px">
 <div class="card kpi hero"><span class="k">إيراد الفترة</span><span class="v">{{ total|money:0 }}</span><span class="k">{{ visits }} زيارة · {{ new_patients }} مريض جديد</span></div>

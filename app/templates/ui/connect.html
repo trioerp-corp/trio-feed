@@ -4,7 +4,7 @@
 .lnk{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.lnk code{user-select:all;direction:ltr;background:var(--bg);padding:6px 10px;border-radius:8px;font-size:13px;word-break:break-all}
 .how{margin:10px 0 0;padding-inline-start:20px;color:var(--muted);font-size:14px}.how li{margin:3px 0}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2E9E5B;margin-inline-end:6px}
 .dot.off{background:#C9A227}.two{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}.two>div{flex:1 1 260px}</style>
-<div class="page-head"><div><h1>📱 الموبايل والتقارير</h1><p class="muted" style="margin:0">تابع محلك من هاتفك، واختر أين يصلك ملخص اليوم.</p></div></div>
+<div class="page-head"><div><h1>📱 الموبايل والتقارير</h1><p class="muted" style="margin:0">تابع منشأتك من هاتفك، واختر أين يصلك ملخص اليوم.</p></div></div>
 <div class="split"><div class="main">
 
 <section class="card" style="margin-bottom:18px"><h2>📱 {{ names.mobile }}</h2>
@@ -18,9 +18,9 @@
 <ol class="how"><li>افتح الرابط على هاتفك (امسح الكود بالكاميرا، أو أرسله لنفسك عبر واتساب).</li>
 <li><b>أندرويد:</b> من كروم اضغط ⋮ ← «إضافة إلى الشاشة الرئيسية» (أو «تثبيت التطبيق»).</li>
 <li><b>آيفون:</b> من Safari اضغط زر المشاركة ⬆️ ← «إضافة إلى الشاشة الرئيسية».</li>
-<li>ستجد أيقونة <b>Trio</b> على هاتفك — اضغطها في أي وقت لمتابعة محلك.</li></ol>
+<li>ستجد أيقونة <b>Trio</b> على هاتفك — اضغطها في أي وقت لمتابعة منشأتك.</li></ol>
 </div><div><div class="qr">{{ qr|safe }}</div><p class="muted" style="font-size:12px;margin:6px 0 0">امسحه بكاميرا الهاتف</p></div></div>
-{% if owner %}<div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)"><h3 style="margin:0 0 6px">🔐 هاتف صاحب المحل: سحب وموافقات ومشتريات</h3>
+{% if owner %}<div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)"><h3 style="margin:0 0 6px">🔐 هاتف المالك: سحب وموافقات ومشتريات</h3>
 <p class="muted" style="margin:0 0 8px;font-size:14px">اربط هاتفك مرة واحدة، وبعدها من الأيقونة نفسها Trio تقدر: <b>تسحب مبالغ على حسابك</b> (من الدرج أو أرصدة البطاقات)، <b>توافق على طلبات الكاشير أو ترفضها</b>، و<b>تضيف فاتورة مشتريات</b> أثناء الشراء. يُنفَّذ كل أمر هنا على البرنامج خلال دقيقة إن كان الجهاز يعمل (أو فور تشغيله)، ويُوقَّع بمفتاح هاتفك فقط.</p>
 {% if pair %}<div class="two"><div><p style="margin:0 0 6px">امسح الكود بهاتفك — أو افتح أيقونة Trio واضغط «اربط الهاتف» واكتب:</p>
 <p style="margin:0 0 6px"><b dir="ltr" style="font-size:22px;letter-spacing:2px;user-select:all">{{ pair.code }}</b></p>
@@ -43,14 +43,14 @@
 <section class="card"><h2>📨 ملخص اليوم</h2>
 {% if any_report %}
 <form method="post">{% csrf_token %}<input type="hidden" name="action" value="contacts">
-{% if 'report_whatsapp' in mods %}<label class="field">رقم واتساب صاحب المحل<input name="whatsapp" value="{{ s.owner_whatsapp }}" placeholder="01xxxxxxxxx" dir="ltr" inputmode="tel"></label>
+{% if 'report_whatsapp' in mods %}<label class="field">رقم واتساب المالك<input name="whatsapp" value="{{ s.owner_whatsapp }}" placeholder="01xxxxxxxxx" dir="ltr" inputmode="tel"></label>
 <p class="muted" style="font-size:13px;margin:-4px 0 10px">واتساب: زر «📲 الملخص على واتساب» في تقفيل اليوم يفتح الرسالة جاهزة لرقمك.</p>{% else %}<input type="hidden" name="whatsapp" value="{{ s.owner_whatsapp }}">{% endif %}
 {% if 'report_email' in mods %}<label class="field">البريد الذي يصله الملخص كل يوم<input name="email" value="{{ s.email_to }}" placeholder="name@gmail.com" dir="ltr" inputmode="email"></label>
-<p class="muted" style="font-size:13px;margin:-4px 0 10px">{% if own_mail %}يُرسل من بريد المحل المسجّل.{% else %}يُرسل تلقائيًا من Trio — لا يحتاج إلى كلمة سر.{% endif %} أكثر من بريد: افصل بفاصلة.</p>{% else %}<input type="hidden" name="email" value="{{ s.email_to }}">{% endif %}
+<p class="muted" style="font-size:13px;margin:-4px 0 10px">{% if own_mail %}يُرسل من بريد المنشأة المسجّل.{% else %}يُرسل تلقائيًا من Trio — لا يحتاج إلى كلمة سر.{% endif %} أكثر من بريد: افصل بفاصلة.</p>{% else %}<input type="hidden" name="email" value="{{ s.email_to }}">{% endif %}
 {% if 'report_telegram' in mods or 'report_email' in mods %}<label class="field">ساعة الإرسال إن لم يُقفل اليوم (0–23)<input name="report_hour" value="{{ s.report_hour }}" inputmode="numeric" style="max-width:120px"></label>{% endif %}
 <div class="actions"><button>حفظ</button></div></form>
 {% if 'report_telegram' in mods %}<div style="border-top:1px solid var(--line);margin-top:14px;padding-top:12px"><h3 style="margin:0 0 6px">تليجرام</h3>
-{% if own_bot %}<p class="muted" style="margin:0">يُرسل إلى بوت المحل المسجّل.</p>
+{% if own_bot %}<p class="muted" style="margin:0">يُرسل إلى بوت المنشأة المسجّل.</p>
 {% elif tg %}<div class="two"><div><p style="margin:0 0 8px">اضغط الزر من هاتفك (أو امسح الكود) ← سيفتح تليجرام ← اضغط <b>Start</b>. تم — سيصلك الملخص هناك كل يوم.</p>
 <p class="muted" style="margin:0 0 8px;font-size:13px">{% if tg_chats %}<span class="dot"></span>مربوط على {{ tg_chats }} حساب تليجرام{% elif tg_chats == 0 %}<span class="dot off"></span>لم يربط أحد بعد — بعد أن تضغط Start ارجع حدّث الصفحة{% else %}تعذّر معرفة الحالة الآن (الإنترنت؟){% endif %}</p>
 <a class="btn" href="{{ tg }}" target="_blank" rel="noopener">افتح تليجرام واربط</a> <span class="muted" style="font-size:12px">يمكن لشريكك الربط بالطريقة نفسها.</span></div>

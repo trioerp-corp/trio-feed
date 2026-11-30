@@ -36,7 +36,7 @@ def page(request):
     if not request.user.has_perm("inventory.view_item"):
         raise PermissionDenied
     if not V.enabled() and not Item.objects.filter(variant_of__isnull=True, extra__has_key="grid").exists():
-        raise Http404("المقاسات والألوان لا تخص نشاط هذا المحل")  # 1.24.1: a pharmacy / supermarket never reaches it by URL
+        raise Http404("المقاسات والألوان لا تخص نشاط هذه المنشأة")  # 1.24.1: a pharmacy / supermarket never reaches it by URL
     P = request.POST
     if request.method == "POST":
         if not request.user.has_perm("inventory.change_item"):
@@ -93,7 +93,7 @@ def report(request):
     if not request.user.has_perm("inventory.view_item"):
         raise PermissionDenied
     if not V.enabled() and not Item.objects.filter(variant_of__isnull=True, extra__has_key="grid").exists():
-        raise Http404("المقاسات والألوان لا تخص نشاط هذا المحل")  # 1.24.1: a pharmacy / supermarket never reaches it by URL
+        raise Http404("المقاسات والألوان لا تخص نشاط هذه المنشأة")  # 1.24.1: a pharmacy / supermarket never reaches it by URL
     from ui.shop import _range
 
     cat = request.GET.get("cat") or ""

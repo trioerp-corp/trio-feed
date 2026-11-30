@@ -1,4 +1,4 @@
-"""«هاتف صاحب المحل»: the owner, away from the shop, takes money out (recorded as his drawing), approves / refuses the cashiers'
+"""«هاتف المالك»: the owner, away from the shop, takes money out (recorded as his drawing), approves / refuses the cashiers'
 requests and adds a purchase invoice he paid in the street — from the Trio icon on his phone.
 
 Nothing can reach the shop's computer from outside: the phone leaves its order at Trio's Worker, and this program picks the
@@ -36,7 +36,7 @@ def _derive(code, what):
     return hashlib.sha256(f"trio-{what}:{code.replace('-', '').upper()}".encode()).hexdigest()
 
 
-def start_pair(user, name="هاتف صاحب المحل"):
+def start_pair(user, name="هاتف المالك"):
     """→ (code shown on the screen, link with the code in its #fragment — the browser never sends it to any server)."""
     s = CompanySettings.get()
     if not mobile.on(s):
@@ -150,7 +150,7 @@ def _purchase(owner, b):
 
     wh = br.warehouse if br and br.warehouse_id else Warehouse.objects.filter(active=True).first()
     _, _, msg = PUR.record(warehouse=wh, supplier=sup, date=timezone.localdate(), lines=rows, invoice=str(b.get("invoice", ""))[:30],
-                           pay=pay, box=box, user=owner, note="من هاتف صاحب المحل")
+                           pay=pay, box=box, user=owner, note="من هاتف المالك")
     return msg
 
 
@@ -165,7 +165,7 @@ def run(c):
         if not phone or not _mac_ok(phone, c):
             raise ValidationError("هذا الأمر ليس من هاتف مربوط بالبرنامج — تم تجاهله")
         if not phone.user.is_active:
-            raise ValidationError("حساب صاحب المحل هذا مُغلق")
+            raise ValidationError("حساب المالك هذا مُغلق")
         b = json.loads(c["body"])
         rec.body = b
         b["_id"] = rec.cid
@@ -183,7 +183,7 @@ def run(c):
     try:
         from . import audit
 
-        audit.log("phone", rec, summary=f"هاتف صاحب المحل: {rec.kind} — {rec.result}"[:300])
+        audit.log("phone", rec, summary=f"هاتف المالك: {rec.kind} — {rec.result}"[:300])
     except Exception:  # noqa: BLE001
         pass
     return rec

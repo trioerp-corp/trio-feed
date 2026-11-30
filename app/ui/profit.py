@@ -110,5 +110,5 @@ def partners_save(request):
             sp.save()
             keep.append(sp.pk)
         ShopPartner.objects.exclude(pk__in=keep).update(active=False)
-    messages.success(request, "تم حفظ الشركاء ونسبهم ✔" if rows else "أُلغيت الشراكة — الربح كله لصاحب المحل")
+    messages.success(request, "تم حفظ الشركاء ونسبهم ✔" if rows else "أُلغيت الشراكة — الربح كله للمالك")
     return redirect("/ui/shop/profit/#partners")

@@ -442,7 +442,7 @@ def checkout(v: Visit, user=None, *, paid_card=0, paid_credit=0, discount=0, kin
     if disc and not _trusted(user) and not approver:
         cap = L.q2(gross * ClinicSettings.get().max_discount_pct / 100)
         if disc > cap:
-            raise ValidationError(f"الخصم أكبر من المسموح للاستقبال ({_CUR.fmt(cap)}) — يكتب صاحب العيادة اسمه وكلمة سره للموافقة")
+            raise ValidationError(f"الخصم أكبر من المسموح للاستقبال ({_CUR.fmt(cap)}) — يكتب المالك اسمه وكلمة سره للموافقة")
     paid_card, paid_credit = L.q2(Decimal(str(paid_card or 0))), L.q2(Decimal(str(paid_credit or 0)))
     ins, ins_amt = None, Z
     if insured:

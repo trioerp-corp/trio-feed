@@ -9,7 +9,7 @@
 <div class="card kpi hero"><span class="k">مبيعات اليوم</span><span class="v">{{ t.net|money:0 }}</span><span class="k">{{ t.n|count:"فاتورة" }}{% if t.returns %} — مرتجع {{ t.returns|money:0 }}{% endif %}</span></div>
 <div class="card kpi"><span class="k">نقدي / بطاقة</span><span class="v">{{ t.cash|money:0 }}</span><span class="k">بطاقات ومحافظ {{ t.card|money:0 }}</span></div>
 <div class="card kpi"><span class="k">{{ drawer.name|default:"الخزينة" }}</span><span class="v">{{ drawer_bal|money:0 }}</span><span class="k">الرصيد الدفتري</span></div>
-{% if not branch_locked %}<div class="card kpi gold"><span class="k">{% if has_partners %}حساب الشركاء (جاري){% else %}رصيد صاحب المحل{% endif %}</span><span class="v">{{ owner|money:0 }}</span><span class="k">{% if owner >= 0 %}مستحق له لدى المحل{% else %}مستحق عليه للمحل{% endif %}</span></div>{% endif %}
+{% if not branch_locked %}<div class="card kpi gold"><span class="k">{% if has_partners %}حساب الشركاء (جاري){% else %}رصيد المالك{% endif %}</span><span class="v">{{ owner|money:0 }}</span><span class="k">{% if owner >= 0 %}مستحق له لدى المنشأة{% else %}مستحق عليه للمنشأة{% endif %}</span></div>{% endif %}
 <div class="card kpi"><span class="k">قيمة المخزون</span><span class="v">{{ stock_value|money:0 }}</span><span class="k">بالتكلفة</span></div></section>
 <h2>التطبيقات</h2>
 <section class="tiles" style="margin-bottom:24px">

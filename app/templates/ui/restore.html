@@ -1,10 +1,10 @@
 {% extends "base.html" %}{% block title %}استرجاع نسخة احتياطية{% endblock %}
 {% block content %}
-<div class="page-head"><div><h1>♻️ استرجاع نسخة احتياطية</h1><p class="muted" style="margin:0">{% if who == "fresh" %}جهاز جديد؟ استرجع بيانات المحل من نسخة جوجل درايف أو أي نسخة لديك.{% else %}ستحل بيانات النسخة محل بيانات اليوم — وقبل ذلك نحفظ نسخة أمان من الآن.{% endif %}</p></div>
+<div class="page-head"><div><h1>♻️ استرجاع نسخة احتياطية</h1><p class="muted" style="margin:0">{% if who == "fresh" %}جهاز جديد؟ استرجع بيانات المنشأة من نسخة جوجل درايف أو أي نسخة لديك.{% else %}ستحل بيانات النسخة منشأة بيانات اليوم — وقبل ذلك نحفظ نسخة أمان من الآن.{% endif %}</p></div>
 {% if who == "owner" %}<a class="btn light" href="{% url 'shop_settings' %}">← الإعدادات</a>{% else %}<a class="btn light" href="/trio/">← رجوع</a>{% endif %}</div>
 {% if step == "confirm" %}
 <div class="card" style="max-width:640px"><h2>محتوى النسخة</h2>
-<table><tbody><tr><th>المحل</th><td><b>{{ facts.shop|default:"—" }}</b>{% if not same %} <span class="badge red">ليس اسم هذا المحل نفسه ({{ s.name }})</span>{% endif %}</td></tr>
+<table><tbody><tr><th>المنشأة</th><td><b>{{ facts.shop|default:"—" }}</b>{% if not same %} <span class="badge red">ليس اسم هذه المنشأة نفسها ({{ s.name }})</span>{% endif %}</td></tr>
 <tr><th>آخر بيع</th><td dir="ltr" style="text-align:right">{{ facts.last_sale|default:"—"|slice:":16" }}</td></tr>
 <tr><th>آخر قيد</th><td>{{ facts.last_entry|default:"—" }}</td></tr><tr><th>عدد الفواتير</th><td>{{ facts.orders|default:"0" }}</td></tr><tr><th>المستخدمين</th><td>{{ facts.users }}</td></tr>
 <tr><th>الملف</th><td dir="ltr" style="text-align:right;font-size:12px">{{ src }}</td></tr></tbody></table>

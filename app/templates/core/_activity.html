@@ -1,6 +1,6 @@
 {# «ما نشاطك؟»: free text + the program's live preview of what it will set up (core/activities) #}
 <label class="field">ما نشاطك؟ اكتبه بكلماتك<input name="activity" id="actText" {% if act_required %}required{% endif %} maxlength="200" list="actList" autocomplete="off"
-  value="{{ act_value|default:'' }}" placeholder="مثلًا: محل قطع غيار سيارات ملاكي، صيدلية، أدوات كهربائية…"></label>
+  value="{{ act_value|default:'' }}" placeholder="مثلًا: متجر قطع غيار سيارات ملاكي، صيدلية، أدوات كهربائية…"></label>
 <datalist id="actList">{% for a in act_library %}<option value="{{ a }}">{% endfor %}</datalist>
 <div id="actPrev" class="act-prev" hidden></div>
 <style>.act-prev{border:1px dashed var(--line,#dce5ef);border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.8;background:var(--soft,#f1f6fb)}

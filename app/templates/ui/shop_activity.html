@@ -1,6 +1,6 @@
-{% extends "base.html" %}{% block title %}نشاط المحل{% endblock %}
+{% extends "base.html" %}{% block title %}نشاط المنشأة{% endblock %}
 {% block content %}
-<div class="page-head"><div><h1>نشاط المحل</h1><p class="muted" style="margin:0">اكتب نشاطك بكلماتك ويُضبط البرنامج عليه: التصنيفات، والبيانات الإضافية لكل {{ act.item }} (مثل رقم القطعة أو المقاس)، والبحث بها في الكاشير. ولا تتغيّر الأصناف والأرصدة الموجودة لديك.</p></div></div>
+<div class="page-head"><div><h1>نشاط المنشأة</h1><p class="muted" style="margin:0">اكتب نشاطك بكلماتك ويُضبط البرنامج عليه: التصنيفات، والبيانات الإضافية لكل {{ act.item }} (مثل رقم القطعة أو المقاس)، والبحث بها في الكاشير. ولا تتغيّر الأصناف والأرصدة الموجودة لديك.</p></div></div>
 <div class="card" style="max-width:760px">
 <p style="margin:0 0 10px">الآن: <b>{{ act.name }}</b> <span class="muted">({{ act.base_name }})</span></p>
 <form method="post">{% csrf_token %}{% include "core/_activity.html" %}

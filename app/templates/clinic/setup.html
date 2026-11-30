@@ -34,7 +34,7 @@
 <p class="muted" style="font-size:12px;margin:0 0 8px">0 يوم = لا توجد إعادة · سعر 0 = إعادة مجانية.</p><button>حفظ</button></form></section>
 <section class="card" style="margin-bottom:16px" id="disc"><h2>خصم الاستقبال</h2><form method="post">{% csrf_token %}<input type="hidden" name="action" value="disc_cap">
 <label class="field">أقصى خصم يمنحه الاستقبال دون موافقتك (% من الحساب)<input name="max_discount_pct" inputmode="decimal" dir="ltr" value="{{ cs.max_discount_pct|floatformat:-2|unlocalize }}"></label>
-<p class="muted" style="font-size:12px;margin:0 0 8px">0 = لا خصم إلا بموافقتك (تكتب اسم المستخدم وكلمة السر على شاشة الاستقبال). كل خصم يظهر في «لوحة صاحب العيادة» وعلى الموبايل باسم من منحه.</p><button>حفظ</button></form></section>
+<p class="muted" style="font-size:12px;margin:0 0 8px">0 = لا خصم إلا بموافقتك (تكتب اسم المستخدم وكلمة السر على شاشة الاستقبال). كل خصم يظهر في «لوحة المالك» وعلى الموبايل باسم من منحه.</p><button>حفظ</button></form></section>
 <section class="card" style="margin-bottom:16px" id="online"><h2>🌐 الحجز أونلاين</h2>
 <p class="muted" style="font-size:12.5px;margin:0 0 8px">صفحة للعيادة على الإنترنت: يختار المريض الطبيب والخدمة واليوم وموعدًا متاحًا من مواعيد الطبيب، فيصل الطلب إلى الاستقبال «حجز أونلاين» ليؤكده أو يعتذر، ويظهر الرد للمريض على الصفحة نفسها.</p>
 <form method="post">{% csrf_token %}<input type="hidden" name="action" value="online">
@@ -58,7 +58,7 @@
 <label class="field">الموبايل<input name="phone" dir="ltr" value="{{ edit_doc.phone|default:'' }}"></label>
 <label class="field">مواعيد العيادة (تُطبع على الروشتة)<input name="hours" maxlength="200" placeholder="مثلًا: السبت إلى الخميس 5 – 10 مساءً" value="{{ edit_doc.hours|default:'' }}"></label>
 <label class="field">نسبته % من الكشف والخدمات<input name="share_pct" inputmode="decimal" dir="ltr" value="{% if edit_doc %}{{ edit_doc.share_pct|unlocalize }}{% else %}0{% endif %}"></label>
-<p class="muted" style="font-size:12px;margin:-4px 0 8px">0 = صاحب العيادة أو براتب (الراتب من «الأموال»).</p>
+<p class="muted" style="font-size:12px;margin:-4px 0 8px">0 = المالك أو براتب (الراتب من «الأموال»).</p>
 <label class="field">أقصى عدد كشوفات في اليوم<input name="max_per_day" inputmode="numeric" dir="ltr" placeholder="فارغ = بلا حد" value="{{ edit_doc.max_per_day|default_if_none:'' }}"></label>
 <fieldset style="border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:0 0 10px"><legend style="font-size:13px">أيام العمل وساعاته</legend><input type="hidden" name="sched" value="1">
 {% for d in sched %}<div style="display:flex;gap:6px;align-items:center;margin-bottom:4px;flex-wrap:wrap"><label style="display:flex;gap:6px;align-items:center;min-width:92px"><input type="checkbox" name="s{{ d.wd }}_on" value="1" {% if d.on %}checked{% endif %}> {{ d.name }}</label>

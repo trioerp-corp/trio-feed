@@ -29,7 +29,7 @@ def _qr_svg(data):
 @login_required
 def connect(request):
     if not can_see_cash(request.user):
-        raise PermissionDenied("هذه الصفحة لصاحب المحل")
+        raise PermissionDenied("هذه الصفحة للمالك")
     s = CompanySettings.get()
     mods = enabled(s)
     if request.method == "POST":
@@ -70,7 +70,7 @@ def connect(request):
             from pos.branches import is_owner_level
 
             if not (request.user.is_superuser or is_owner_level(request.user)):
-                raise PermissionDenied("ربط هاتف صاحب المحل لصاحب المحل فقط")
+                raise PermissionDenied("ربط هاتف المالك للمالك فقط")
             try:
                 if a == "pair":
                     code, plink = OP.start_pair(request.user)
@@ -97,7 +97,7 @@ def connect(request):
     link = mobile.link(s) if "mobile" in mods else ""
     tg = mobile.telegram_link(s) if "report_telegram" in mods and not (s.telegram_token and s.telegram_chat) else ""
     wa_digits = "".join(ch for ch in s.owner_whatsapp if ch.isdigit())
-    send_self = f"https://wa.me/{wa_digits}?text={quote('تابع محلك من الهاتف — افتح هذا الرابط وأضفه إلى الشاشة الرئيسية: ' + link)}" if link else ""
+    send_self = f"https://wa.me/{wa_digits}?text={quote('تابع منشأتك من الهاتف — افتح هذا الرابط وأضفه إلى الشاشة الرئيسية: ' + link)}" if link else ""
     from core.models import OwnerPhone
     from pos.branches import is_owner_level
 
@@ -126,7 +126,7 @@ def menu_qr(request):
     from core import menu_pub
 
     if not can_see_cash(request.user):
-        raise PermissionDenied("هذه الصفحة لصاحب المحل")
+        raise PermissionDenied("هذه الصفحة للمالك")
     s = CompanySettings.get()
     if request.method == "POST":
         a = request.POST.get("action")

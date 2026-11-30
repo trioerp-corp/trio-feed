@@ -187,7 +187,7 @@ def other_business(request):
 
     label = BUSINESS.get(CompanySettings.get().business or "market", ("",))[0]
     try:
-        messages.warning(request, f"هذه الصفحة لا تخص نشاط محلك ({label}) — البرنامج يعرض أجزاء نشاطك فقط، وبياناتك القديمة محفوظة كما هي.")
+        messages.warning(request, f"هذه الصفحة لا تخص نشاط منشأتك ({label}) — البرنامج يعرض أجزاء نشاطك فقط، وبياناتك القديمة محفوظة كما هي.")
     except Exception:  # noqa: BLE001 — no session (API / test client without messages)
         pass
     return redirect("/")

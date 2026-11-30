@@ -270,14 +270,14 @@ def demo_start(request, ctx):
     data = dict(name=(P.get("shop") or "").strip(), phone=(P.get("phone") or "").strip(), address=(P.get("address") or "").strip(), business=business,
                 currency=P.get("currency") or __import__("core.currency", fromlist=["x"]).default_code(P.get("phone") or "", request),
                 plan="basic", activity=act, modules=list(M.defaults("basic", business)), vat_rate="14", devices=n("devices", 1, 1, 10),
-                users=[dict(username=username, first_name=(P.get("owner") or "").strip() or "صاحب المحل", password=password, role="owner", active=True)],
+                users=[dict(username=username, first_name=(P.get("owner") or "").strip() or "المالك", password=password, role="owner", active=True)],
                 stations=stations if business == "gaming" else [], tables=n("tables", 0, 0, 100) if business == "cafe" else 0)
     if business == "gaming":  # the billing block chosen in the wizard; the minimum charge = one block, 5 minutes grace
         blk = P.get("g_round") if P.get("g_round") in ("15", "30", "60") else "15"
         data.update(g_round=blk, g_min=blk, g_grace="5")
     try:
         if not data["name"]:
-            raise ValidationError("اكتب اسم المحل")
+            raise ValidationError("اكتب اسم المنشأة")
         cfg, first = S.apply(data)
     except ValidationError as e:
         messages.error(request, e.messages[0])
@@ -297,7 +297,7 @@ def demo_start(request, ctx):
         s = _CS.get()
         s.menu_cfg = {**(s.menu_cfg or {}), "multi": True}
         s.save(update_fields=["menu_cfg"])
-    messages.success(request, f"أهلًا بك في Trio 👋 — هذه نسخة تجريبية لمدة 14 يومًا بكل الإمكانيات. أكمل تجهيز محلك مرة واحدة هنا.")
+    messages.success(request, f"أهلًا بك في Trio 👋 — هذه نسخة تجريبية لمدة 14 يومًا بكل الإمكانيات. أكمل تجهيز منشأتك مرة واحدة هنا.")
     return redirect("/ui/start/")
 
 
@@ -320,7 +320,7 @@ def self_setup_start(request, s, ctx):
     P = request.POST
     if P.get("action") == "self_request":
         name, phone = P.get("shop", "").strip()[:100], P.get("phone", "").strip()[:40]
-        text = "\n".join([f"طلب كود تثبيت (شراء عبر الإنترنت)", f"المحل: {name}", f"التليفون: {phone}", f"الباقة المطلوبة: {P.get('plan', '')}",
+        text = "\n".join([f"طلب كود تثبيت (شراء عبر الإنترنت)", f"المنشأة: {name}", f"التليفون: {phone}", f"الباقة المطلوبة: {P.get('plan', '')}",
                           f"النشاط: {P.get('business', '')}", f"كود الجهاز: {LIC.machine_code()}"])
         try:
             from .reports_send import send_mail_to

@@ -1,6 +1,6 @@
 {% extends "base.html" %}{% load l10n %}{% block title %}فاتورة مشتريات{% endblock %}
 {% block content %}{% localize off %}
-<div class="page-head"><div><h1>فاتورة مشتريات</h1><p class="muted" style="margin:0">تدخل البضاعة المخزن بسعر الشراء — والدفع: نقدًا، أو آجلًا على المورد، أو جزء نقدًا والباقي آجل، أو من صاحب المحل من جيبه.</p></div></div>
+<div class="page-head"><div><h1>فاتورة مشتريات</h1><p class="muted" style="margin:0">تدخل البضاعة المخزن بسعر الشراء — والدفع: نقدًا، أو آجلًا على المورد، أو جزء نقدًا والباقي آجل، أو من المالك من جيبه.</p></div></div>
 <form method="post" id="pf">{% csrf_token %}
 <div class="card form-grid" style="margin-bottom:16px">
 <label class="field">المورد<select name="supplier"><option value="">— اختر —</option>{% for s in suppliers %}<option value="{{ s.pk }}" {% if p.supplier == s.pk|stringformat:"s" %}selected{% endif %}>{{ s.name }}</option>{% endfor %}</select></label>
@@ -26,7 +26,7 @@
 <p class="muted" style="font-size:13px;margin:8px 0 0">اختر الوحدة كما في فاتورة المورد (علبة، كرتونة…) — يحوّلها البرنامج إلى وحدة البيع ويحسب تكلفة الوحدة الصغيرة. البونص كمية مجانية تدخل المخزن وتوزَّع عليها التكلفة. صنف تشتريه لأول مرة؟ اكتب اسمه في السطر ويُضاف عند الحفظ.{% if exp_on %} تاريخ الانتهاء اختياري — إن كُتب نبّهك البرنامج قبله لتبيع هذا الصنف أولًا.{% endif %}</p>
 <div class="form-grid" style="margin-top:12px">
 <label class="field">خصم على الفاتورة (مبلغ)<input name="inv_disc" inputmode="decimal" value="{{ p.inv_disc }}" placeholder="0.00"></label>
-<label class="field">ضريبة القيمة المضافة %<input name="vat_pct" inputmode="decimal" value="{{ p.vat_pct }}" placeholder="بدون"><small class="muted">{% if vat_registered %}تُسجَّل ضريبة مدخلات تُخصم من ضريبة مبيعاتك{% else %}تُضاف إلى تكلفة الأصناف (المحل غير مسجّل في القيمة المضافة){% endif %}</small></label>
+<label class="field">ضريبة القيمة المضافة %<input name="vat_pct" inputmode="decimal" value="{{ p.vat_pct }}" placeholder="بدون"><small class="muted">{% if vat_registered %}تُسجَّل ضريبة مدخلات تُخصم من ضريبة مبيعاتك{% else %}تُضاف إلى تكلفة الأصناف (المنشأة غير مسجّلة في القيمة المضافة){% endif %}</small></label>
 <div class="field"><span>صافي الفاتورة</span><b id="net" style="font-size:20px;direction:ltr;text-align:right">0.00</b></div></div></div>
 
 <div class="card" style="margin-bottom:16px"><h2>الدفع</h2>
@@ -34,8 +34,8 @@
 <label><input type="radio" name="pay" value="credit" {% if p.pay != 'cash' and p.pay != 'split' and p.pay != 'owner' %}checked{% endif %}> آجل على المورد</label>
 <label><input type="radio" name="pay" value="cash" {% if p.pay == 'cash' %}checked{% endif %}> نقدًا بالكامل</label>
 <label><input type="radio" name="pay" value="split" {% if p.pay == 'split' %}checked{% endif %}> جزء نقدًا والباقي آجل</label>
-<label><input type="radio" name="pay" value="owner" {% if p.pay == 'owner' %}checked{% endif %}> من صاحب المحل (من جيبه)</label></div>
-<p class="muted" data-pay="owner" style="font-size:13px;margin:8px 0 0">دفعت الفاتورة من مالك الخاص: لا يُخصم شيء من الدرج، ويُسجَّل المبلغ لك في «رصيد صاحب المحل» لتسترده من الخزينة لاحقًا.</p>
+<label><input type="radio" name="pay" value="owner" {% if p.pay == 'owner' %}checked{% endif %}> من المالك (من جيبه)</label></div>
+<p class="muted" data-pay="owner" style="font-size:13px;margin:8px 0 0">دفعت الفاتورة من مالك الخاص: لا يُخصم شيء من الدرج، ويُسجَّل المبلغ لك في «رصيد المالك» لتسترده من الخزينة لاحقًا.</p>
 <div class="form-grid" style="margin-top:12px">
 <label class="field" data-pay="cash split">من خزينة<select name="cashbox">{% for b in boxes %}<option value="{{ b.pk }}" {% if p.cashbox == b.pk|stringformat:"s" %}selected{% endif %}>{{ b.name }}</option>{% endfor %}</select></label>
 <label class="field" data-pay="split">المدفوع نقدًا الآن<input name="paid" inputmode="decimal" value="{{ p.paid }}" placeholder="0.00"></label>
@@ -85,7 +85,7 @@ tr.querySelector('.per').textContent=(q&&c&&(f!==1||bn))?('= '+(+all.toFixed(3))
 document.getElementById('grand').textContent=g.toFixed(2);const dsc=Math.min(g,n2(document.querySelector('[name=inv_disc]').value)),vt=(g-dsc)*n2(document.querySelector('[name=vat_pct]').value)/100,net=g-dsc+vt;
 document.getElementById('net').textContent=net.toFixed(2);const pay=(document.querySelector('input[name=pay]:checked')||{}).value;
 let paid=pay==='cash'||pay==='owner'?net:pay==='split'?Math.min(net,n2(document.querySelector('[name=paid]').value)):0;
-sPaidL.textContent=pay==='owner'?'دفعها صاحب المحل':'مدفوع نقدًا';sTotal.textContent=net.toFixed(2);sPaid.textContent=paid.toFixed(2);sRest.textContent=(net-paid).toFixed(2)}
+sPaidL.textContent=pay==='owner'?'دفعها المالك':'مدفوع نقدًا';sTotal.textContent=net.toFixed(2);sPaid.textContent=paid.toFixed(2);sRest.textContent=(net-paid).toFixed(2)}
 function payShow(){const pay=(document.querySelector('input[name=pay]:checked')||{}).value;
 document.querySelectorAll('[data-pay]').forEach(l=>{const on=l.dataset.pay.split(' ').includes(pay);l.style.display=on?'':'none';l.querySelectorAll('input,select').forEach(i=>i.disabled=!on)});
 document.querySelectorAll('.paysel label').forEach(l=>l.classList.toggle('on',l.querySelector('input').checked));calc()}

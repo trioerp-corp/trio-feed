@@ -11,7 +11,7 @@ class Doctor(models.Model):
     specialty = models.CharField("التخصص", max_length=100, blank=True)
     phone = models.CharField("التليفون", max_length=40, blank=True)
     share_pct = models.DecimalField("نسبة الطبيب %", max_digits=5, decimal_places=2, default=0,
-                                    help_text="من قيمة الكشف والخدمات بعد الخصم — 0 = الطبيب صاحب العيادة أو براتب ثابت")
+                                    help_text="من قيمة الكشف والخدمات بعد الخصم — 0 = الطبيب المالك أو براتب ثابت")
     partner = models.OneToOneField("ledger.Partner", null=True, blank=True, on_delete=models.PROTECT, related_name="doctor")
     user = models.OneToOneField(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="clinic_doctor",
                                 verbose_name="حساب الدخول", help_text="المستخدم الذي يفتح «شاشة الطبيب» الخاصة به")
@@ -284,7 +284,7 @@ class ClinicSettings(models.Model):
     followup_days = models.PositiveSmallIntegerField("الإعادة خلال (يوم)", default=0, help_text="0 = لا توجد إعادة")
     followup_price = models.DecimalField("سعر الإعادة", max_digits=12, decimal_places=2, default=0, help_text="0 = إعادة مجانية")
     max_discount_pct = models.DecimalField("أقصى خصم يمنحه الاستقبال دون موافقتك (%)", max_digits=5, decimal_places=2, default=Decimal("0"),
-                                           help_text="0 = لا خصم من الاستقبال إلا باسم صاحب العيادة وكلمة سره")
+                                           help_text="0 = لا خصم من الاستقبال إلا باسم المالك وكلمة سره")
 
     online_on = models.BooleanField("الحجز أونلاين يعمل", default=False)
     online_auto = models.BooleanField("تأكيد الحجز أونلاين تلقائيًا دون مراجعة الاستقبال", default=False)

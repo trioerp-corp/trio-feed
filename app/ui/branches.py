@@ -103,7 +103,7 @@ def text(rows, tot, title, company, single=False):
 def _owner(request):
     _need_cash(request)
     if BR.home_branch(request.user):
-        raise PermissionDenied("هذه الصفحة لصاحب النشاط")
+        raise PermissionDenied("هذه الصفحة للمالك")
 
 
 @login_required

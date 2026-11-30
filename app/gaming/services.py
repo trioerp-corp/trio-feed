@@ -266,7 +266,7 @@ def close_session(ses, user, paid_card=0, discount=0, customer_id=None, paid_cre
     gross = b["time_amount"] + b["items_amount"]
     if ses.discount and ses.discount > discount_cap(gross) and not approver:
         raise ValidationError(f"الخصم أكبر من {HallSettings.get().max_discount_pct.normalize():f}% من الحساب ({_CUR.fmt(discount_cap(gross))}) "
-                              "— يحتاج إلى موافقة صاحب المحل")
+                              "— يحتاج إلى موافقة المالك")
     ses.discount_by = (approver or "")[:100] if ses.discount else ""
     if use:
         from . import bookings as BK
@@ -317,9 +317,9 @@ def cancel_session(ses, user, owner=False, approver=""):
     """An open session opened by mistake: the cashier can cancel it in the first 5 minutes if nothing was ordered; the owner always
     (himself, or by typing his name and password on the hall screen → approver)."""
     if ses.state != "open":
-        raise ValidationError("هذه الجلسة أُغلقت — إلغاء الفاتورة من «المبيعات» بحساب صاحب المحل")
+        raise ValidationError("هذه الجلسة أُغلقت — إلغاء الفاتورة من «المبيعات» بحساب المالك")
     if not owner and not can_cancel(ses):
-        raise ValidationError("الإلغاء بعد 5 دقائق أو بعد إضافة طلبات يحتاج موافقة صاحب المحل")
+        raise ValidationError("الإلغاء بعد 5 دقائق أو بعد إضافة طلبات يحتاج موافقة المالك")
     if approver:
         ses.note = f"ألغاها {_name(user)} بموافقة {approver}"[:200]
         from core import audit

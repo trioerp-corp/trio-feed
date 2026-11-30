@@ -1,5 +1,6 @@
 """Server side of the offline-first POS: idempotent sync, posting, shift close."""
 import datetime as dt
+from pos import serials as SN
 from decimal import Decimal
 
 from django.core.exceptions import ValidationError
@@ -360,7 +361,12 @@ def ingest_order(device, data, renumber=False):
             line_total += line_vat
         total += line_total
         vat += line_vat
-        OrderLine.objects.create(order=order, item=item, qty=qty, price=price, discount=disc)
+        sn = "".join(str(ln.get("sn") or "").split())[:40]
+        if sn and not is_return and OrderLine.objects.filter(serial=sn, order__is_return=False).exclude(order=order).exists():
+            flags.append(f"⚠ الرقم {sn} («{item.name}») بِيع من قبل")
+        elif not sn and not is_return and SN.kind(item):
+            flags.append(f"⚠ بيع «{item.name}» دون تسجيل IMEI / الرقم التسلسلي")
+        OrderLine.objects.create(order=order, item=item, qty=qty, price=price, discount=disc, serial=sn)
         rev = service_revenue() if item.item_type == "service" else sales_acc
         by_rev[rev] = by_rev.get(rev, Decimal(0)) + line_total - line_vat
         for ing, iq in stock_lines(item, qty):
@@ -578,13 +584,13 @@ def check_discount(device, data, manual, gross, pk=None):
     try:
         t = signing.loads(tok, salt=DISC_SALT, max_age=RET_AGE)
     except signing.BadSignature:
-        raise ValidationError(f"{txt} أكبر من المسموح للكاشير ({mx}%) دون موافقة صاحب المحل — لم يُسجَّل")
+        raise ValidationError(f"{txt} أكبر من المسموح للكاشير ({mx}%) دون موافقة المالك — لم يُسجَّل")
     if t.get("d") != device.pk:
         raise ValidationError("موافقة الخصم لا تخص هذا الجهاز — لم يُسجَّل")
     if t.get("a") is None:  # the owner's own shift-wide approval: only on the shift he opened himself
         sh = Shift.objects.filter(uid=data.get("shift_uid"), device=device).first()
         if not sh or sh.cashier != t.get("u"):
-            raise ValidationError("موافقة الخصم لصاحب المحل في ورديته فقط — لم يُسجَّل")
+            raise ValidationError("موافقة الخصم للمالك في ورديته فقط — لم يُسجَّل")
     if t.get("a") is not None:
         if manual > Decimal(t["a"]) + Decimal("0.01"):
             raise ValidationError(f"{txt} أكبر من الخصم المعتمد ({t['a']}) — لم يُسجَّل")
@@ -764,7 +770,7 @@ def check_return(device, data):
     try:
         t = signing.loads(tok, salt=RET_SALT, max_age=RET_AGE)
     except signing.BadSignature:  # also SignatureExpired
-        raise ValidationError("مرتجع دون موافقة صاحب المحل أو المدير — لم يُسجَّل")
+        raise ValidationError("مرتجع دون موافقة المالك أو المدير — لم يُسجَّل")
     if t.get("d") != device.pk or L.q2(paid) > Decimal(t.get("a") or 0):
         raise ValidationError("موافقة المرتجع لا تخص هذه الفاتورة — لم يُسجَّل")
     if Order.objects.filter(raw__ret_ok=tok).exists():

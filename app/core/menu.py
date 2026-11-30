@@ -9,7 +9,7 @@ from django.urls import NoReverseMatch, reverse
 # the words each business uses for the shared parts of the program (everything else keeps the default word)
 WORDS = {
     "default": dict(home="الرئيسية", items="الأصناف والأسعار", count="الجرد والتالف", purchases="المشتريات", returns="مرتجع للمورد",
-                    sales="المبيعات", partners="العملاء والموردين", money="المصروفات وصاحب المحل", treasury="الخزينة",
+                    sales="المبيعات", partners="العملاء والموردين", money="المصروفات والمالك", treasury="الخزينة",
                     close="تقفيل اليوم", reports="التقارير", stock="المخزن", sell="البيع"),
     "market": dict(),
     "retail": dict(),
@@ -129,7 +129,7 @@ def build(request, ctx):
               link("التأمين الطبي", _url("clinic_insurance") if owner or cash else None, "🛡", ("/ui/clinic/insurance",)),
               link("الأطباء ونسبهم", _url("clinic_doctors") if owner else None, "👨‍⚕️", ("/ui/clinic/doctors",)),
               link("الخدمات والأسعار", _url("clinic_setup") if owner else None, "🧾", ("/ui/clinic/setup",)),
-              link("لوحة صاحب العيادة", _url("clinic_owner") if owner else None, "📊", ("/ui/clinic/owner",)))
+              link("لوحة المالك", _url("clinic_owner") if owner else None, "📊", ("/ui/clinic/owner",)))
     else:
         hall = "gaming" in mods and business == "gaming"
         group("🛒", w["sell"], home,
@@ -196,7 +196,7 @@ def build(request, ctx):
 
     # ---- the shop itself
     group("⚙️", "الإعدادات والمساعدة",
-          link("تجهيز المحل", _url("start") if owner else None, "🧰", ("/ui/start",)),
+          link("تجهيز المنشأة", _url("start") if owner else None, "🧰", ("/ui/start",)),
           link("البيانات الأساسية", _url("data_hub") if owner or u.has_perm("inventory.change_item") else None, "📚", ("/ui/data",)),
           link("الإعدادات", _url("shop_settings") if cash else None, "⚙", ("/ui/shop/settings", "/ui/shop/activity")),
           link("📱 الموبايل والتقارير", _url("connect") if cash else None, "", ("/ui/shop/connect",)),

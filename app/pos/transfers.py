@@ -159,7 +159,7 @@ def send(user, t, qtys=None, driver="", direct=False):
     if t.state != "requested":
         raise ValidationError("هذا التحويل ليس بانتظار الموافقة")
     if not direct and not can_send(user, t):
-        raise ValidationError("الموافقة والإرسال من الفرع المرسل أو صاحب النشاط")
+        raise ValidationError("الموافقة والإرسال من الفرع المرسل أو المالك")
     out = []
     for ln in t.lines.select_related("item"):
         q = ln.qty_req if qtys is None or ln.pk not in qtys else Decimal(str(qtys[ln.pk] or 0))
@@ -204,7 +204,7 @@ def reject(user, t, reason=""):
 
     t = Transfer.objects.select_for_update().get(pk=t.pk)
     if not can_send(user, t):
-        raise ValidationError("الرفض من الفرع المرسل أو صاحب النشاط")
+        raise ValidationError("الرفض من الفرع المرسل أو المالك")
     if not (reason or "").strip():
         raise ValidationError("اكتب سبب الرفض")
     t.state, t.reply, t.sent_by, t.sent_at = "rejected", reason.strip()[:300], user, timezone.now()
@@ -221,7 +221,7 @@ def receive(user, t, qtys=None, close=True, diff="loss", reply=""):
 
     t = Transfer.objects.select_for_update().get(pk=t.pk)
     if not can_receive(user, t):
-        raise ValidationError("الاستلام من الفرع المستلم أو صاحب النشاط")
+        raise ValidationError("الاستلام من الفرع المستلم أو المالك")
     if diff not in ("loss", "back"):
         raise ValidationError("اختر ما يحدث للفرق")
     src = branch_of(t.from_warehouse)
@@ -274,7 +274,7 @@ def cancel(user, t, reason=""):
 
     t = Transfer.objects.select_for_update().get(pk=t.pk)
     if not can_cancel(user, t):
-        raise ValidationError("لا يمكن إلغاء هذا التحويل" if t.state not in ("requested", "sent") else "الإلغاء لصاحب النشاط")
+        raise ValidationError("لا يمكن إلغاء هذا التحويل" if t.state not in ("requested", "sent") else "الإلغاء للمالك")
     if t.state == "sent":  # nothing received yet: everything goes back to the sender's shelf
         back = [(ln.item, ln.pending) for ln in t.lines.select_related("item") if ln.pending > 0]
         if back:

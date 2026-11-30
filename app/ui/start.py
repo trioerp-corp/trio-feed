@@ -1,4 +1,4 @@
-"""«تجهيز المحل» — one page, filled once by the owner right after setup (and reachable any time from the home card)."""
+"""«تجهيز المنشأة» — one page, filled once by the owner right after setup (and reachable any time from the home card)."""
 import datetime as dt
 from decimal import Decimal, InvalidOperation
 
@@ -61,7 +61,7 @@ def _save(request, s, op):
 
         name = " ".join(P.get("name", "").split())
         if not name:
-            raise ValidationError("اكتب اسم المحل")
+            raise ValidationError("اكتب اسم المنشأة")
         check_shop_name(name)
         s.name, s.phone, s.address = name, P.get("phone", "").strip()[:40], P.get("address", "").strip()[:250]
         from core import currency as CUR
@@ -84,7 +84,7 @@ def _save(request, s, op):
             s.logo_svg = ""
             s.save(update_fields=["logo_svg"])
         _mark(s, "shop")
-        return f"تم حفظ بيانات المحل{logo} ✔"
+        return f"تم حفظ بيانات المنشأة{logo} ✔"
     if op == "tax":
         regime = P.get("tax_regime")
         if regime not in dict(s.TAX_REGIMES):
@@ -236,12 +236,8 @@ def page(request):
     first = OP.done()
     ctx["opening"] = OP.summary(first) if first else None
     if not (s.onboarding or {}).get("guide"):  # the first time: the guide of his business downloads by itself
-        from ui.guide import _pdf
-        from core.guide import key_for
-
-        if _pdf(key_for(s)):
-            ctx["auto_guide"] = True
-            _mark(s, "guide")
+        ctx["auto_guide"] = True  # 1.26.3: the PDF comes from the site
+        _mark(s, "guide")
     from pos import delivery as DL
     from pos.credit import platforms as PF
 

@@ -2,7 +2,7 @@
 
 Profit = income − expenses (the profit & loss accounts) for the period. Because every entry balances, the same amount shows up as
 the change in everything else, so «where is the profit» is read straight from the ledger:
-  drawings      partners took it home            (جاري صاحب المحل / الشركاء, debit − credit)
+  drawings      partners took it home            (جاري المالك / الشركاء, debit − credit)
   cash          more money in the drawer, wallets, bank
   stock         more goods on the shelves (at cost)
   receivable    customers owe it (credit sales)
@@ -28,7 +28,7 @@ STATES = ["posted", "reversed"]
 OWNER = "2304010101"
 CARD = "1207010108"  # card / wallet payments of the cashier not settled yet — money, not capital
 GROUPS = [
-    ("drawings", "مسحوبات شخصية للشركاء", "سُحبت من المحل للاستخدام الشخصي"),
+    ("drawings", "مسحوبات شخصية للشركاء", "سُحبت من المنشأة للاستخدام الشخصي"),
     ("cash", "نقدية في الخزينة والمحافظ والبنك", "زيادة النقدية الموجودة (ومنها أرصدة البطاقات والمحافظ)"),
     ("stock", "بضاعة في المخزن", "زيادة قيمة البضاعة بالتكلفة"),
     ("receivable", "مستحقات لدى العملاء (آجل)", "مبيعات لم تُحصّل بعد"),
@@ -37,7 +37,7 @@ GROUPS = [
     ("other", "بنود أخرى", "سلف العاملين، أجهزة وأصول، ضرائب ومستحقات"),
 ]
 LABEL = {k: v for k, v, _ in GROUPS}
-NEG = {"drawings": "أودع الشركاء في المحل أكثر مما سحبوا", "cash": "قلّت النقدية — صُرفت على بند من بنود القائمة",
+NEG = {"drawings": "أودع الشركاء في المنشأة أكثر مما سحبوا", "cash": "قلّت النقدية — صُرفت على بند من بنود القائمة",
        "stock": "قلّت البضاعة — بيع من بضاعة كانت موجودة من قبل", "receivable": "حُصّلت مبالغ من العملاء عن مبيعات سابقة",
        "payable": "بضاعة أو مصاريف لم يُدفع ثمنها للموردين بعد"}
 
@@ -110,7 +110,7 @@ def split(s, sps=None):
     if not sps:  # no partners defined: the owner gets it all
         from types import SimpleNamespace
 
-        sps = [SimpleNamespace(partner_id=None, share=Decimal(100), partner=SimpleNamespace(name="صاحب المحل"))]
+        sps = [SimpleNamespace(partner_id=None, share=Decimal(100), partner=SimpleNamespace(name="المالك"))]
     g, profit = s["groups"], s["profit"]
     retained = profit - g["drawings"]
     mix = dict(cash=g["cash"], stock=g["stock"], other=g["receivable"] + g["payable"] + g["capital"] + g["other"])

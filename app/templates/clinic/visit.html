@@ -41,7 +41,7 @@
 {% elif v.state != 'cancelled' and unbilled %}
 <div style="border-top:1px solid var(--line);margin-top:10px;padding-top:10px">
 <label class="field">خصم<input name="discount" id="disc" value="0" inputmode="decimal" dir="ltr" class="c"></label>
-{% if not owner %}<div id="ownBox" style="display:none;border:1px dashed var(--bad,#A13A2A);border-radius:10px;padding:8px;margin-bottom:8px"><p class="muted" style="margin:0 0 6px;font-size:13px">خصم أكبر من {{ disc_cap|floatformat:-2 }}% يحتاج موافقة صاحب العيادة:</p>
+{% if not owner %}<div id="ownBox" style="display:none;border:1px dashed var(--bad,#A13A2A);border-radius:10px;padding:8px;margin-bottom:8px"><p class="muted" style="margin:0 0 6px;font-size:13px">خصم أكبر من {{ disc_cap|floatformat:-2 }}% يحتاج موافقة المالك:</p>
 <div class="form-grid"><label class="field">اسم المستخدم<input name="owner" autocomplete="off"></label><label class="field">كلمة السر<input name="owner_password" type="password" autocomplete="new-password"></label></div></div>
 <script>(function(){var d=document.getElementById('disc'),b=document.getElementById('ownBox');d.addEventListener('input',function(){b.style.display=(parseFloat(d.value)||0)>{{ unbilled|unlocalize }}*{{ disc_cap|unlocalize }}/100+0.001?'block':'none'})})();</script>{% endif %}
 <p style="font-size:18px;margin:6px 0"><b>{% if payments %}الباقي{% else %}الإجمالي{% endif %}: <span id="tot">{{ unbilled|money }}</span></b></p>

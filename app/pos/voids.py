@@ -49,7 +49,7 @@ def can_edit(user):
 
 def _need_owner(user):
     if not is_owner(user):
-        raise ValidationError("الإلغاء والتصفير من حساب صاحب المحل فقط — يرسل الكاشير طلبًا")
+        raise ValidationError("الإلغاء والتصفير من حساب المالك فقط — يرسل الكاشير طلبًا")
 
 
 def _my_branch(user):
@@ -85,7 +85,7 @@ def _need_editor(user):
     if user == "system":
         return
     if not can_edit(user):
-        raise ValidationError("الإلغاء والتعديل من حساب صاحب المحل — أو فعّل «يمكن للكاشير إلغاء الفواتير وتعديلها» من الإعدادات")
+        raise ValidationError("الإلغاء والتعديل من حساب المالك — أو فعّل «يمكن للكاشير إلغاء الفواتير وتعديلها» من الإعدادات")
 
 
 def _q(item, wh):
@@ -297,7 +297,7 @@ def zero_partner(partner, code, reason, user=None, date=None):
     """Settle a supplier's (or customer's) balance to zero: what we no longer owe is a gain, what we write off is a loss."""
     _need_owner(user)
     if _my_branch(user):  # a balance belongs to the whole business, not to one branch
-        raise ValidationError("تصفير الحسابات لصاحب النشاط فقط")
+        raise ValidationError("تصفير الحسابات للمالك فقط")
     bal = partner_balance(partner, code)
     if not bal:
         raise ValidationError("الرصيد صفر بالفعل")

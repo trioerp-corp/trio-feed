@@ -400,7 +400,7 @@ def ask(request):
     if ai.enabled():
         topics = H.search(q, mods, 6) or H.search(" ".join(q.split()[:3]), mods, 6)
         res = ai.ask(q, dict(pages=pages, topics=[dict(t=t["t"] + ("" if t["ok"] else " (غير مفتوحة لديه)"), a=t["a"]) for t in topics],
-                             mods=H.names_of(mods), role="صاحب المحل" if owner else "موظف", page=str(body.get("page", ""))[:80],
+                             mods=H.names_of(mods), role="المالك" if owner else "موظف", page=str(body.get("page", ""))[:80],
                              activity=current(s).get("name", "")))
         if res and not res.get("error"):
             src = "ai"

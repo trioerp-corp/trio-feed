@@ -30,7 +30,7 @@ CAPS = [
 ]
 CAP_KEYS = [k for k, _ in CAPS]
 TEMPLATES = {
-    "owner": ("صاحب النشاط / المدير العام", CAP_KEYS),
+    "owner": ("المالك / المدير العام", CAP_KEYS),
     "branch_manager": ("مدير فرع", [k for k in CAP_KEYS if k != "settings"]),
     "cashier": ("كاشير", ["sell"]),
     "storekeeper": ("أمين مخزن", ["items", "stock", "purchases"]),

@@ -1,13 +1,13 @@
 """Owner drawings, running expenses, wages/advances and supplier payments — from the drawer or the owner's own pocket.
 
 Every movement is a posted journal entry:
-  drawing   Dr جاري صاحب المحل            / Cr الخزينة
-  deposit   Dr الخزينة                     / Cr جاري صاحب المحل
-  expense   Dr بند المصروف (مركز الفرع)    / Cr الخزينة أو جاري صاحب المحل
-  wage      Dr مرتبات وأجور (الإجمالي)     / Cr سلف العاملين (خصم سلفة) / Cr إيرادات أخرى (جزاء) / Cr الخزينة أو جاري صاحب المحل (الصافي)
-  advance   Dr سلف العاملين                 / Cr الخزينة أو جاري صاحب المحل
-  supplier  Dr الموردين                     / Cr الخزينة أو جاري صاحب المحل
-The owner's balance is the «جاري صاحب المحل» account: credit = the shop owes him (he paid for it), debit = he drew more.
+  drawing   Dr جاري المالك            / Cr الخزينة
+  deposit   Dr الخزينة                     / Cr جاري المالك
+  expense   Dr بند المصروف (مركز الفرع)    / Cr الخزينة أو جاري المالك
+  wage      Dr مرتبات وأجور (الإجمالي)     / Cr سلف العاملين (خصم سلفة) / Cr إيرادات أخرى (جزاء) / Cr الخزينة أو جاري المالك (الصافي)
+  advance   Dr سلف العاملين                 / Cr الخزينة أو جاري المالك
+  supplier  Dr الموردين                     / Cr الخزينة أو جاري المالك
+The owner's balance is the «جاري المالك» account: credit = the shop owes him (he paid for it), debit = he drew more.
 """
 from decimal import Decimal
 

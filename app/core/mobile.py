@@ -1,4 +1,4 @@
-"""«تابع محلك من الهاتف»: the shop copy sends a small summary to Trio's Worker every few minutes, and the owner opens his own
+"""«تابع منشأتك من الهاتف»: the shop copy sends a small summary to Trio's Worker every few minutes, and the owner opens his own
 link (an icon on his phone's home screen, «Trio») — no router ports, nothing of the shop's PC is reachable from outside.
 
 The same per-shop secret (CompanySettings.mobile_key) links the owner's Telegram to Trio's bot and addresses the daily summary

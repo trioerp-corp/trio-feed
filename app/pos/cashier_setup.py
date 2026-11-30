@@ -212,8 +212,8 @@ def code_view(request):
             try:
                 return response(dev)
             except NotReady:
-                ctx["error"] = "ملف تجهيز جهاز الكاشير غير موجود في هذه النسخة — حدّث البرنامج على جهاز المحل."
+                ctx["error"] = "ملف تجهيز جهاز الكاشير غير موجود في هذه النسخة — حدّث البرنامج على جهاز المنشأة."
         else:
             ctx["locked"] = blocked(ip)
-            ctx["error"] = "الرمز غير صحيح أو انتهت صلاحيته أو استُخدم من قبل — اطلب من صاحب المحل رمزًا جديدًا."
+            ctx["error"] = "الرمز غير صحيح أو انتهت صلاحيته أو استُخدم من قبل — اطلب من المالك رمزًا جديدًا."
     return render(request, "pos/cashier_get.html", ctx, status=429 if ctx["locked"] else 200)

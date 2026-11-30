@@ -1,24 +1,17 @@
 """«دليل البرنامج» inside the program (1.21): the guide of this shop's business — read it here or download the PDF."""
-from pathlib import Path
-
-from django.conf import settings
 from django.contrib.auth.decorators import login_required
-from django.http import FileResponse, Http404
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 
 from core import guide as G
 from core import menu
 from core.models import CompanySettings
 
 
-def _pdf(key, lang="ar"):
-    names = ([f"guide-{key}-{lang}.pdf"] if lang in ("en", "fr") else []) + [f"guide-{key}.pdf"]
-    for name in names:
-        for base in (Path(settings.BASE_DIR) / "static" / "ui" / "guides", Path(settings.BASE_DIR) / "staticfiles" / "ui" / "guides"):
-            p = base / name
-            if p.exists():
-                return p
-    return None
+SITE = "https://trioerp.pages.dev/guides/"  # 1.26.3: the PDFs live on the site (≈70 MB kept out of every update)
+
+
+def _pdf_name(key, lang="ar"):
+    return f"guide-{key}-{lang}.pdf" if lang in ("en", "fr") else f"guide-{key}.pdf"
 
 
 @login_required
@@ -28,11 +21,6 @@ def page(request):
     lang = getattr(request, "trio_lang", "ar")
     title = G.tr(G.TITLES[key], lang)
     if request.GET.get("pdf"):
-        p = _pdf(key, lang)
-        if not p:
-            raise Http404
-        name = f"Trio guide - {title}.pdf" if lang == "en" else (f"Guide Trio - {title}.pdf" if lang == "fr" else f"دليل Trio - {title}.pdf")
-        return FileResponse(open(p, "rb"), as_attachment=request.GET.get("pdf") == "download", filename=name.replace("/", "-"),
-                            content_type="application/pdf")
+        return redirect(SITE + _pdf_name(key, lang))  # always the newest guide, from the site (needs internet; this page works offline)
     secs = G.localized(G.sections(key, menu.words(s)), lang)
-    return render(request, "ui/guide.html", dict(key=key, title=title, secs=secs, has_pdf=bool(_pdf(key, lang))))
+    return render(request, "ui/guide.html", dict(key=key, title=title, secs=secs, has_pdf=True))

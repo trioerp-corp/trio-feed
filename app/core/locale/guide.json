@@ -7,12 +7,12 @@
 "en": "Pharmacy",
 "fr": "Pharmacie"
 },
-"محل ملابس وأحذية": {
-"en": "Clothing and shoe shop",
+"متجر ملابس وأحذية": {
+"en": "Clothing and shoe store",
 "fr": "Boutique de vêtements et chaussures"
 },
-"محلات التجزئة": {
-"en": "Retail shops",
+"منشآت التجزئة": {
+"en": "Retail businesses",
 "fr": "Commerces de détail"
 },
 "كافيه / مطعم": {
@@ -43,33 +43,33 @@
 "en": "Type your business in your own words (for example “supermarket”, “pharmacy” or “café”) and the program picks the right fit for you: categories, units and pages.",
 "fr": "Décrivez votre activité avec vos propres mots (par exemple « supermarché », « pharmacie » ou « café ») et le logiciel choisit la configuration adaptée : catégories, unités et pages."
 },
-"اكتب اسم المحل وهاتفه وعنوانه، ثم أجب عن الأسئلة القصيرة: عدد أجهزة الكاشير، وهل لديك أكثر من فرع، وهل نضيف أصنافًا نموذجية.": {
-"en": "Enter the shop’s name, phone and address, then answer the short questions: the number of cashier devices, whether you have more than one branch, and whether to add sample items.",
-"fr": "Saisissez le nom, le téléphone et l’adresse du commerce, puis répondez aux courtes questions : le nombre de caisses, si vous avez plusieurs succursales et s’il faut ajouter des articles d’exemple."
+"اكتب اسم المنشأة وهاتفها وعنوانه، ثم أجب عن الأسئلة القصيرة: عدد أجهزة الكاشير، وهل لديك أكثر من فرع، وهل نضيف أصنافًا نموذجية.": {
+"en": "Enter the business’s name, phone and address, then answer the short questions: the number of cashier devices, whether you have more than one branch, and whether to add sample items.",
+"fr": "Saisissez le nom, le téléphone et l’adresse de l’établissement, puis répondez aux courtes questions : le nombre de caisses, si vous avez plusieurs succursales et s’il faut ajouter des articles d’exemple."
 },
-"أنشئ حسابك: اسمك، واسم الدخول بالإنجليزية، وكلمة سر لا تقل عن 8 أحرف. هذا هو حساب صاحب المحل وله كل الصلاحيات.": {
-"en": "Create your account: your name, a login name in English and a password of at least 8 characters. This is the shop owner’s account and it has every permission.",
-"fr": "Créez votre compte : votre nom, un identifiant en lettres latines et un mot de passe d’au moins 8 caractères. C’est le compte du propriétaire du commerce, il a toutes les autorisations."
+"أنشئ حسابك: اسمك، واسم الدخول بالإنجليزية، وكلمة سر لا تقل عن 8 أحرف. هذا هو حساب المالك وله كل الصلاحيات.": {
+"en": "Create your account: your name, a login name in English and a password of at least 8 characters. This is the owner’s account and it has every permission.",
+"fr": "Créez votre compte : votre nom, un identifiant en lettres latines et un mot de passe d’au moins 8 caractères. C’est le compte du propriétaire, il a toutes les autorisations."
 },
-"راجع ملخص ما سيُجهَّز ثم اضغط «🚀 ابدأ». يدخل البرنامج مباشرة على صفحة «تجهيز المحل».": {
-"en": "Review the summary of what will be set up, then press “🚀 Start”. The program opens directly on the “Shop setup” page.",
-"fr": "Vérifiez le récapitulatif de ce qui sera préparé, puis appuyez sur « 🚀 Démarrer ». Le logiciel s’ouvre directement sur la page « Préparation du commerce »."
+"راجع ملخص ما سيُجهَّز ثم اضغط «🚀 ابدأ». يدخل البرنامج مباشرة على صفحة «تجهيز المنشأة».": {
+"en": "Review the summary of what will be set up, then press “🚀 Start”. The program opens directly on the “Business setup” page.",
+"fr": "Vérifiez le récapitulatif de ce qui sera préparé, puis appuyez sur « 🚀 Démarrer ». Le logiciel s’ouvre directement sur la page « Préparation de l’établissement »."
 },
 "نوع النشاط يُثبَّت بعد التجهيز، فاكتبه بدقة. أما التصنيفات والأسماء فتعدّلها في أي وقت.": {
 "en": "The type of business is fixed after setup, so enter it carefully. Categories and names can be changed at any time.",
 "fr": "Le type d’activité est fixé après l’installation : saisissez-le avec soin. Les catégories et les noms se modifient à tout moment."
 },
-"«تجهيز المحل» — صفحة واحدة لكل شيء": {
-"en": "“Shop setup” — one page for everything",
-"fr": "« Préparation du commerce » — une seule page pour tout"
+"«تجهيز المنشأة» — صفحة واحدة لكل شيء": {
+"en": "“Business setup” — one page for everything",
+"fr": "« Préparation de l’établissement » — une seule page pour tout"
 },
 "تعرض الصفحة في أعلاها كل ما يحتاجه البرنامج: ما اكتمل عليه ✔، وما بقي عليه ○.": {
 "en": "The top of the page shows everything the program needs: what is complete ✔ and what is still missing ○.",
 "fr": "Le haut de la page affiche tout ce dont le logiciel a besoin : ce qui est terminé ✔ et ce qui reste à faire ○."
 },
-"بيانات المحل: الاسم والهاتف والعنوان وآخر سطر في الإيصال، و«شعار المحل» (صورة PNG أو JPG أو SVG حتى 2 ميجابايت) يظهر على الإيصال وفي أعلى الشاشة.": {
-"en": "Shop details: name, phone, address and the last line of the receipt, plus the “Shop logo” (a PNG, JPG or SVG image up to 2 MB) shown on the receipt and at the top of the screen.",
-"fr": "Informations du commerce : nom, téléphone, adresse et dernière ligne du ticket, ainsi que le « Logo du commerce » (image PNG, JPG ou SVG jusqu’à 2 Mo) affiché sur le ticket et en haut de l’écran."
+"بيانات المنشأة: الاسم والهاتف والعنوان وآخر سطر في الإيصال، و«شعار المنشأة» (صورة PNG أو JPG أو SVG حتى 2 ميجابايت) يظهر على الإيصال وفي أعلى الشاشة.": {
+"en": "Business details: name, phone, address and the last line of the receipt, plus the “Business logo” (a PNG, JPG or SVG image up to 2 MB) shown on the receipt and at the top of the screen.",
+"fr": "Informations de l’établissement : nom, téléphone, adresse et dernière ligne du ticket, ainsi que le « Logo de l’établissement » (image PNG, JPG ou SVG jusqu’à 2 Mo) affiché sur le ticket et en haut de l’écran."
 },
 "الملف الضريبي: النظام الضريبي، والتسجيل في القيمة المضافة ونسبتها، وهل أسعار البيع شاملة الضريبة. إن لم تكن متأكدًا فاسأل محاسبك.": {
 "en": "Tax profile: the tax system, VAT registration and its rate, and whether sale prices include tax. If you are not sure, ask your accountant.",
@@ -91,17 +91,17 @@
 "en": "Press “Skip” on any part that is not ready yet; it stays visible on the home page until you complete it.",
 "fr": "Appuyez sur « Passer » pour toute partie qui n’est pas prête ; elle reste visible sur l’accueil jusqu’à ce que vous la terminiez."
 },
-"هذا الدليل يُنزَّل تلقائيًا أول مرة تفتح فيها «تجهيز المحل»، وتجده دائمًا في القائمة: «📘 دليل الاستخدام».": {
-"en": "This guide downloads automatically the first time you open “Shop setup”, and it is always in the menu: “📘 User guide”.",
-"fr": "Ce guide se télécharge automatiquement la première fois que vous ouvrez « Préparation du commerce », et il est toujours dans le menu : « 📘 Guide d’utilisation »."
+"هذا الدليل يُنزَّل تلقائيًا أول مرة تفتح فيها «تجهيز المنشأة»، وتجده دائمًا في القائمة: «📘 دليل الاستخدام».": {
+"en": "This guide downloads automatically the first time you open “Business setup”, and it is always in the menu: “📘 User guide”.",
+"fr": "Ce guide se télécharge automatiquement la première fois que vous ouvrez « Préparation de l’établissement », et il est toujours dans le menu : « 📘 Guide d’utilisation »."
 },
 "رصيد البضاعة الموجودة لديك (أول مرة)": {
 "en": "Opening stock (the first time)",
 "fr": "Stock d’ouverture (la première fois)"
 },
-"من «تجهيز المحل»: «📦 أدخل رصيد البضاعة الموجودة لديك الآن» — مرة واحدة عند بدء العمل بالبرنامج.": {
-"en": "From “Shop setup”: “📦 Enter the stock you have now” — once, when you start working with the program.",
-"fr": "Depuis « Préparation du commerce » : « 📦 Saisir le stock dont vous disposez » — une seule fois, au démarrage avec le logiciel."
+"من «تجهيز المنشأة»: «📦 أدخل رصيد البضاعة الموجودة لديك الآن» — مرة واحدة عند بدء العمل بالبرنامج.": {
+"en": "From “Business setup”: “📦 Enter the stock you have now” — once, when you start working with the program.",
+"fr": "Depuis « Préparation de l’établissement » : « 📦 Saisir le stock dont vous disposez » — une seule fois, au démarrage avec le logiciel."
 },
 "ابحث عن الصنف بالاسم أو امسح الباركود، واكتب الكمية الموجودة وتكلفتها.": {
 "en": "Search for the item by name or scan its barcode, then enter the quantity on hand and its cost.",
@@ -143,8 +143,8 @@
 "en": "From “Settings → Users” press “+ User”, enter the name and login name and choose the role; the program gives you a temporary password.",
 "fr": "Dans « Paramètres → Utilisateurs », appuyez sur « + Utilisateur », saisissez le nom et l’identifiant et choisissez le rôle ; le logiciel vous donne un mot de passe temporaire."
 },
-"الأدوار الجاهزة: صاحب النشاط / المدير العام، ومدير فرع، وكاشير، وأمين مخزن، ومحاسب. أو «مسمى خاص» تختار صلاحياته بنفسك.": {
-"en": "Ready-made roles: business owner / general manager, branch manager, cashier, storekeeper and accountant — or a “Custom title” whose permissions you choose yourself.",
+"الأدوار الجاهزة: المالك / المدير العام، ومدير فرع، وكاشير، وأمين مخزن، ومحاسب. أو «مسمى خاص» تختار صلاحياته بنفسك.": {
+"en": "Ready-made roles: owner / general manager, branch manager, cashier, storekeeper and accountant — or a “Custom title” whose permissions you choose yourself.",
 "fr": "Rôles prêts à l’emploi : propriétaire / directeur général, responsable de succursale, caissier, magasinier et comptable — ou un « Intitulé personnalisé » dont vous choisissez vous-même les autorisations."
 },
 "يغيّر المستخدم كلمة السر المؤقتة عند أول دخول. نسيها؟ «كلمة سر مؤقتة» بجوار اسمه. ولإيقاف مستخدم اضغط «إيقاف»؛ فلا يُحذف سجلّه.": {
@@ -163,8 +163,8 @@
 "en": "Every cashier device has a name and a key in “Settings → Cashier devices”. A new device: “+ Device”.",
 "fr": "Chaque caisse a un nom et une clé dans « Paramètres → Caisses ». Nouvelle caisse : « + Caisse »."
 },
-"على جهاز الكاشير افتح «لوحة البيع (الكاشير)». إن كنت داخلًا بحساب صاحب المحل فاختر الجهاز واضغط «🔗 اربط هذا الجهاز» — دون نسخ أي مفتاح.": {
-"en": "On the cashier computer open “Sales screen (cashier)”. If you are signed in as the shop owner, choose the device and press “🔗 Link this device” — no key to copy.",
+"على جهاز الكاشير افتح «لوحة البيع (الكاشير)». إن كنت داخلًا بحساب المالك فاختر الجهاز واضغط «🔗 اربط هذا الجهاز» — دون نسخ أي مفتاح.": {
+"en": "On the cashier computer open “Sales screen (cashier)”. If you are signed in as the owner, choose the device and press “🔗 Link this device” — no key to copy.",
 "fr": "Sur l’ordinateur de caisse, ouvrez « Écran de vente (caisse) ». Si vous êtes connecté en tant que propriétaire, choisissez la caisse et appuyez sur « 🔗 Associer cet appareil » — sans copier de clé."
 },
 "أو الصق مفتاح الجهاز يدويًا في «لصق مفتاح الجهاز يدويًا» ثم «حفظ». يُربط كل جهاز مرة واحدة فقط.": {
@@ -214,10 +214,6 @@
 "يعرض البرنامج مراجعة قبل الحفظ وأي خطأ برقم السطر، ثم يحفظ الكل مرة واحدة. إن رفعت الملف مرة أخرى يُحدَّث ولا يتكرر.": {
 "en": "The program shows a review before saving, with any error and its line number, then saves everything at once. Uploading the file again updates it without duplicates.",
 "fr": "Le logiciel affiche une vérification avant l’enregistrement, avec chaque erreur et son numéro de ligne, puis enregistre tout en une fois. Réimporter le fichier le met à jour sans doublons."
-},
-"الترتيب المقترح لمحل جديد: الأصناف بكمياتها ← العملاء والموردون بأرصدتهم ← الموظفون.": {
-"en": "Suggested order for a new shop: items with their quantities → customers and suppliers with their balances → employees.",
-"fr": "Ordre conseillé pour un nouveau commerce : les articles avec leurs quantités → les clients et fournisseurs avec leurs soldes → les employés."
 },
 "الوحدات: كرتونة وعلبة": {
 "en": "Units: carton and pack",
@@ -287,7 +283,7 @@
 "en": "At the bottom of the invoice: “Invoice discount” and “VAT %” — recorded as input tax if you are registered, or added to the cost if you are not.",
 "fr": "En bas de la facture : « Remise sur facture » et « TVA % » — enregistrée en TVA déductible si vous êtes assujetti, sinon ajoutée au coût."
 },
-"الدفع: آجل على المورد، أو نقدًا بالكامل، أو جزء نقدًا والباقي آجل، أو «من صاحب المحل (من جيبه)» فلا يُخصم شيء من الدرج ويُسجَّل المبلغ لك.": {
+"الدفع: آجل على المورد، أو نقدًا بالكامل، أو جزء نقدًا والباقي آجل، أو «من المالك (من جيبه)» فلا يُخصم شيء من الدرج ويُسجَّل المبلغ لك.": {
 "en": "Payment: on credit with the supplier, fully in cash, part in cash and the rest on credit, or “From the owner (own pocket)” so nothing is taken from the drawer and the amount is recorded in your favour.",
 "fr": "Paiement : à crédit chez le fournisseur, entièrement en espèces, une partie en espèces et le reste à crédit, ou « Par le propriétaire (de sa poche) » : rien ne sort du tiroir et le montant est porté à votre compte."
 },
@@ -367,7 +363,7 @@
 "en": "Every sale takes place within a shift in the cashier’s name. Press “Open shift”, choose the cashier, enter their password and the cash in the drawer now, then “Open”.",
 "fr": "Chaque vente a lieu dans une session au nom du caissier. Appuyez sur « Ouvrir la session », choisissez le caissier, saisissez son mot de passe et l’espèce présente dans le tiroir, puis « Ouvrir »."
 },
-"إن اختلفت نقدية الدرج عن المسجّل في الدفاتر يسألك البرنامج: هل يُسجَّل الفرق إيداعًا من صاحب المحل؟": {
+"إن اختلفت نقدية الدرج عن المسجّل في الدفاتر يسألك البرنامج: هل يُسجَّل الفرق إيداعًا من المالك؟": {
 "en": "If the drawer cash differs from what the books show, the program asks you: should the difference be recorded as a deposit from the owner?",
 "fr": "Si l’espèce du tiroir diffère des livres, le logiciel vous demande : faut-il enregistrer l’écart comme un apport du propriétaire ?"
 },
@@ -435,7 +431,7 @@
 "en": "Type the quantity, then *, then scan the barcode: the item is added with quantity 5 in one go",
 "fr": "Tapez la quantité, puis *, puis scannez le code-barres : l’article est ajouté en quantité 5 d’un coup"
 },
-"الخصم وموافقة صاحب المحل": {
+"الخصم وموافقة المالك": {
 "en": "Discounts and the owner’s approval",
 "fr": "Remises et accord du propriétaire"
 },
@@ -447,7 +443,7 @@
 "en": "Set the “Maximum manual discount the cashier may give without your approval (%)” in “Settings → Cashier: discount”. Zero = no discount without your approval.",
 "fr": "Fixez la « Remise manuelle maximale que le caissier accorde sans votre accord (%) » dans « Paramètres → Caisse : remise ». Zéro = aucune remise sans votre accord."
 },
-"إن زاد الخصم على الحد يكتب صاحب المحل أو المدير اسم المستخدم وكلمة السر على الشاشة نفسها.": {
+"إن زاد الخصم على الحد يكتب المالك أو المدير اسم المستخدم وكلمة السر على الشاشة نفسها.": {
 "en": "If the discount exceeds the limit, the owner or manager enters their user name and password on the same screen.",
 "fr": "Si la remise dépasse la limite, le propriétaire ou le responsable saisit son identifiant et son mot de passe sur le même écran."
 },
@@ -491,7 +487,7 @@
 "en": "Tick “Return” at the top of the invoice, add the returned items, then “Collect and print”.",
 "fr": "Cochez « Retour » en haut de la facture, ajoutez les articles retournés, puis « Encaisser et imprimer »."
 },
-"اكتب «سبب المرتجع». إن لم يكن للكاشير حق الإلغاء يكتب صاحب المحل أو المدير اسم المستخدم وكلمة السر، ثم «اعتماد المرتجع».": {
+"اكتب «سبب المرتجع». إن لم يكن للكاشير حق الإلغاء يكتب المالك أو المدير اسم المستخدم وكلمة السر، ثم «اعتماد المرتجع».": {
 "en": "Enter the “Reason for the return”. If the cashier has no right to cancel, the owner or manager enters their user name and password, then “Approve the return”.",
 "fr": "Saisissez le « Motif du retour ». Si le caissier n’a pas le droit d’annuler, le propriétaire ou le responsable saisit son identifiant et son mot de passe, puis « Approuver le retour »."
 },
@@ -527,7 +523,7 @@
 "en": "“🖨 Reprint” at the top of the screen: choose any recent invoice to print it or send it via WhatsApp.",
 "fr": "« 🖨 Réimprimer » en haut de l’écran : choisissez une facture récente pour l’imprimer ou l’envoyer par WhatsApp."
 },
-"«↩ طلب إلغاء/تعديل»: يرسل الكاشير طلبًا بالسبب فيعتمده صاحب المحل أو يرفضه من «الطلبات» أو من هاتفه.": {
+"«↩ طلب إلغاء/تعديل»: يرسل الكاشير طلبًا بالسبب فيعتمده المالك أو يرفضه من «الطلبات» أو من هاتفه.": {
 "en": "“↩ Cancel/edit request”: the cashier sends a request with the reason, and the owner approves or rejects it from “Requests” or from their phone.",
 "fr": "« ↩ Demande d’annulation/modification » : le caissier envoie une demande motivée que le propriétaire approuve ou refuse depuis « Demandes » ou son téléphone."
 },
@@ -535,7 +531,7 @@
 "en": "Paying out and depositing from the drawer",
 "fr": "Décaissements et dépôts du tiroir"
 },
-"«💸 صرف / إيداع»: مصروف تشغيل، أو مسحوبات صاحب المحل، أو أجر موظف أو سلفة، أو سداد مورد، أو تحصيل قسط، أو إيداع من صاحب المحل.": {
+"«💸 صرف / إيداع»: مصروف تشغيل، أو مسحوبات المالك، أو أجر موظف أو سلفة، أو سداد مورد، أو تحصيل قسط، أو إيداع من المالك.": {
 "en": "“💸 Pay out / deposit”: an operating expense, owner’s drawings, an employee’s wage or advance, a supplier payment, an instalment collection, or a deposit from the owner.",
 "fr": "« 💸 Décaissement / dépôt » : une dépense d’exploitation, un prélèvement du propriétaire, un salaire ou une avance d’employé, un règlement fournisseur, l’encaissement d’une échéance ou un apport du propriétaire."
 },
@@ -547,13 +543,13 @@
 "en": "Paying with InstaPay",
 "fr": "Paiement par InstaPay"
 },
-"بعد حفظ رابط InstaPay في «تجهيز المحل» يظهر زر «📲 InstaPay» بين طرق الدفع.": {
-"en": "Once the InstaPay link is saved in “Shop setup”, an “📲 InstaPay” button appears among the payment methods.",
-"fr": "Une fois le lien InstaPay enregistré dans « Préparation du commerce », un bouton « 📲 InstaPay » apparaît parmi les moyens de paiement."
+"بعد حفظ رابط InstaPay في «تجهيز المنشأة» يظهر زر «📲 InstaPay» بين طرق الدفع.": {
+"en": "Once the InstaPay link is saved in “Business setup”, an “📲 InstaPay” button appears among the payment methods.",
+"fr": "Une fois le lien InstaPay enregistré dans « Préparation de l’établissement », un bouton « 📲 InstaPay » apparaît parmi les moyens de paiement."
 },
-"اضغطه ثم «تحصيل»: يظهر رمز QR والمبلغ — يمسحه العميل ويحوّل، وعند وصول التحويل على هاتف المحل «✔ وصل التحويل — تحصيل وطباعة».": {
-"en": "Press it, then “Collect”: a QR code and the amount appear — the customer scans it and transfers, and when the transfer reaches the shop’s phone, “✔ Transfer received — collect and print”.",
-"fr": "Appuyez dessus, puis « Encaisser » : un code QR et le montant s’affichent — le client le scanne et vire, et quand le virement arrive sur le téléphone du commerce, « ✔ Virement reçu — encaisser et imprimer »."
+"اضغطه ثم «تحصيل»: يظهر رمز QR والمبلغ — يمسحه العميل ويحوّل، وعند وصول التحويل على هاتف المنشأة «✔ وصل التحويل — تحصيل وطباعة».": {
+"en": "Press it, then “Collect”: a QR code and the amount appear — the customer scans it and transfers, and when the transfer reaches the business’s phone, “✔ Transfer received — collect and print”.",
+"fr": "Appuyez dessus, puis « Encaisser » : un code QR et le montant s’affichent — le client le scanne et vire, et quand le virement arrive sur le téléphone de l’établissement, « ✔ Virement reçu — encaisser et imprimer »."
 },
 "مبلغ InstaPay لا يدخل الدرج: يُسجَّل في حساب «إنستاباي»، وله عمود مستقل في تقرير الوردية والتقفيل. ويُطبع رمز QR على الإيصال إن اخترت ذلك.": {
 "en": "The InstaPay amount does not go into the drawer: it is recorded in the “InstaPay” account and has its own column in the shift and day-close reports. The QR code is printed on the receipt if you choose so.",
@@ -591,9 +587,9 @@
 "en": "Delivery platforms (Talabat and Elmenus)",
 "fr": "Plateformes de livraison (Talabat et Elmenus)"
 },
-"«🛵 منصات التوصيل»: فعّل المنصة واكتب رابط محلك عليها ونسبة عمولتها.": {
-"en": "“🛵 Delivery platforms”: enable the platform and enter your shop’s link on it and its commission rate.",
-"fr": "« 🛵 Plateformes de livraison » : activez la plateforme et saisissez le lien de votre commerce et son taux de commission."
+"«🛵 منصات التوصيل»: فعّل المنصة واكتب رابط منشأتك عليها ونسبة عمولتها.": {
+"en": "“🛵 Delivery platforms”: enable the platform and enter your business’s link on it and its commission rate.",
+"fr": "« 🛵 Plateformes de livraison » : activez la plateforme et saisissez le lien de votre établissement et son taux de commission."
 },
 "في لوحة البيع تظهر المنصة كطريقة دفع: الفاتورة لا تدخل الدرج، وتُسجَّل مستحقة على المنصة بعد خصم عمولتها.": {
 "en": "On the sales screen the platform appears as a payment method: the invoice does not go into the drawer and is recorded as owed by the platform after its commission.",
@@ -659,7 +655,7 @@
 "en": "“Close the shift and print the report”: sales in cash, by card and on credit, returns and discounts, expenses, the expected and actual drawer, and the shortage or surplus.",
 "fr": "« Clôturer la session et imprimer le rapport » : ventes en espèces, par carte et à crédit, retours et remises, dépenses, tiroir attendu et réel, et le manque ou l’excédent."
 },
-"يُسجَّل العجز أو الزيادة على حسابهما باسم الكاشير، ويراه صاحب المحل في «تقفيل اليوم».": {
+"يُسجَّل العجز أو الزيادة على حسابهما باسم الكاشير، ويراه المالك في «تقفيل اليوم».": {
 "en": "The shortage or surplus is recorded on its account in the cashier’s name, and the owner sees it in “Day close”.",
 "fr": "Le manque ou l’excédent est enregistré sur son compte au nom du caissier, et le propriétaire le voit dans « Clôture de la journée »."
 },
@@ -683,15 +679,15 @@
 "en": "“📲 Summary on WhatsApp” sends the day’s summary to your number.",
 "fr": "« 📲 Résumé sur WhatsApp » envoie le résumé du jour à votre numéro."
 },
-"المصروفات وصاحب المحل": {
+"المصروفات والمالك": {
 "en": "Expenses and the owner",
 "fr": "Dépenses et propriétaire"
 },
-"«المصروفات وصاحب المحل»: مصروف (إيجار، كهرباء…)، أو أجر أو سلفة موظف، أو سداد مورد، أو مسحوبات صاحب المحل.": {
+"«المصروفات والمالك»: مصروف (إيجار، كهرباء…)، أو أجر أو سلفة موظف، أو سداد مورد، أو مسحوبات المالك.": {
 "en": "“Expenses and the owner”: an expense (rent, electricity…), an employee’s wage or advance, a supplier payment, or the owner’s drawings.",
 "fr": "« Dépenses et propriétaire » : une dépense (loyer, électricité…), le salaire ou l’avance d’un employé, un règlement fournisseur ou un prélèvement du propriétaire."
 },
-"من الخزينة، أو «من مال صاحب المحل الخاص» فيُسجَّل له. وكشف حساب صاحب المحل في أعلى الصفحة.": {
+"من الخزينة، أو «من مال المالك الخاص» فيُسجَّل له. وكشف حساب المالك في أعلى الصفحة.": {
 "en": "From the cash box, or “From the owner’s own money”, which is recorded in their favour. The owner’s statement is at the top of the page.",
 "fr": "Depuis la caisse, ou « Avec l’argent personnel du propriétaire », porté à son compte. Le relevé du propriétaire est en haut de la page."
 },
@@ -707,7 +703,7 @@
 "en": "“Sales”: every invoice with its time, device, cashier and payment method, and “What needs review”.",
 "fr": "« Ventes » : chaque facture avec son heure, sa caisse, son caissier et son mode de paiement, et « Ce qui doit être vérifié »."
 },
-"«فتح / تعديل»: يلغي صاحب المحل الفاتورة أو يعدّلها بقيد عكسي مسجّل باسمه مع السبب.": {
+"«فتح / تعديل»: يلغي المالك الفاتورة أو يعدّلها بقيد عكسي مسجّل باسمه مع السبب.": {
 "en": "“Open / edit”: the owner cancels or edits the invoice with a reversing entry recorded in their name with the reason.",
 "fr": "« Ouvrir / modifier » : le propriétaire annule ou modifie la facture par une écriture d’extourne à son nom, avec le motif."
 },
@@ -751,7 +747,7 @@
 "en": "The page shows each branch’s sales today, its drawer and stock, and “Edit” or “Close” the branch. Each cashier device has its branch: its items, stock, cashiers and address on the receipt.",
 "fr": "La page affiche les ventes du jour, le tiroir et le stock de chaque succursale, et « Modifier » ou « Fermer » la succursale. Chaque caisse a sa succursale : ses articles, son stock, ses caissiers et son adresse sur le ticket."
 },
-"مدير الفرع يرى فرعه فقط، وصاحب المحل يتنقل بين الفروع من الشريط العلوي ويرى تقرير كل فرع ومقارنتها.": {
+"مدير الفرع يرى فرعه فقط، والمالك يتنقل بين الفروع من الشريط العلوي ويرى تقرير كل فرع ومقارنتها.": {
 "en": "A branch manager sees only their branch; the owner switches between branches from the top bar and sees each branch’s report and the comparison.",
 "fr": "Le responsable ne voit que sa succursale ; le propriétaire passe d’une succursale à l’autre depuis la barre du haut et voit le rapport de chacune et leur comparaison."
 },
@@ -759,9 +755,9 @@
 "en": "Transferring goods between branches",
 "fr": "Transferts de marchandises entre succursales"
 },
-"«🔁 التحويلات»: مدير الفرع يطلب أصنافًا من المخزن الرئيسي أو من فرع آخر، أو يرسل صاحب المحل بضاعة مباشرة «إرسال دون طلب».": {
+"«🔁 التحويلات»: مدير الفرع يطلب أصنافًا من المخزن الرئيسي أو من فرع آخر، أو يرسل المالك بضاعة مباشرة «إرسال دون طلب».": {
 "en": "“🔁 Transfers”: the branch manager requests items from the main store or another branch, or the owner sends goods directly with “Send without a request”.",
-"fr": "« 🔁 Transferts » : le responsable demande des articles au magasin principal ou à une autre succursale, ou le propriétaire envoie directement avec « Envoyer sans demande »."
+"fr": "« 🔁 Transferts » : le responsable demande des articles à l’établissement principal ou à une autre succursale, ou le propriétaire envoie directement avec « Envoyer sans demande »."
 },
 "المرسِل «إرسال» باسم السائق فتصبح البضاعة «في الطريق»، وتُطبع ورقة التحويل للتوقيع.": {
 "en": "The sender presses “Send” with the driver’s name and the goods become “In transit”; the transfer sheet is printed for signature.",
@@ -791,7 +787,7 @@
 "en": "Part five: your phone, backups and updates",
 "fr": "Partie 5 : votre téléphone, les sauvegardes et les mises à jour"
 },
-"هاتف صاحب المحل": {
+"هاتف المالك": {
 "en": "The owner’s phone",
 "fr": "Le téléphone du propriétaire"
 },
@@ -807,7 +803,7 @@
 "en": "“🔗 Link my phone” (once; the code is valid for 15 minutes): then you can withdraw amounts to your account, approve or reject cancel and edit requests, and add a purchase invoice you paid while buying. The phone asks for your PIN before any withdrawal or invoice.",
 "fr": "« 🔗 Associer mon téléphone » (une fois ; le code est valable 15 minutes) : vous pouvez ensuite retirer des montants à votre compte, approuver ou refuser les demandes d’annulation et de modification, et ajouter une facture d’achat payée sur place. Le téléphone demande votre code PIN avant tout retrait ou toute facture."
 },
-"«📨 ملخص اليوم»: رقم واتساب صاحب المحل والبريد — يصلك الملخص بعد التقفيل النهائي، أو في الساعة التي تحددها.": {
+"«📨 ملخص اليوم»: رقم واتساب المالك والبريد — يصلك الملخص بعد التقفيل النهائي، أو في الساعة التي تحددها.": {
 "en": "“📨 Daily summary”: the owner’s WhatsApp number and email — the summary reaches you after the final close, or at the hour you choose.",
 "fr": "« 📨 Résumé du jour » : le numéro WhatsApp et l’e-mail du propriétaire — le résumé vous parvient après la clôture définitive, ou à l’heure choisie."
 },
@@ -1011,20 +1007,20 @@
 "en": "“📊 Stock by size” shows what is available of each size and colour.",
 "fr": "« 📊 Stock par taille » montre le disponible de chaque taille et couleur."
 },
-"اكتب اسم المحل وهاتفه وعنوانه، ثم أجب عن الأسئلة القصيرة: عدد أجهزة الكاشير، وعدد الترابيزات.": {
-"en": "Enter the shop’s name, phone and address, then answer the short questions: the number of cashier devices and the number of tables.",
-"fr": "Saisissez le nom, le téléphone et l’adresse du commerce, puis répondez aux courtes questions : le nombre de caisses et le nombre de tables."
+"اكتب اسم المنشأة وهاتفها وعنوانه، ثم أجب عن الأسئلة القصيرة: عدد أجهزة الكاشير، وعدد الترابيزات.": {
+"en": "Enter the business’s name, phone and address, then answer the short questions: the number of cashier devices and the number of tables.",
+"fr": "Saisissez le nom, le téléphone et l’adresse de l’établissement, puis répondez aux courtes questions : le nombre de caisses et le nombre de tables."
 },
-"بيانات المحل: الاسم والهاتف والعنوان وآخر سطر في الإيصال، و«شعار المحل» (صورة PNG أو JPG أو SVG حتى 2 ميجابايت) يظهر على الإيصال وفي أعلى الشاشة وعلى بطاقات QR.": {
-"en": "Shop details: name, phone, address and the last line of the receipt, plus the “Shop logo” (a PNG, JPG or SVG image up to 2 MB) shown on the receipt, at the top of the screen and on the QR cards.",
-"fr": "Informations du commerce : nom, téléphone, adresse et dernière ligne du ticket, ainsi que le « Logo du commerce » (image PNG, JPG ou SVG jusqu’à 2 Mo) affiché sur le ticket, en haut de l’écran et sur les cartes QR."
+"بيانات المنشأة: الاسم والهاتف والعنوان وآخر سطر في الإيصال، و«شعار المنشأة» (صورة PNG أو JPG أو SVG حتى 2 ميجابايت) يظهر على الإيصال وفي أعلى الشاشة وعلى بطاقات QR.": {
+"en": "Business details: name, phone, address and the last line of the receipt, plus the “Business logo” (a PNG, JPG or SVG image up to 2 MB) shown on the receipt, at the top of the screen and on the QR cards.",
+"fr": "Informations de l’établissement : nom, téléphone, adresse et dernière ligne du ticket, ainsi que le « Logo de l’établissement » (image PNG, JPG ou SVG jusqu’à 2 Mo) affiché sur le ticket, en haut de l’écran et sur les cartes QR."
 },
 "المنيو، والترابيزات وبطاقات QR، وشكل الإيصال، وورقة المطبخ.": {
 "en": "The menu, the tables and QR cards, the receipt layout and the kitchen ticket.",
 "fr": "Le menu, les tables et les cartes QR, la mise en page du ticket et le bon de cuisine."
 },
-"الأدوار الجاهزة: صاحب النشاط / المدير العام، ومدير فرع، وكاشير، وويتر / كابتن (يفتح الترابيزات ويرسل للمطبخ ولا يستلم مالًا)، ومحاسب، وأمين مخزن. أو «مسمى خاص» تختار صلاحياته بنفسك.": {
-"en": "Ready-made roles: business owner / general manager, branch manager, cashier, waiter / captain (opens tables and sends to the kitchen, never takes money), accountant and storekeeper — or a “Custom title” whose permissions you choose yourself.",
+"الأدوار الجاهزة: المالك / المدير العام، ومدير فرع، وكاشير، وويتر / كابتن (يفتح الترابيزات ويرسل للمطبخ ولا يستلم مالًا)، ومحاسب، وأمين مخزن. أو «مسمى خاص» تختار صلاحياته بنفسك.": {
+"en": "Ready-made roles: owner / general manager, branch manager, cashier, waiter / captain (opens tables and sends to the kitchen, never takes money), accountant and storekeeper — or a “Custom title” whose permissions you choose yourself.",
 "fr": "Rôles prêts à l’emploi : propriétaire / directeur général, responsable de succursale, caissier, serveur / chef de rang (ouvre les tables et envoie en cuisine, sans encaisser), comptable et magasinier — ou un « Intitulé personnalisé » dont vous choisissez les autorisations."
 },
 "ثانيًا: المنيو والمخزن والمشتريات": {
@@ -1159,7 +1155,7 @@
 "en": "“Orders and sales”: every invoice with its time, device, cashier and payment method, and “What needs review”.",
 "fr": "« Commandes et ventes » : chaque facture avec son heure, sa caisse, son caissier et son mode de paiement, et « Ce qui doit être vérifié »."
 },
-"اكتب اسم الصالة وهاتفه وعنوانه، ثم أجب عن الأسئلة القصيرة: عدد الأجهزة وسعر الساعة وطريقة حساب الوقت.": {
+"اكتب اسم الصالة وهاتفها وعنوانها، ثم أجب عن الأسئلة القصيرة: عدد الأجهزة وسعر الساعة وطريقة حساب الوقت.": {
 "en": "Enter the hall’s name, phone and address, then answer the short questions: the number of consoles, the hourly rate and how time is charged.",
 "fr": "Saisissez le nom, le téléphone et l’adresse de la salle, puis répondez aux courtes questions : le nombre de postes, le tarif horaire et le mode de calcul du temps."
 },
@@ -1167,16 +1163,16 @@
 "en": "Create your account: your name, a login name in English and a password of at least 8 characters. This is the hall owner’s account and it has every permission.",
 "fr": "Créez votre compte : votre nom, un identifiant en lettres latines et un mot de passe d’au moins 8 caractères. C’est le compte du propriétaire de la salle, il a toutes les autorisations."
 },
-"بيانات الصالة: الاسم والهاتف والعنوان وآخر سطر في الإيصال، و«شعار المحل» (صورة PNG أو JPG أو SVG حتى 2 ميجابايت) يظهر على الإيصال وفي أعلى الشاشة.": {
-"en": "Hall details: name, phone, address and the last line of the receipt, plus the “Shop logo” (a PNG, JPG or SVG image up to 2 MB) shown on the receipt and at the top of the screen.",
-"fr": "Informations de la salle : nom, téléphone, adresse et dernière ligne du ticket, ainsi que le « Logo du commerce » (image PNG, JPG ou SVG jusqu’à 2 Mo) affiché sur le ticket et en haut de l’écran."
+"بيانات الصالة: الاسم والهاتف والعنوان وآخر سطر في الإيصال، و«شعار المنشأة» (صورة PNG أو JPG أو SVG حتى 2 ميجابايت) يظهر على الإيصال وفي أعلى الشاشة.": {
+"en": "Hall details: name, phone, address and the last line of the receipt, plus the “Business logo” (a PNG, JPG or SVG image up to 2 MB) shown on the receipt and at the top of the screen.",
+"fr": "Informations de la salle : nom, téléphone, adresse et dernière ligne du ticket, ainsi que le « Logo de l’établissement » (image PNG, JPG ou SVG jusqu’à 2 Mo) affiché sur le ticket et en haut de l’écran."
 },
 "أجهزة الصالة وسعر الساعة، وطريقة حساب الوقت.": {
 "en": "The hall’s consoles and hourly rate, and how time is charged.",
 "fr": "Les postes de la salle et le tarif horaire, et le mode de calcul du temps."
 },
-"الأدوار الجاهزة: صاحب النشاط / المدير العام، ومدير فرع، وعامل الصالة (يشغّل الأجهزة والبوفيه والدرج)، ومحاسب، وأمين مخزن. أو «مسمى خاص» تختار صلاحياته بنفسك.": {
-"en": "Ready-made roles: business owner / general manager, branch manager, hall worker (runs the consoles, the snack bar and the drawer), accountant and storekeeper — or a “Custom title” whose permissions you choose yourself.",
+"الأدوار الجاهزة: المالك / المدير العام، ومدير فرع، وعامل الصالة (يشغّل الأجهزة والبوفيه والدرج)، ومحاسب، وأمين مخزن. أو «مسمى خاص» تختار صلاحياته بنفسك.": {
+"en": "Ready-made roles: owner / general manager, branch manager, hall worker (runs the consoles, the snack bar and the drawer), accountant and storekeeper — or a “Custom title” whose permissions you choose yourself.",
 "fr": "Rôles prêts à l’emploi : propriétaire / directeur général, responsable de succursale, employé de salle (gère les postes, le buffet et le tiroir), comptable et magasinier — ou un « Intitulé personnalisé » dont vous choisissez les autorisations."
 },
 "ثانيًا: البوفيه والمشتريات": {
@@ -1235,7 +1231,7 @@
 "en": "“Move to another console”: the time so far is charged at the old console’s rate, and what follows at the new one’s.",
 "fr": "« Transférer vers un autre poste » : le temps écoulé est facturé au tarif de l’ancien poste, la suite à celui du nouveau."
 },
-"إلغاء جلسة مرّ عليها أكثر من 5 دقائق أو عليها طلبات يحتاج اسم صاحب المحل وكلمة سره.": {
+"إلغاء جلسة مرّ عليها أكثر من 5 دقائق أو عليها طلبات يحتاج اسم المالك وكلمة سره.": {
 "en": "Cancelling a session older than 5 minutes or one with orders needs the owner’s name and password.",
 "fr": "Annuler une séance de plus de 5 minutes ou avec des commandes exige l’identifiant et le mot de passe du propriétaire."
 },
@@ -1247,7 +1243,7 @@
 "en": "“💵 Stop and bill”: the play time, the snack bar and the amount due are shown.",
 "fr": "« 💵 Arrêter et facturer » : le temps de jeu, le buffet et le montant dû s’affichent."
 },
-"«خصم (جنيه)» في حدود ما سمحت به للعامل؛ والأكبر يحتاج اسم صاحب المحل وكلمة سره.": {
+"«خصم (جنيه)» في حدود ما سمحت به للعامل؛ والأكبر يحتاج اسم المالك وكلمة سره.": {
 "en": "“Discount (EGP)” within what you allowed the worker; a larger one needs the owner’s name and password.",
 "fr": "« Remise (EGP) » dans la limite accordée à l’employé ; au-delà, il faut l’identifiant et le mot de passe du propriétaire."
 },
@@ -1335,24 +1331,20 @@
 "en": "The hall owner’s phone",
 "fr": "Le téléphone du propriétaire de la salle"
 },
-"اكتب اسم العيادة وهاتفه وعنوانه، ثم أجب عن الأسئلة القصيرة.": {
+"اكتب اسم العيادة وهاتفها وعنوانها، ثم أجب عن الأسئلة القصيرة.": {
 "en": "Enter the clinic’s name, phone and address, then answer the short questions.",
 "fr": "Saisissez le nom, le téléphone et l’adresse du cabinet, puis répondez aux courtes questions."
 },
-"أنشئ حسابك: اسمك، واسم الدخول بالإنجليزية، وكلمة سر لا تقل عن 8 أحرف. هذا هو حساب صاحب العيادة وله كل الصلاحيات.": {
-"en": "Create your account: your name, a login name in English and a password of at least 8 characters. This is the clinic owner’s account and it has every permission.",
-"fr": "Créez votre compte : votre nom, un identifiant en lettres latines et un mot de passe d’au moins 8 caractères. C’est le compte du propriétaire du cabinet, il a toutes les autorisations."
-},
-"بيانات العيادة: الاسم والهاتف والعنوان وآخر سطر في الإيصال، و«شعار المحل» (صورة PNG أو JPG أو SVG حتى 2 ميجابايت) يظهر على الإيصال وفي أعلى الشاشة.": {
-"en": "Clinic details: name, phone, address and the last line of the receipt, plus the “Shop logo” (a PNG, JPG or SVG image up to 2 MB) shown on the receipt and at the top of the screen.",
+"بيانات العيادة: الاسم والهاتف والعنوان وآخر سطر في الإيصال، و«شعار المنشأة» (صورة PNG أو JPG أو SVG حتى 2 ميجابايت) يظهر على الإيصال وفي أعلى الشاشة.": {
+"en": "Clinic details: name, phone, address and the last line of the receipt, plus the “Business logo” (a PNG, JPG or SVG image up to 2 MB) shown on the receipt and at the top of the screen.",
 "fr": "Informations du cabinet : nom, téléphone, adresse et dernière ligne du reçu, ainsi que le « Logo » (image PNG, JPG ou SVG jusqu’à 2 Mo) affiché sur le reçu et en haut de l’écran."
 },
 "الأطباء ونسبهم، ثم الخدمات وأسعارها (كشف، استشارة، جلسة…).": {
 "en": "The doctors and their shares, then the services and their prices (consultation, follow-up advice, session…).",
 "fr": "Les médecins et leurs parts, puis les prestations et leurs prix (consultation, avis, séance…)."
 },
-"الأدوار الجاهزة: صاحب النشاط / المدير العام، ومدير فرع، واستقبال (العيادة)، ودكتور (العيادة) — ويُربط حساب الدكتور باسمه في «إن كان طبيبًا: من؟»، ومحاسب، وأمين مخزن. أو «مسمى خاص» تختار صلاحياته بنفسك.": {
-"en": "Ready-made roles: business owner / general manager, branch manager, reception (clinic) and doctor (clinic) — the doctor’s account is linked to their name in “If a doctor: who?” — accountant and storekeeper. Or a “Custom title” whose permissions you choose yourself.",
+"الأدوار الجاهزة: المالك / المدير العام، ومدير فرع، واستقبال (العيادة)، ودكتور (العيادة) — ويُربط حساب الدكتور باسمه في «إن كان طبيبًا: من؟»، ومحاسب، وأمين مخزن. أو «مسمى خاص» تختار صلاحياته بنفسك.": {
+"en": "Ready-made roles: owner / general manager, branch manager, reception (clinic) and doctor (clinic) — the doctor’s account is linked to their name in “If a doctor: who?” — accountant and storekeeper. Or a “Custom title” whose permissions you choose yourself.",
 "fr": "Rôles prêts à l’emploi : propriétaire / directeur général, responsable de succursale, accueil (cabinet) et médecin (cabinet) — le compte du médecin est lié à son nom dans « S’il s’agit d’un médecin : lequel ? » —, comptable et magasinier. Ou un « Intitulé personnalisé » dont vous choisissez les autorisations."
 },
 "ثانيًا: العيادة": {
@@ -1363,8 +1355,8 @@
 "en": "Doctors, services and prices",
 "fr": "Médecins, prestations et tarifs"
 },
-"«🧾 الخدمات والأسعار» ← «+ طبيب»: الاسم والتخصص ونسبته من الكشف والخدمات (0 = صاحب العيادة أو براتب).": {
-"en": "“🧾 Services and prices” → “+ Doctor”: the name, the specialty and their share of consultations and services (0 = the clinic owner or salaried).",
+"«🧾 الخدمات والأسعار» ← «+ طبيب»: الاسم والتخصص ونسبته من الكشف والخدمات (0 = المالك أو براتب).": {
+"en": "“🧾 Services and prices” → “+ Doctor”: the name, the specialty and their share of consultations and services (0 = the owner or salaried).",
 "fr": "« 🧾 Prestations et tarifs » → « + Médecin » : le nom, la spécialité et sa part des consultations et prestations (0 = le propriétaire du cabinet ou salarié)."
 },
 "مواعيد كل طبيب: أيام العمل وساعاته، وأقصى عدد كشوفات في اليوم — يُنبَّه الاستقبال عند الحجز خارجها. وتُطبع على الروشتة.": {
@@ -1411,8 +1403,8 @@
 "en": "The drawer opens automatically in the receptionist’s name with the first amount received, or “Open the drawer” with the morning float.",
 "fr": "Le tiroir s’ouvre automatiquement au nom de la personne à l’accueil avec le premier montant reçu, ou « Ouvrir le tiroir » avec le fond de caisse du matin."
 },
-"في نهاية الوردية: «🔒 قفّل درجي» — عُدّ النقدية واكتبها، ويظهر العجز أو الزيادة لصاحب العيادة.": {
-"en": "At the end of the shift: “🔒 Close my drawer” — count the cash and enter it, and any shortage or surplus is shown to the clinic owner.",
+"في نهاية الوردية: «🔒 قفّل درجي» — عُدّ النقدية واكتبها، ويظهر العجز أو الزيادة للمالك.": {
+"en": "At the end of the shift: “🔒 Close my drawer” — count the cash and enter it, and any shortage or surplus is shown to the owner.",
 "fr": "En fin de session : « 🔒 Clôturer mon tiroir » — comptez l’espèce et saisissez-la ; le manque ou l’excédent est signalé au propriétaire du cabinet."
 },
 "الحجز أونلاين": {
@@ -1471,8 +1463,8 @@
 "en": "Add any extra service in “Bill”; its charge goes to reception.",
 "fr": "Ajoutez toute prestation supplémentaire dans « Paiement » ; son montant va à l’accueil."
 },
-"الدفع: نقدي، أو بطاقة / محفظة، أو آجل على المريض، أو جزء وجزء، أو تأمين. الخصم فوق الحد يحتاج موافقة صاحب العيادة.": {
-"en": "Payment: cash, card / wallet, on the patient’s credit, part and part, or insurance. A discount above the limit needs the clinic owner’s approval.",
+"الدفع: نقدي، أو بطاقة / محفظة، أو آجل على المريض، أو جزء وجزء، أو تأمين. الخصم فوق الحد يحتاج موافقة المالك.": {
+"en": "Payment: cash, card / wallet, on the patient’s credit, part and part, or insurance. A discount above the limit needs the owner’s approval.",
 "fr": "Paiement : espèces, carte / portefeuille, à crédit sur le patient, en partie l’un en partie l’autre, ou assurance. Une remise au-delà de la limite exige l’accord du propriétaire du cabinet."
 },
 "«🖨 الروشتة» و«🧾 الإيصال». تُخصم المستهلكات من المخزن وتُسجَّل نسبة الطبيب تلقائيًا.": {
@@ -1539,12 +1531,12 @@
 "en": "“📺 Waiting screen” from reception: open it on a screen in the waiting room — it shows the current turn and who is next, and refreshes by itself.",
 "fr": "« 📺 Écran d’attente » depuis l’accueil : ouvrez-le sur un écran de la salle d’attente — il affiche le tour en cours et le suivant, et se met à jour tout seul."
 },
-"لوحة صاحب العيادة ونسب الأطباء": {
-"en": "The clinic owner’s dashboard and doctors’ shares",
+"لوحة المالك ونسب الأطباء": {
+"en": "The owner’s dashboard and doctors’ shares",
 "fr": "Le tableau de bord du propriétaire et les parts des médecins"
 },
-"«📊 لوحة صاحب العيادة»: إيراد اليوم والفترة، وطرق التحصيل، والخصومات باسم من منحها، والمتبقي على المرضى وشركات التأمين.": {
-"en": "“📊 Clinic owner’s dashboard”: revenue for the day and the period, collection methods, discounts by who gave them, and what patients and insurance companies still owe.",
+"«📊 لوحة المالك»: إيراد اليوم والفترة، وطرق التحصيل، والخصومات باسم من منحها، والمتبقي على المرضى وشركات التأمين.": {
+"en": "“📊 Owner’s dashboard”: revenue for the day and the period, collection methods, discounts by who gave them, and what patients and insurance companies still owe.",
 "fr": "« 📊 Tableau de bord du propriétaire » : recettes du jour et de la période, modes d’encaissement, remises par auteur, et ce que doivent encore les patients et les assurances."
 },
 "«👨‍⚕️ الأطباء ونسبهم»: زيارات كل طبيب وإيرادها ونسبته والمستحق له، ثم «اصرف» لصرف مستحقاته.": {
@@ -1595,12 +1587,12 @@
 "en": "“Revenue and invoices”: every invoice with its time, device, cashier and payment method, and “What needs review”.",
 "fr": "« Recettes et factures » : chaque facture avec son heure, sa caisse, son caissier et son mode de paiement, et « Ce qui doit être vérifié »."
 },
-"مدير الفرع يرى فرعه فقط، وصاحب العيادة يتنقل بين الفروع من الشريط العلوي ويرى تقرير كل فرع ومقارنتها.": {
-"en": "A branch manager sees only their branch; the clinic owner switches between branches from the top bar and sees each branch’s report and the comparison.",
+"مدير الفرع يرى فرعه فقط، والمالك العيادة يتنقل بين الفروع من الشريط العلوي ويرى تقرير كل فرع ومقارنتها.": {
+"en": "A branch manager sees only their branch; the owner switches between branches from the top bar and sees each branch’s report and the comparison.",
 "fr": "Le responsable ne voit que sa succursale ; le propriétaire du cabinet passe d’une succursale à l’autre depuis la barre du haut et voit le rapport de chacune et leur comparaison."
 },
-"هاتف صاحب العيادة": {
-"en": "The clinic owner’s phone",
-"fr": "Le téléphone du propriétaire du cabinet"
+"الترتيب المقترح لمنشأة جديدة: الأصناف بكمياتها ← العملاء والموردون بأرصدتهم ← الموظفون.": {
+"en": "Suggested order for a new shop: items with their quantities → customers and suppliers with their balances → employees.",
+"fr": "Ordre conseillé pour un nouveau commerce : les articles avec leurs quantités → les clients et fournisseurs avec leurs soldes → les employés."
 }
 }

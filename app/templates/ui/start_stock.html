@@ -12,7 +12,7 @@
 </style>
 <div class="page-head"><div><h1>📦 رصيد البضاعة الموجودة لديك الآن</h1>
 <p class="muted" style="margin:0">اكتب لكل صنف الكمية الموجودة على الرف الآن وسعر شرائه — ويُسجَّل كله مرة واحدة رصيدًا أول المدة بقيمته في الحسابات. الأصناف التي لا تكتب لها كمية تبقى كما هي.</p></div>
-<div class="actions"><a class="btn light" href="{% url 'import_upload' 'opening' %}">⬆ من ملف إكسل</a><a class="btn light" href="{% url 'start' %}#stock">⬅ تجهيز المحل</a></div></div>
+<div class="actions"><a class="btn light" href="{% url 'import_upload' 'opening' %}">⬆ من ملف إكسل</a><a class="btn light" href="{% url 'start' %}#stock">⬅ تجهيز المنشأة</a></div></div>
 
 {% if first %}<div class="msg" style="margin-bottom:12px">✔ سُجّل رصيد أول المدة يوم {{ first.date|date:"d/m/Y" }} ({{ first.n|count:"صنف" }} بقيمة {{ first.v|money }} {{ CUR }}). <b>ما تكتبه الآن يُضاف فوق الرصيد الحالي</b> رصيدًا افتتاحيًا إضافيًا (لبضاعة نسيتها أو وصلت قبل أول فاتورة شراء). لتصحيح رصيد خاطئ استخدم <a href="{% url 'shop_count' %}">الجرد</a>.</div>{% endif %}
 

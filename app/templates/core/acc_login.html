@@ -12,7 +12,7 @@
 <div class="card acc-box">
   <div class="acc-head"><img src="{% static 'ui/icon.svg' %}" alt=""><div><b>Trio</b><span class="muted">{% if s.setup_done %}واجهة المطور — {{ s.name }}{% else %}تثبيت نسخة جديدة{% endif %}</span></div></div>
   {% if self_open %}<details class="card" id="demo" style="margin:0" open><summary style="cursor:pointer;font-weight:700">🎁 جرّب البرنامج 14 يومًا مجانًا</summary>
-  <p class="muted" style="font-size:14px;margin:8px 0">بضعة أسئلة قصيرة ويُجهَّز البرنامج على مقاس محلك — نسخة تجريبية 14 يومًا بكل الإمكانيات.</p>
+  <p class="muted" style="font-size:14px;margin:8px 0">بضعة أسئلة قصيرة ويُجهَّز البرنامج على مقاس منشأتك — نسخة تجريبية 14 يومًا بكل الإمكانيات.</p>
   <style>.wz-steps{display:flex;gap:4px;margin:2px 0 10px}.wz-steps i{flex:1;height:5px;border-radius:4px;background:var(--line,#dfe6ef)}.wz-steps i.on{background:var(--accent,#3CC2B5)}
   .wz{display:none;flex-direction:column;gap:8px}.wz.on{display:flex}.wz h3{margin:0;font-size:17px}.wz-nav{display:flex;gap:8px;justify-content:space-between;margin-top:6px}
   .yn{display:flex;gap:6px;flex-wrap:wrap}.yn label{display:flex;flex-direction:row;align-items:center;gap:6px;border:1px solid var(--line,#dfe6ef);border-radius:10px;padding:7px 12px;cursor:pointer;color:var(--ink)}
@@ -22,9 +22,9 @@
     <div class="wz-steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
     <section class="wz on" data-step="0"><h3>1 · ما نشاطك؟</h3>
       {% with act_required=True act_value=demo.activity %}{% include "core/_activity.html" %}{% endwith %}</section>
-    <section class="wz" data-step="1"><h3>2 · بيانات محلك</h3>
-      <label class="field">اسم المحل<input name="shop" maxlength="60" value="{{ demo.shop|default:'' }}" placeholder="مثلًا: الأمير لقطع الغيار"></label>
-      <label class="field">هاتف المحل<input name="phone" dir="ltr" maxlength="40" value="{{ demo.phone|default:'' }}" placeholder="01xxxxxxxxx"></label>
+    <section class="wz" data-step="1"><h3>2 · بيانات منشأتك</h3>
+      <label class="field">اسم المنشأة<input name="shop" maxlength="60" value="{{ demo.shop|default:'' }}" placeholder="مثلًا: الأمير لقطع الغيار"></label>
+      <label class="field">هاتف المنشأة<input name="phone" dir="ltr" maxlength="40" value="{{ demo.phone|default:'' }}" placeholder="01xxxxxxxxx"></label>
       {% include "core/_currency.html" %}
       <label class="field">العنوان (اختياري — يظهر على الإيصال)<input name="address" maxlength="200" value="{{ demo.address|default:'' }}"></label></section>
     <section class="wz" data-step="2"><h3>3 · بعض الأسئلة</h3>
@@ -52,8 +52,8 @@
   function show(n){i=n;st.forEach((s,k)=>s.classList.toggle('on',k===n));bars.forEach((b,k)=>b.classList.toggle('on',k<=n));
     const vis=(id,v)=>{document.getElementById(id).style.display=v?'':'none'};vis('wzBack',n>0);vis('wzNext',n<st.length-1);vis('wzGo',n===st.length-1);err();
     const p=window.ACC_ACT;document.getElementById('qHall').style.display=(p&&p.hall)?'grid':'none';document.getElementById('qTables').style.display=(p&&p.tables)?'':'none';document.getElementById('qDevL').textContent=(p&&p.clinic)?'كم مكتب استقبال لديك؟':'كم جهاز كاشير لديك (تبيع منه)؟';if(n===st.length-1)summary();const fi=st[n].querySelector('input,select');if(fi)fi.focus()}
-  function ok(n){if(n===0&&(!$('activity').value.trim()||$('activity').value.trim().length<2))return 'اكتب نشاطك (مثلًا: صيدلية، محل قطع غيار…)';
-    if(n===1&&$('shop').value.trim().length<2)return 'اكتب اسم المحل';
+  function ok(n){if(n===0&&(!$('activity').value.trim()||$('activity').value.trim().length<2))return 'اكتب نشاطك (مثلًا: صيدلية، متجر قطع غيار…)';
+    if(n===1&&$('shop').value.trim().length<2)return 'اكتب اسم المنشأة';
     if(n===3){if(!/^[A-Za-z0-9_.@+-]{2,30}$/.test($('username').value.trim()))return 'اسم الدخول بحروف إنجليزية وأرقام (بدون مسافات)';if($('password').value.length<8)return 'كلمة السر 8 أحرف أو أكثر'}return ''}
   function summary(){const p=window.ACC_ACT||{name:$('activity').value,categories:[],fields:[],samples:[],plan:'standard'};const multi=f.querySelector('[name=multi]:checked').value==='1';
     let h='<div>🏪 <b>'+esc($('shop').value)+'</b> — '+esc(p.name)+'</div>';
@@ -79,18 +79,18 @@
   <ol style="font-size:14px;line-height:1.9;padding-inline-start:18px">
     <li>أرسل كود هذا الجهاز إلى Trio (واتساب 01228827915): <code dir="ltr" style="user-select:all;font-weight:700">{{ machine }}</code></li>
     <li>بعد الدفع سيصلك «كود التثبيت» — الصقه في الأسفل واضغط «ابدأ التثبيت».</li>
-    <li>املأ بيانات محلك والمستخدمين — و Trio سيحدد معك موعد التدريب.</li></ol>
+    <li>املأ بيانات منشأتك والمستخدمين — و Trio سيحدد معك موعد التدريب.</li></ol>
   <form method="post" style="display:flex;flex-direction:column;gap:8px">{% csrf_token %}
     <label class="field">كود التثبيت<textarea name="code" rows="3" dir="ltr" required style="font-family:monospace" placeholder="TRIO1...."></textarea></label>
     <button name="action" value="self">ابدأ التثبيت</button></form>
   <form method="post" style="display:flex;flex-direction:column;gap:8px;margin-top:12px;border-top:1px solid var(--line);padding-top:12px">{% csrf_token %}
     <b>لم تطلب بعد؟ اطلب من هنا</b>
-    <div class="g2" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><label class="field">اسم المحل<input name="shop" required maxlength="60"></label><label class="field">موبايل / واتساب<input name="phone" required dir="ltr" maxlength="40"></label>
-    <label class="field">النشاط<select name="business"><option>سوبر ماركت</option><option>محل (ملابس / أدوات)</option><option>كافيه</option><option>بلايستيشن / بلياردو</option><option>عيادة / مركز طبي</option></select></label></div>
+    <div class="g2" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><label class="field">اسم المنشأة<input name="shop" required maxlength="60"></label><label class="field">موبايل / واتساب<input name="phone" required dir="ltr" maxlength="40"></label>
+    <label class="field">النشاط<select name="business"><option>سوبر ماركت</option><option>منشأة (ملابس / أدوات)</option><option>كافيه</option><option>بلايستيشن / بلياردو</option><option>عيادة / مركز طبي</option></select></label></div>
     <button class="light" name="action" value="self_request">أرسل الطلب</button>
     {% if wa %}<a class="btn" href="{{ wa }}" target="_blank" rel="noopener">أرسل الطلب عبر واتساب</a>{% endif %}</form>
   </details>{% endif %}
-  {% if self_open %}<a class="card" href="/trio/restore/" style="margin:0;display:block;text-decoration:none"><b>♻️ لديك نسخة احتياطية؟</b> <span class="muted" style="font-size:13px">جهاز جديد بدل جهاز تعطّل — استرجع بيانات المحل من ملف جوجل درايف</span></a>{% endif %}
+  {% if self_open %}<a class="card" href="/trio/restore/" style="margin:0;display:block;text-decoration:none"><b>♻️ لديك نسخة احتياطية؟</b> <span class="muted" style="font-size:13px">جهاز جديد بدل جهاز تعطّل — استرجع بيانات المنشأة من ملف جوجل درايف</span></a>{% endif %}
   {% if self_open %}<details style="margin:0"><summary class="muted" style="cursor:pointer;font-size:13px">دخول المطور (Trio)</summary>{% endif %}
   <form method="post" style="display:flex;flex-direction:column;gap:12px">{% csrf_token %}
     <label class="field">اسم المستخدم<input name="username" value="{{ username|default:'Trio' }}" dir="ltr" autocomplete="username" required></label>

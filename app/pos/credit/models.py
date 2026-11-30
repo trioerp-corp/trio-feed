@@ -7,7 +7,7 @@ class CustomerTerms(models.Model):
     """A credit customer's own payment period (empty = the shop's default) and the last reminder sent to him."""
 
     partner = models.OneToOneField("ledger.Partner", on_delete=models.CASCADE, related_name="credit_terms", verbose_name="العميل")
-    days = models.PositiveSmallIntegerField("مدة السداد (يوم)", null=True, blank=True, help_text="فارغ = المدة العامة للمحل")
+    days = models.PositiveSmallIntegerField("مدة السداد (يوم)", null=True, blank=True, help_text="فارغ = المدة العامة للمنشأة")
     reminded_at = models.DateTimeField("آخر تذكير", null=True, blank=True)
     reminded_by = models.CharField("ذكّره", max_length=100, blank=True)
 

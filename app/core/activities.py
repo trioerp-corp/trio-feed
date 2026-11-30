@@ -376,7 +376,7 @@ def resolve(text, ask_ai=None):
             got = clean(dict(ai, src="ai"), text)
             if got:
                 return got
-    return clean(dict(key="custom", name=_s(text, 60) or "محل", base="retail", categories=["منتجات", "خدمات"], units=["قطعة", "خدمة"],
+    return clean(dict(key="custom", name=_s(text, 60) or "منشأة", base="retail", categories=["منتجات", "خدمات"], units=["قطعة", "خدمة"],
                       fields=[BRAND], suggest=["returns", "partners"], src="guess"), text)
 
 

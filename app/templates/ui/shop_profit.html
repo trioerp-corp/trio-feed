@@ -19,17 +19,17 @@
 <div class="wlist">{% for w in s.where %}<div class="wrow"><i class="dot w-{{ w.key }}"></i><div><b>{{ w.label }}</b><small>{{ w.hint }}</small></div>
 <span class="n">{{ w.amount|money:0 }}</span><span class="pct">{% if s.profit %}{{ w.pct|floatformat:0 }}%{% endif %}</span></div>{% endfor %}
 <div class="wrow total"><i class="dot"></i><div><b>الإجمالي = صافي الربح</b></div><span class="n">{{ s.profit|money:0 }}</span><span class="pct"></span></div></div>
-{% if s.capital_in %}<p class="muted" style="font-size:13px;margin:10px 0 0">ملاحظة: دخل المحل في هذا الشهر رأس مال أو بضاعة أول المدة بقيمة {{ s.capital_in|money:0 }} — وهذه ليست ربحًا فلا تُحسب هنا.</p>{% endif %}
+{% if s.capital_in %}<p class="muted" style="font-size:13px;margin:10px 0 0">ملاحظة: دخل المنشأة في هذا الشهر رأس مال أو بضاعة أول المدة بقيمة {{ s.capital_in|money:0 }} — وهذه ليست ربحًا فلا تُحسب هنا.</p>{% endif %}
 {% else %}<p class="muted">لا توجد حركات في هذا الشهر.</p>{% endif %}
 </div>
 
 <div class="card"><h2>نصيب كل شريك</h2>
-<div class="table-wrap" style="border:0"><table><thead><tr><th>الشريك</th><th class="n">النسبة</th><th class="n">نصيبه من الربح</th><th class="n">مسحوبات هذا الشهر</th><th class="n">المتبقي له داخل المحل</th><th class="n">منه نقدي</th><th class="n">منه بضاعة</th><th class="n">منه بنود أخرى</th></tr></thead><tbody>
+<div class="table-wrap" style="border:0"><table><thead><tr><th>الشريك</th><th class="n">النسبة</th><th class="n">نصيبه من الربح</th><th class="n">مسحوبات هذا الشهر</th><th class="n">المتبقي له داخل المنشأة</th><th class="n">منه نقدي</th><th class="n">منه بضاعة</th><th class="n">منه بنود أخرى</th></tr></thead><tbody>
 {% for r in rows %}<tr><td><b>{{ r.name }}</b></td><td class="n">{{ r.pct|floatformat:"-2" }}%</td><td class="n"><b>{{ r.share|money:0 }}</b></td><td class="n">{{ r.drawn|money:0 }}</td>
 <td class="n"><b>{{ r.left|money:0 }}</b></td><td class="n">{{ r.cash|money:0 }}</td><td class="n">{{ r.stock|money:0 }}</td><td class="n">{{ r.other|money:0 }}</td></tr>{% endfor %}
 </tbody></table></div>
-{% if untagged %}<p class="note">في مسحوبات {{ untagged|money:0 }} سُجّلت من درج الكاشير دون تحديد الشريك — فحُسبت على المحل كله.</p>{% endif %}
-<p class="muted" style="font-size:13px;margin:10px 0 0">«المتبقي له داخل المحل» = نصيبه − ما سحبه. وهو موزّع بنسبة ما تبقّى من ربح المحل نفسها: جزء نقدية في الخزينة، وجزء بضاعة، وجزء بنود أخرى (مستحقات لدى العملاء، سداد موردين…). والرقم السالب في «المتبقي» يعني أنه سحب أكثر من نصيبه.</p>
+{% if untagged %}<p class="note">في مسحوبات {{ untagged|money:0 }} سُجّلت من درج الكاشير دون تحديد الشريك — فحُسبت على المنشأة كله.</p>{% endif %}
+<p class="muted" style="font-size:13px;margin:10px 0 0">«المتبقي له داخل المنشأة» = نصيبه − ما سحبه. وهو موزّع بنسبة ما تبقّى من ربح المنشأة نفسها: جزء نقدية في الخزينة، وجزء بضاعة، وجزء بنود أخرى (مستحقات لدى العملاء، سداد موردين…). والرقم السالب في «المتبقي» يعني أنه سحب أكثر من نصيبه.</p>
 </div>
 </div>
 
@@ -39,9 +39,9 @@
 <div id="prow">{% for sp in sps %}<div class="prow"><input name="name" value="{{ sp.partner.name }}" placeholder="اسم الشريك"><input name="share" value="{{ sp.share|floatformat:'-2' }}" inputmode="decimal" placeholder="%"><span>%</span></div>
 {% empty %}<div class="prow"><input name="name" placeholder="اسم الشريك"><input name="share" inputmode="decimal" placeholder="%"><span>%</span></div>{% endfor %}</div>
 <div class="actions" style="margin-top:10px"><button type="button" class="light" id="addP">+ شريك</button><button>حفظ</button></div>
-<p class="muted" style="font-size:13px;margin:8px 0 0">مجموع النسب 100%. لا يوجد شركاء = الربح كله لصاحب المحل. تُسجَّل المسحوبات باسم الشريك من «الأموال وصاحب المحل».</p></form>
+<p class="muted" style="font-size:13px;margin:8px 0 0">مجموع النسب 100%. لا يوجد شركاء = الربح كله للمالك. تُسجَّل المسحوبات باسم الشريك من «الأموال والمالك».</p></form>
 <script>document.getElementById('addP').onclick=()=>{const d=document.createElement('div');d.className='prow';d.innerHTML='<input name="name" placeholder="اسم الشريك"><input name="share" inputmode="decimal" placeholder="%"><span>%</span>';document.getElementById('prow').appendChild(d)}</script>
-{% else %}{% for sp in sps %}<div class="attn" style="margin-bottom:6px"><span>{{ sp.partner.name }}</span><b>{{ sp.share|floatformat:"-2" }}%</b></div>{% empty %}<p class="muted">لا يوجد شركاء — الربح لصاحب المحل.</p>{% endfor %}{% endif %}
+{% else %}{% for sp in sps %}<div class="attn" style="margin-bottom:6px"><span>{{ sp.partner.name }}</span><b>{{ sp.share|floatformat:"-2" }}%</b></div>{% empty %}<p class="muted">لا يوجد شركاء — الربح للمالك.</p>{% endfor %}{% endif %}
 </div>
 <div class="card"><h2>كيف نحسبه؟</h2><p class="muted" style="font-size:13.5px;margin:0">الربح = الإيرادات − (تكلفة البضاعة المباعة + المصروفات والأجور). كل {{ CUR }} ربح لا بد أن يكون في مكان ما: سُحب، أو زاد النقدية، أو تحوّل إلى بضاعة، أو لدى العملاء، أو سدّد للموردين — والمجموع يطابق الربح تمامًا.</p></div>
 </div>

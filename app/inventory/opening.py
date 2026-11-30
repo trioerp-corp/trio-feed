@@ -1,4 +1,4 @@
-"""«رصيد البضاعة الموجودة لديك الآن» (1.25): the opening stock step of «تجهيز المحل».
+"""«رصيد البضاعة الموجودة لديك الآن» (1.25): the opening stock step of «تجهيز المنشأة».
 
 The owner types the quantity and the purchase price of what is on his shelves today — one grid with search and barcode scan,
 sizes × colours for clothes, boxes + loose strips for a pharmacy, or an Excel upload — and it posts ONE stock move of kind
@@ -183,7 +183,7 @@ def post(warehouse, lines, user=None, day=None):
     again = done() is not None
     day = day or timezone.localdate()
     mv = StockMove.objects.create(kind="opening", date=day, warehouse=warehouse, created_by=user if getattr(user, "pk", None) else None,
-                                  description=(f"رصيد افتتاحي إضافي — {warehouse.name}" if again else f"رصيد أول المدة — تجهيز المحل — {warehouse.name}")[:300])
+                                  description=(f"رصيد افتتاحي إضافي — {warehouse.name}" if again else f"رصيد أول المدة — تجهيز المنشأة — {warehouse.name}")[:300])
     for item, qty, uc, x in lines:
         StockMoveLine.objects.create(move=mv, item=item, qty=qty, unit_cost=uc, expiry=x)
     return INV.post_move(mv, user=user if getattr(user, "pk", None) else None, allow_negative=True)

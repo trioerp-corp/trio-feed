@@ -1,4 +1,4 @@
-"""1.26 optional till features (each off by default, set from «إعدادات المحل»), kept in CompanySettings.menu_cfg["plus"]:
+"""1.26 optional till features (each off by default, set from «إعدادات المنشأة»), kept in CompanySettings.menu_cfg["plus"]:
 
 - pharm: the till shows each item's stock in the branch (strips / boxes) and offers in-stock alternatives with the same
   active ingredient (Item.extra generic / generic_ar). On by default for a pharmacy (it only shows information).
@@ -231,8 +231,8 @@ def decorate(out, device, s=None):
         plus["sp"] = {"need": c["sp"]["need"], "list": [{"id": p.pk, "name": p.name} for p in
                                                         Partner.objects.filter(kind="employee", active=True, merged_into__isnull=True).order_by("name")]}
     out["plus"] = plus
-    if not c["pharm"]["on"]:
-        return out
+    __import__("pos.serials", fromlist=["x"]).decorate(out, s)
+    pharm = c["pharm"]["on"]  # 1.26.2: every business sees and checks the branch stock at the till, not only the pharmacy
     codes = [i["code"] for i in out["items"]]
     ph = is_pharmacy(s or CompanySettings.get())
     info = {i.code: i for i in Item.objects.filter(code__in=codes).only("id", "code", "item_type", "extra", "unit")}
@@ -247,11 +247,11 @@ def decorate(out, device, s=None):
             continue
         x = it.extra or {}
         g = str(x.get("generic") or "").strip().lower()
-        if g:
+        if pharm and g:
             row["g"] = g[:120]
-        if x.get("generic_ar"):
+        if pharm and x.get("generic_ar"):
             row["ga"] = str(x["generic_ar"])[:120]
-        if it.pk in tracked or (ph and it.item_type == "stock"):  # a stock put in (purchase / opening / count) is shown and checked;
+        if it.pk in tracked or (pharm and ph and it.item_type == "stock"):  # a stock put in (purchase / opening / count) is shown and checked;
             # in a pharmacy every drug is — one never bought is «نفد الرصيد», and tapping it offers the alternatives
             row["bq"] = str(here.get(it.pk, Z))
     return out

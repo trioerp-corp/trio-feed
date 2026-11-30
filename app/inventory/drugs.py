@@ -208,7 +208,7 @@ def _category(r):
         return cat
     base = ItemCategory.objects.filter(name="أخرى").first() or ItemCategory.objects.first()
     if not base:
-        raise ValidationError("لا توجد تصنيفات أصناف — جهّز المحل أولًا")
+        raise ValidationError("لا توجد تصنيفات أصناف — جهّز المنشأة أولًا")
     return ItemCategory.objects.create(name=name, stock_account=base.stock_account, farm_account=base.farm_account,
                                        admin_account=base.admin_account, needs_equipment=False)
 

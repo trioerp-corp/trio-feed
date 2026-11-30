@@ -4,7 +4,7 @@
 .cg ol{padding-inline-start:20px;line-height:1.9;margin:8px 0}.cg .btn{width:100%;font-size:18px;padding:12px}</style>
 <div class="cg"><div class="card" style="display:flex;flex-direction:column;gap:10px">
 <h1 style="margin:0">💻 تجهيز جهاز كاشير</h1>
-<p class="muted" style="margin:0">اكتب الرمز المكوّن من 6 أرقام الذي يظهر لصاحب المحل في «الإعدادات ← أجهزة الكاشير».</p>
+<p class="muted" style="margin:0">اكتب الرمز المكوّن من 6 أرقام الذي يظهر للمالك في «الإعدادات ← أجهزة الكاشير».</p>
 {% if error %}<div class="attn" role="alert" style="color:var(--bad)">{{ error }}</div>{% endif %}
 {% if locked %}<div class="attn" role="alert" style="color:var(--bad)">محاولات خاطئة كثيرة — انتظر 15 دقيقة ثم حاول مرة أخرى.</div>
 {% else %}<form method="post" style="display:flex;flex-direction:column;gap:10px">{% csrf_token %}

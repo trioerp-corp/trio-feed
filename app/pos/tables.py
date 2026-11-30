@@ -205,7 +205,7 @@ def remove(tab, line_id, by, may_cancel_sent=False, qty=None):
     if not ln:
         raise ValidationError("السطر غير موجود")
     if not may_cancel_sent:
-        raise ValidationError("إلغاء صنف أُرسل للمطبخ يحتاج موافقة صاحب المحل")
+        raise ValidationError("إلغاء صنف أُرسل للمطبخ يحتاج موافقة المالك")
     q = Decimal(ln["qty"])
     take = min(q, _d(qty, "الكمية")) if qty not in (None, "") else q
     if take <= 0:

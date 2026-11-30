@@ -19,7 +19,7 @@ def _owner(request):
     from pos.voids import is_owner
 
     if not (is_owner(request.user) or request.user.is_superuser):
-        raise PermissionDenied("إدخال رصيد البضاعة لصاحب المحل فقط")
+        raise PermissionDenied("إدخال رصيد البضاعة للمالك فقط")
 
 
 def _wh(request):

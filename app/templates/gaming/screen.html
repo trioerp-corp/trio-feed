@@ -113,15 +113,15 @@ label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mu
   <label class="f">آجل على عميل<select id="mpCust"><option value="">— لا يوجد —</option></select></label>
   <div class="row" id="mpNew" style="display:none"><label class="f">اسم العميل الجديد<input id="mpNewName" maxlength="150"></label><label class="f">الموبايل<input id="mpNewPhone" inputmode="tel" dir="ltr" maxlength="40"></label></div>
   <div id="mpOwner" style="display:none;border:1px dashed var(--late);border-radius:12px;padding:10px"><div class="muted" id="mpOwnerMsg" style="margin-bottom:6px"></div>
-  <div class="row"><label class="f">اسم مستخدم صاحب المحل<input id="mpOwnerU" autocomplete="off"></label><label class="f">كلمة السر<input id="mpOwnerP" type="password" autocomplete="new-password"></label></div></div>
+  <div class="row"><label class="f">اسم مستخدم المالك<input id="mpOwnerU" autocomplete="off"></label><label class="f">كلمة السر<input id="mpOwnerP" type="password" autocomplete="new-password"></label></div></div>
   <label class="f" id="mpCreditL" style="display:none">مبلغ الآجل<input id="mpCredit" inputmode="decimal" value="0" dir="ltr"></label>
   <label class="f">دفع العميل نقدًا<input id="mpGiven" inputmode="decimal" dir="ltr" placeholder="لحساب الباقي"></label>
   <div class="muted" id="mpChange"></div>
   <div class="row"><button class="green" id="mpGo">✔ تم الدفع واطبع</button><button class="ghost" data-close>رجوع</button></div></div></div>
 
-<div class="modal" id="mCancel"><div class="box"><h3>إلغاء الجلسة — موافقة صاحب المحل</h3>
-  <p class="muted" style="margin:0" id="mcMsg">مرّت أكثر من 5 دقائق أو أُضيفت طلبات: يكتب صاحب المحل اسمه وكلمة سره هنا.</p>
-  <div class="row"><label class="f">اسم مستخدم صاحب المحل<input id="mcOwnerU" autocomplete="off"></label><label class="f">كلمة السر<input id="mcOwnerP" type="password" autocomplete="new-password"></label></div>
+<div class="modal" id="mCancel"><div class="box"><h3>إلغاء الجلسة — موافقة المالك</h3>
+  <p class="muted" style="margin:0" id="mcMsg">مرّت أكثر من 5 دقائق أو أُضيفت طلبات: يكتب المالك اسمه وكلمة سره هنا.</p>
+  <div class="row"><label class="f">اسم مستخدم المالك<input id="mcOwnerU" autocomplete="off"></label><label class="f">كلمة السر<input id="mcOwnerP" type="password" autocomplete="new-password"></label></div>
   <div class="row"><button class="red" id="mcGo" style="color:#fff">إلغاء الجلسة</button><button class="ghost" data-close>رجوع</button></div></div></div>
 <div class="modal" id="mMove"><div class="box"><h3>نقل اللعب إلى جهاز آخر</h3>
   <p class="muted" style="margin:0">يُحسب الوقت المنقضي بسعر الجهاز القديم، والقادم بسعر الجديد.</p>
@@ -317,7 +317,7 @@ function preVal(){return pre&&$('mpUse').checked?Number(pre.value):0}
 function gross(){return paying?Number(paying.total)+Number(paying.discount||0)-preVal():0}
 function needOwner(){return !S.owner&&Number($('mpDisc').value||0)>Math.round(gross()*Number(S.max_disc||0))/100+0.001}
 function due(){return Math.max(0,gross()-Number($('mpDisc').value||0))}
-function payCalc(){const o=needOwner();$('mpOwner').style.display=o?'':'none';if(o)$('mpOwnerMsg').textContent=`الخصم أكبر من ${fmt(S.max_disc)}% من الحساب — يكتب صاحب المحل اسمه وكلمة سره للموافقة`;const d=due();$('mpTotal').textContent=fmt(d)+' {{ CUR }}';const cash=d-Number($('mpCard').value||0)-Number($('mpCredit').value||0);
+function payCalc(){const o=needOwner();$('mpOwner').style.display=o?'':'none';if(o)$('mpOwnerMsg').textContent=`الخصم أكبر من ${fmt(S.max_disc)}% من الحساب — يكتب المالك اسمه وكلمة سره للموافقة`;const d=due();$('mpTotal').textContent=fmt(d)+' {{ CUR }}';const cash=d-Number($('mpCard').value||0)-Number($('mpCredit').value||0);
   const g=Number($('mpGiven').value||0);$('mpChange').textContent=`نقدًا مطلوب ${fmt(cash)}`+(g?` · الباقي للعميل ${fmt(g-cash)}`:'');}
 ['mpDisc','mpCard','mpGiven','mpCredit'].forEach(id=>$(id).addEventListener('input',payCalc));
 $('mpCust').onchange=()=>{const v=$('mpCust').value;$('mpCreditL').style.display=v?'':'none';$('mpNew').style.display=v==='new'?'flex':'none';if(v)$('mpCredit').value=fmt(due()).replace(/,/g,'');if(v==='new')setTimeout(()=>$('mpNewName').focus(),30);payCalc()};

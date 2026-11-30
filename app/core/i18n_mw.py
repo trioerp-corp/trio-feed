@@ -96,17 +96,53 @@ def save_pref(user_id=None, lang="ar", shop=False):
         _cache["p"] = None
 
 
-def lang_of(request):
+INSTALL_LANG = ROOT / "install_lang.txt"  # written by Trio-Setup.exe from the language chosen while installing
+
+
+def locked():
+    """1.26.4: the program has ONE language, chosen when it is installed (Trio-Setup.exe) or, on an older install, the language
+    it was set up in. Once chosen it does not change (no switch in the program). None = not chosen yet (first run)."""
     p = prefs()
-    u = getattr(request, "user", None)
-    if u is not None and u.is_authenticated:
-        lg = p.get("users", {}).get(str(u.pk))
-        if lg in LANGS:
-            return lg
-    lg = request.COOKIES.get("trio_lang")
+    if p.get("locked") in LANGS:
+        return p["locked"]
+    lg = None
+    try:
+        lg = INSTALL_LANG.read_text(encoding="utf-8").strip().lower()[:2]
+    except OSError:
+        pass
+    if lg not in LANGS:
+        try:
+            from .models import CompanySettings
+
+            if not CompanySettings.get().setup_done:
+                return None
+        except Exception:  # noqa: BLE001 — no database yet
+            return None
+        lg = p.get("shop")
+        if lg not in LANGS:  # an older install: the language most of its users work in
+            used = [x for x in (p.get("users") or {}).values() if x in LANGS]
+            lg = max(set(used), key=used.count) if used else "ar"
+    lock(lg)
+    return lg
+
+
+def lock(lg):
+    with _lock:
+        p = dict(prefs())
+        p["locked"] = p["shop"] = lg
+        PREFS.parent.mkdir(exist_ok=True)
+        PREFS.write_text(json.dumps(p), encoding="utf-8")
+        _cache["p"] = None
+
+
+def lang_of(request):
+    lg = locked()
+    if lg:
+        return lg
+    lg = request.COOKIES.get("trio_lang")  # first run only: the welcome / setup screens follow the switch
     if lg in LANGS:
         return lg
-    lg = p.get("shop")
+    lg = prefs().get("shop")
     return lg if lg in LANGS else "ar"
 
 
@@ -207,8 +243,28 @@ class I18nMiddleware:
     def __init__(self, get_response):
         self.get_response = get_response
 
+    @staticmethod
+    def _ar(resp):
+        """1.26.2: Arabic pages name the business by its own noun (core/terms.py)."""
+        if getattr(resp, "streaming", False) or resp.status_code in (204, 304) or not resp.get("Content-Type", "").startswith("text/html"):
+            return resp
+        try:
+            from .models import CompanySettings
+            from .terms import localize_ar
+
+            html = resp.content.decode(resp.charset or "utf-8")
+            new = localize_ar(html, CompanySettings.get())
+            if new != html:
+                resp.content = new.encode("utf-8")
+                if resp.has_header("Content-Length"):
+                    resp["Content-Length"] = str(len(resp.content))
+        except Exception:  # never break a page over a word
+            pass
+        return resp
+
     def __call__(self, request):
         lang = request.trio_lang = lang_of(request)
+        request.trio_lang_locked = bool(prefs().get("locked"))
         from .currency import set_lang
 
         set_lang(lang)  # 1.26: money symbols in the viewer's language (core/currency.py)
@@ -219,7 +275,9 @@ class I18nMiddleware:
 
             with translation.override(lang):  # Django's own words (form labels, validation errors, dates) in en / fr
                 resp = self.get_response(request)
-        if lang == "ar" or getattr(resp, "streaming", False) or resp.status_code in (204, 304):
+        if lang == "ar":
+            return self._ar(resp)
+        if getattr(resp, "streaming", False) or resp.status_code in (204, 304):
             return resp
         ct = resp.get("Content-Type", "")
         seen = set()
@@ -246,16 +304,14 @@ class I18nMiddleware:
 
 
 def set_lang(request):
-    """/lang/?l=en[&shop=1][&next=…] — the «ع | EN | FR» switch."""
+    """/lang/?l=en — the «ع | EN | FR» switch, only before the language is fixed (the first run)."""
     lg = request.GET.get("l", "ar")
     lg = lg if lg in LANGS else "ar"
     nxt = request.GET.get("next") or request.META.get("HTTP_REFERER") or "/"
     if not url_has_allowed_host_and_scheme(nxt, allowed_hosts={request.get_host()}):
         nxt = "/"
-    u = request.user
-    if u.is_authenticated:
-        shop = request.GET.get("shop") == "1" and (u.is_superuser or u.has_perm("core.change_companysettings"))
-        save_pref(u.pk, lg, shop=shop)
     resp = HttpResponseRedirect(nxt)
+    if locked():
+        return resp
     resp.set_cookie("trio_lang", lg, max_age=3600 * 24 * 365, samesite="Lax")
     return resp

@@ -6,7 +6,7 @@ receipt). Daily digest: expiry soon, items at their reorder level, the day's sho
 How it leaves: Trio's Worker POST /wa/send sends an approved WhatsApp Cloud API template from Trio's WhatsApp Business number
 (Worker secrets WA_TOKEN / WA_PHONE_ID — see the Worker page /wa/guide). When WhatsApp is not set up on Trio's server yet, the
 shop has no owner number, or WhatsApp refuses, the same text goes through Telegram (Trio's bot) and/or e-mail (core/mobile.notify),
-so the owner is never left without the alert. Every alert is switched on/off by the owner in «الإعدادات» ← «تنبيهات صاحب المحل».
+so the owner is never left without the alert. Every alert is switched on/off by the owner in «الإعدادات» ← «تنبيهات المالك».
 
 Sending never blocks the till or a page: it runs after the transaction commits, in a background thread (SYNC = True in tests).
 """
@@ -104,7 +104,7 @@ def deliver(kind, text, s=None):
         except Exception as e:  # noqa: BLE001 — offline / Worker without /wa yet
             out["wa"] = str(e) or "لا يوجد اتصال"
     else:
-        out["wa"] = "لا يوجد رقم واتساب لصاحب المحل"
+        out["wa"] = "لا يوجد رقم واتساب للمالك"
     if out["wa"] != "ok" and kind != "daily":  # the fallback (the daily summary has its own Telegram / e-mail report): Trio's Telegram bot and / or e-mail, whatever the owner linked
         try:
             from .reports_send import _lang_text

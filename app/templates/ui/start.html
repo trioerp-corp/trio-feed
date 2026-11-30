@@ -1,4 +1,4 @@
-{% extends "base.html" %}{% load ar %}{% load l10n gg %}{% block title %}تجهيز المحل{% endblock %}
+{% extends "base.html" %}{% load ar %}{% load l10n gg %}{% block title %}تجهيز المنشأة{% endblock %}
 {% block content %}
 <style>
 .st-prog{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}.st-prog a{font-size:13px;padding:6px 12px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none}
@@ -9,7 +9,7 @@
 .st-row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.st-row .field{flex:1;min-width:150px}
 .skip{background:transparent;border:0;color:var(--muted);box-shadow:none;text-decoration:underline;padding:6px}
 </style>
-<div class="page-head"><div><h1>🧰 تجهيز المحل — مرة واحدة</h1>
+<div class="page-head"><div><h1>🧰 تجهيز المنشأة — مرة واحدة</h1>
 <p class="muted" style="margin:0">كل ما يحتاجه البرنامج ليعمل كل شيء دون أن يقول لك «افعل كذا أولًا». املأه الآن، أو تخطَّ أي جزء وارجع إليه لاحقًا.</p></div>
 <div class="actions"><a class="btn light" href="/">{% if left %}أكمل لاحقًا{% else %}✔ انتهيت — إلى الرئيسية{% endif %}</a></div></div>
 
@@ -18,15 +18,15 @@
 <nav class="st-prog" aria-label="الخطوات">{% for r in rows %}<a href="#{{ r.key }}" class="{% if r.done %}ok{% endif %}">{% if r.done %}✔{% else %}○{% endif %} {{ r.title }}</a>{% endfor %}</nav>
 {% if status.stock and not status.stock.done and items %}<div class="card" style="margin-bottom:16px;border:2px solid var(--brand);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><b style="font-size:17px">📦 أدخل رصيد البضاعة الموجودة لديك الآن</b><br><span class="muted">الكمية وسعر الشراء لكل صنف — ليعرف البرنامج مخزونك وقيمته وأرباحك من أول فاتورة.</span></div><a class="btn" href="{% url 'start_stock' %}">ابدأ الآن</a></div>{% endif %}
 
-{% with st=status.shop %}<section class="card st-sec {% if st.done %}ok{% endif %}" id="shop"><h2><span class="n">1</span> {% if s.business == 'clinic' %}بيانات العيادة{% else %}بيانات المحل{% endif %}</h2>
+{% with st=status.shop %}<section class="card st-sec {% if st.done %}ok{% endif %}" id="shop"><h2><span class="n">1</span> {% if s.business == 'clinic' %}بيانات العيادة{% else %}بيانات المنشأة{% endif %}</h2>
 <p class="muted why">تظهر على الإيصال وعلى الفاتورة.</p>
 <form method="post" class="form-grid" enctype="multipart/form-data">{% csrf_token %}<input type="hidden" name="op" value="shop">
-<label class="field">{% if s.business == 'clinic' %}اسم العيادة{% else %}اسم المحل{% endif %}<input name="name" value="{{ s.name }}" required maxlength="60"><small class="muted">حتى 60 حرفًا — يظهر على الإيصال وفي أعلى الشاشة</small></label>
+<label class="field">{% if s.business == 'clinic' %}اسم العيادة{% else %}اسم المنشأة{% endif %}<input name="name" value="{{ s.name }}" required maxlength="60"><small class="muted">حتى 60 حرفًا — يظهر على الإيصال وفي أعلى الشاشة</small></label>
 <label class="field">التليفون<input name="phone" value="{{ s.phone }}" dir="ltr" maxlength="40"></label>
 <label class="field">العنوان<input name="address" value="{{ s.address }}" maxlength="250"></label>
 {% include "core/_currency.html" %}
 <label class="field">آخر سطر في الإيصال<input name="footer" value="{{ footer }}" maxlength="200" placeholder="شكرًا لزيارتكم"></label>
-<div class="field" id="logo" style="grid-column:1/-1">شعار المحل (اللوجو) — يظهر على الإيصال وفي أعلى الشاشة{% if s.business == 'cafe' %} وعلى بطاقات QR{% endif %}
+<div class="field" id="logo" style="grid-column:1/-1">شعار المنشأة (اللوجو) — يظهر على الإيصال وفي أعلى الشاشة{% if s.business == 'cafe' %} وعلى بطاقات QR{% endif %}
 <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">{% if s.logo_svg %}<span style="width:64px;height:64px;display:inline-flex;border:1px solid var(--line,#ddd);border-radius:8px;padding:4px;background:#fff">{{ s.logo_svg|safe }}</span>{% endif %}
 <input type="file" name="logo" accept="image/png,image/jpeg,image/webp,image/svg+xml">
 {% if s.logo_svg %}<label class="check"><input type="checkbox" name="no_logo" value="1"> إزالة الشعار</label>{% endif %}</div>
@@ -89,11 +89,11 @@
 <p class="muted why">{% if menu_n %}في المنيو الآن {{ menu_n|count:"منتج" }}.{% else %}أضف كل منتج باسمه وسعره، أو بأحجامه (صغير / وسط / كبير) وسعر كل حجم — المكونات والتكلفة اختيارية.{% endif %}</p>
 <div class="actions" style="justify-content:flex-start"><a class="btn" href="{% url 'shop_menu' %}">🍽 افتح المنيو</a><a class="btn light" href="{% url 'import_upload' 'menu' %}">⬆ ارفع المنيو من إكسل</a></div></section>
 <section class="card st-sec {% if status.tables.done %}ok{% endif %}" id="tables"><h2><span class="n">✦</span> الترابيزات وبطاقات QR</h2>
-<p class="muted why">{% if tables_n %}لديك {{ tables_n|count:"ترابيزة" }} — اطبع بطاقة QR لكل ترابيزة ليتصفح العميل المنيو من هاتفه.{% else %}أضف ترابيزات المحل ليفتح الويتر حسابًا لكل ترابيزة ويُطبع حساب واحد في النهاية.{% endif %}</p>
+<p class="muted why">{% if tables_n %}لديك {{ tables_n|count:"ترابيزة" }} — اطبع بطاقة QR لكل ترابيزة ليتصفح العميل المنيو من هاتفه.{% else %}أضف ترابيزات المنشأة ليفتح الويتر حسابًا لكل ترابيزة ويُطبع حساب واحد في النهاية.{% endif %}</p>
 <div class="actions" style="justify-content:flex-start"><a class="btn" href="{% url 'shop_tables' %}">🪑 الترابيزات</a>{% if tables_n %}<a class="btn light" href="{% url 'shop_tables_qr' %}" target="_blank" rel="noopener">🖨 اطبع بطاقات QR</a>{% endif %}</div>
 {% if not status.tables.done %}<form method="post">{% csrf_token %}<input type="hidden" name="op" value="skip"><input type="hidden" name="key" value="tables"><button class="skip">لا توجد ترابيزات (تيك أواي فقط) — تخطٍّ</button></form>{% endif %}</section>
 <section class="card st-sec {% if status.receipt.done %}ok{% endif %}" id="receipt"><h2><span class="n">✦</span> الشعار والإيصال</h2>
-<p class="muted why">{% if s.logo_svg %}شعار المحل يظهر على الإيصال وبطاقات QR ✔{% else %}ارفع شعار المحل ليظهر على إيصال العميل وبطاقات QR على الترابيزات.{% endif %}</p>
+<p class="muted why">{% if s.logo_svg %}شعار المنشأة يظهر على الإيصال وبطاقات QR ✔{% else %}ارفع شعار المنشأة ليظهر على إيصال العميل وبطاقات QR على الترابيزات.{% endif %}</p>
 <div class="actions" style="justify-content:flex-start"><a class="btn" href="#logo">🧾 ارفع الشعار</a><a class="btn light" href="{% url 'shop_settings' %}#receipt">بيانات الإيصال</a></div>
 {% if not status.receipt.done %}<form method="post">{% csrf_token %}<input type="hidden" name="op" value="skip"><input type="hidden" name="key" value="receipt"><button class="skip">بدون شعار الآن — تخطٍّ</button></form>{% endif %}</section>
 <section class="card st-sec {% if status.kitchen.done %}ok{% endif %}" id="kitchen"><h2><span class="n">✦</span> ورقة المطبخ</h2>
@@ -121,8 +121,8 @@
 {% if not status.delivery.done %}<form method="post">{% csrf_token %}<input type="hidden" name="op" value="skip"><input type="hidden" name="key" value="delivery"><button class="skip">لا يوجد دليفري — تخطٍّ</button></form>{% endif %}</section>{% endif %}
 
 {% if status.platforms %}<section class="card st-sec {% if status.platforms.done %}ok{% endif %}" id="platforms"><h2><span class="n">✦</span> ربط منصات الطلبات <small class="muted">(اختياري)</small></h2>
-<p class="muted why">إن كان محلك على منصة طلبات: الصق رابط صفحة محلك عليها ونسبة عمولتها — تظهر المنصة في الكاشير كنوع طلب، وتُتابع طلباتها في تبويب الدليفري، ويُحسب ما تدين لك به بعد العمولة.</p>
-<form method="post">{% csrf_token %}<input type="hidden" name="op" value="platforms">{% for c in plats %}<div class="st-row"><label class="field">{{ c.icon }} رابط محلك على {{ c.name }}<input name="{{ c.key }}_link" dir="ltr" value="{{ c.link }}" placeholder="https://www.{{ c.ph }}"></label>
+<p class="muted why">إن كانت منشأتك على منصة طلبات: الصق رابط صفحة منشأتك عليها ونسبة عمولتها — تظهر المنصة في الكاشير كنوع طلب، وتُتابع طلباتها في تبويب الدليفري، ويُحسب ما تدين لك به بعد العمولة.</p>
+<form method="post">{% csrf_token %}<input type="hidden" name="op" value="platforms">{% for c in plats %}<div class="st-row"><label class="field">{{ c.icon }} رابط منشأتك على {{ c.name }}<input name="{{ c.key }}_link" dir="ltr" value="{{ c.link }}" placeholder="https://www.{{ c.ph }}"></label>
 <label class="field" style="max-width:160px">عمولة {{ c.name }} %<input name="{{ c.key }}_pct" inputmode="decimal" dir="ltr" value="{{ c.pct }}"></label></div>{% endfor %}<button>حفظ</button></form>
 {% if not status.platforms.done %}<form method="post">{% csrf_token %}<input type="hidden" name="op" value="skip"><input type="hidden" name="key" value="platforms"><button class="skip">لست على أي منصة — تخطٍّ</button></form>{% endif %}</section>{% endif %}
 

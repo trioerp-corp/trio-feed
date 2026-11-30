@@ -33,7 +33,7 @@ class CompanySettings(models.Model):
     backup_key = models.CharField("مفتاح استرجاع النسخ", max_length=40, blank=True)  # opens the encrypted Drive copies
     backup_key_sent = models.BooleanField(default=False)  # a copy of the key is with Trio
     clock_day = models.DateField("آخر يوم سجّله البرنامج", null=True, blank=True)  # licence days never go backwards with the PC clock
-    owner_whatsapp = models.CharField("واتساب صاحب المحل (للملخص اليومي)", max_length=20, blank=True)
+    owner_whatsapp = models.CharField("واتساب المالك (للملخص اليومي)", max_length=20, blank=True)
     # daily summary channels — the developer opens the ones this client bought
     report_whatsapp = models.BooleanField("ملخص اليوم: واتساب (زر)", default=True)
     report_telegram = models.BooleanField("ملخص اليوم: تليجرام (تلقائي)", default=False)
@@ -53,7 +53,7 @@ class CompanySettings(models.Model):
     # the owner's phone page and Trio's Telegram bot / mail: one secret per shop (never shown to cashiers)
     mobile_key = models.CharField("مفتاح متابعة الموبايل", max_length=40, blank=True)
     cashier_can_edit = models.BooleanField("يمكن للكاشير إلغاء الفواتير وتعديلها", default=False,
-                                           help_text="بدونها يرسل الكاشير طلبًا ويوافق صاحب المحل")
+                                           help_text="بدونها يرسل الكاشير طلبًا ويوافق المالك")
     menu_cfg = models.JSONField("منيو QR", default=dict, blank=True)  # {"hide": [category ids], "note": "…"}
     # forced stop by Trio (fees dispute…): every screen stops, nothing is deleted, the developer turns it back on
     suspended = models.BooleanField("البرنامج موقوف", default=False)
@@ -71,7 +71,7 @@ class CompanySettings(models.Model):
     setup_done = models.BooleanField("اكتمل التثبيت", default=False)
     activity = models.JSONField("النشاط بالتفصيل", default=dict, blank=True)  # core/activities profile (categories, item fields, words)
     business = models.CharField("نوع النشاط", max_length=10, default="market", choices=[
-        ("market", "سوبر ماركت / بقالة"), ("retail", "محل تجزئة"), ("cafe", "كافيه / مطعم"), ("gaming", "بلايستيشن / بلياردو + كافيه")])
+        ("market", "سوبر ماركت / بقالة"), ("retail", "متجر تجزئة"), ("cafe", "كافيه / مطعم"), ("gaming", "بلايستيشن / بلياردو + كافيه")])
     plan = models.CharField("خطة الأسعار", max_length=10, default="pro", choices=[("basic", "أساسي"), ("standard", "متقدم"), ("pro", "شامل")])
     modules = models.JSONField("الأجزاء المفتوحة", default=list, blank=True, help_text="يُحدَّد من واجهة التثبيت حسب الخطة")
     gaming_round_minutes = models.PositiveSmallIntegerField("تقريب وقت اللعب لأقرب (دقيقة)", default=15)
@@ -80,7 +80,7 @@ class CompanySettings(models.Model):
                                                             help_text="إن زاد عن آخر ربع ساعة بأقل من ذلك لا يُحتسب")
     require_2fa = models.BooleanField("إلزام كل المستخدمين برمز تأكيد الهاتف", default=False,
                                       help_text="بعد كلمة السر يطلب البرنامج رقمًا من تطبيق Authenticator على هاتف المستخدم")
-    # 1.21 — the shop's tax file (filled once in «تجهيز المحل»; the monthly / yearly tax drafts read it)
+    # 1.21 — the shop's tax file (filled once in «تجهيز المنشأة»; the monthly / yearly tax drafts read it)
     TAX_REGIMES = [("simplified", "النظام الضريبي المبسّط (حجم أعمال أقل من 20 مليون جنيه في السنة)"),
                    ("normal", "النظام العادي (دفاتر وقوائم مالية)"), ("none", "غير مسجّل في الضرائب بعد")]
     tax_regime = models.CharField("النظام الضريبي", max_length=12, choices=TAX_REGIMES, default="simplified")
@@ -89,7 +89,7 @@ class CompanySettings(models.Model):
     tax_office = models.CharField("المأمورية", max_length=80, blank=True)
     commercial_register = models.CharField("رقم السجل التجاري", max_length=40, blank=True)
     insurance_no = models.CharField("رقم المنشأة في التأمينات", max_length=40, blank=True)
-    onboarding = models.JSONField("تجهيز المحل", default=dict, blank=True)  # {"done": iso time, "skip": [...]}
+    onboarding = models.JSONField("تجهيز المنشأة", default=dict, blank=True)  # {"done": iso time, "skip": [...]}
 
     class Meta:
         verbose_name = "إعدادات الشركة"
@@ -217,7 +217,7 @@ class DevOTP(models.Model):
 
 
 class OwnerPhone(models.Model):
-    """The owner's phone, linked from the program («اربط هاتف صاحب المحل»). Its secret signs every order it sends (drawing,
+    """The owner's phone, linked from the program («اربط هاتف المالك»). Its secret signs every order it sends (drawing,
     approval, purchase invoice), so only this phone — not Trio's server, not anyone with the link — can make the program act."""
 
     name = models.CharField("الموبايل", max_length=80)
@@ -230,7 +230,7 @@ class OwnerPhone(models.Model):
     last_seen = models.DateTimeField(null=True, blank=True)
 
     class Meta:
-        verbose_name = "هاتف صاحب المحل"
+        verbose_name = "هاتف المالك"
         ordering = ["-created"]
 
 

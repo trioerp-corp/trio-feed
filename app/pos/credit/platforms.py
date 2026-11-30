@@ -141,7 +141,7 @@ def clean_link(key, link):
     m = re.match(r"^https?://([^/?#\s]+)(/[^\s]*)?$", link, re.I)
     host = (m.group(1).lower() if m else "").split(":")[0]
     if not m or not any(host == h or host.endswith("." + h) for h in PLATFORMS[key]["hosts"]):
-        raise ValidationError(f"رابط {PLATFORMS[key]['name']} يجب أن يكون من موقع {PLATFORMS[key]['hosts'][0]} — انسخه من صفحة محلك على المنصة")
+        raise ValidationError(f"رابط {PLATFORMS[key]['name']} يجب أن يكون من موقع {PLATFORMS[key]['hosts'][0]} — انسخه من صفحة منشأتك على المنصة")
     return link[:300]
 
 

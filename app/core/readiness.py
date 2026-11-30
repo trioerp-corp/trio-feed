@@ -1,4 +1,4 @@
-"""«تجهيز المحل» (1.21): everything the program needs to do every job, asked once at the start — never «you should have
+"""«تجهيز المنشأة» (1.21): everything the program needs to do every job, asked once at the start — never «you should have
 done X first» in the middle of a sale. The home page shows what is still missing until it is done (or skipped)."""
 from django.urls import reverse
 
@@ -24,7 +24,7 @@ def checklist(s=None):
         rows.append(dict(key=key, title=title, done=bool(done) or _skipped(s, key), hint=hint, skipped=_skipped(s, key) and not done))
 
     cl = s.business == "clinic"
-    add("shop", f"بيانات {'العيادة' if cl else 'المحل'} على الإيصال (الهاتف والعنوان)", s.phone and s.address)
+    add("shop", f"بيانات {'العيادة' if cl else 'المنشأة'} على الإيصال (الهاتف والعنوان)", s.phone and s.address)
     add("tax", "الملف الضريبي (النظام الضريبي والقيمة المضافة)", ob.get("tax"))
     add("money", "طرق الدفع التي تقبلها ورصيد الدرج في البداية", ob.get("money"))
     if "clinic" in mods:
@@ -43,7 +43,7 @@ def checklist(s=None):
 
         add("menu", "المنيو (المنتجات وأسعارها وأحجامها)", MN.products()[0], "من صفحة المنيو: الاسم والسعر أو الأحجام فقط")
         add("tables", "الترابيزات وبطاقات QR", DiningTable.objects.filter(active=True).exists(), "تخطَّ إن كان البيع تيك أواي فقط")
-        add("receipt", "شعار المحل وشكل الإيصال", s.logo_svg or ob.get("receipt"))
+        add("receipt", "شعار المنشأة وشكل الإيصال", s.logo_svg or ob.get("receipt"))
         add("kitchen", "ورقة المطبخ (تُطبع مع كل طلب)", s.kitchen_ticket != "off" or ob.get("kitchen"))
     else:
         sellable = Item.objects.filter(active=True, sale_price__isnull=False).exclude(code="0")
@@ -73,7 +73,7 @@ def checklist(s=None):
 
         if PF.available(s):
             add("platforms", "ربط منصات الطلبات (اختياري)", any(c["link"] for c in PF.cfg(s)) or ob.get("platforms"),
-                "رابط محلك على طلبات / المنيوز ونسبة العمولة")
+                "رابط منشأتك على طلبات / المنيوز ونسبة العمولة")
             rows[-1]["opt"] = True
     return rows
 

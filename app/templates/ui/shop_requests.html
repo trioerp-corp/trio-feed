@@ -1,6 +1,6 @@
 {% extends "base.html" %}{% load l10n %}{% block title %}طلبات الإلغاء والتعديل{% endblock %}
 {% block content %}
-<div class="page-head"><div><h1>طلبات الإلغاء والتعديل</h1><p class="muted" style="margin:0">{% if owner %}لا يلغي الكاشير ولا يعدّل بنفسه — يرسل طلبًا فتعتمده أو ترفضه. الاعتماد يلغي الحركة بقيد عكسي، والتعديل يتم بإلغاء الخطأ وتسجيلها من جديد بشكل صحيح.{% else %}اطلب إلغاء أو تعديل فاتورة أو حركة — يعتمدها صاحب المحل.{% endif %}</p></div></div>
+<div class="page-head"><div><h1>طلبات الإلغاء والتعديل</h1><p class="muted" style="margin:0">{% if owner %}لا يلغي الكاشير ولا يعدّل بنفسه — يرسل طلبًا فتعتمده أو ترفضه. الاعتماد يلغي الحركة بقيد عكسي، والتعديل يتم بإلغاء الخطأ وتسجيلها من جديد بشكل صحيح.{% else %}اطلب إلغاء أو تعديل فاتورة أو حركة — يعتمدها المالك.{% endif %}</p></div></div>
 {% if not owner %}<form method="post" class="card form-grid" style="margin-bottom:16px">{% csrf_token %}
 <label class="field">الطلب<select name="kind"><option value="void">إلغاء</option><option value="edit">تعديل</option></select></label>
 <label class="field">رقم الفاتورة أو الحركة<input name="target" placeholder="MAIN-01-0000012" dir="ltr"></label>

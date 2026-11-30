@@ -28,7 +28,7 @@ def _guard(view):
     @login_required
     def wrap(request, *a, **k):
         if not _allowed(request.user):
-            return HttpResponseForbidden("هذه الشاشة للكاشير وصاحب المحل")
+            return HttpResponseForbidden("هذه الشاشة للكاشير والمالك")
         return view(request, *a, **k)
 
     wrap.__name__ = view.__name__
@@ -187,7 +187,7 @@ def action(request, name):
             if approver is False:
                 return JsonResponse({"error": BAD_OWNER, "need_owner": True}, status=403)
             if not approver and not G.can_cancel(ses):
-                return JsonResponse({"error": "الإلغاء بعد 5 دقائق أو بعد إضافة طلبات يحتاج موافقة صاحب المحل", "need_owner": True}, status=403)
+                return JsonResponse({"error": "الإلغاء بعد 5 دقائق أو بعد إضافة طلبات يحتاج موافقة المالك", "need_owner": True}, status=403)
             G.cancel_session(ses, u, owner=bool(approver), approver=approver if approver and approver != _name(u) else "")
         elif name == "shift_open":
             G.start_shift(u, Decimal(str(d.get("float") or 0)))
@@ -226,7 +226,7 @@ def shift_print(request, pk):
 def report(request):
     """«تقرير الصالة» for the owner: revenue / hours / utilisation per device, per worker, cancelled sessions, discounts."""
     if not _owner_or_cash(request.user):
-        return HttpResponseForbidden("هذا التقرير لصاحب المحل")
+        return HttpResponseForbidden("هذا التقرير للمالك")
     from pos.clinic.services import parse_date
 
     today = timezone.localdate()
@@ -252,7 +252,7 @@ def devices(request):
     from .models import HallSettings, Package
 
     if not is_owner(request.user):
-        return HttpResponseForbidden("هذه الصفحة لصاحب المحل")
+        return HttpResponseForbidden("هذه الصفحة للمالك")
     s, hs = CompanySettings.get(), HallSettings.get()
 
     def dec(x, need=False):

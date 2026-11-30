@@ -710,7 +710,7 @@ def production(request):
     if request.method == "POST" and request.POST.get("cancel"):  # cancel (or cancel and redo = edit) a production order — owner / allowed
         try:
             if not V.can_edit(request.user):
-                raise ValidationError("إلغاء التصنيع من حساب صاحب المحل")
+                raise ValidationError("إلغاء التصنيع من حساب المالك")
             if not request.POST.get("reason", "").strip():
                 raise ValidationError("اكتب السبب")
             po = ProductionOrder.objects.get(pk=request.POST["cancel"])
@@ -805,7 +805,7 @@ def money(request):
             import uuid
 
             if _locked(request) and request.POST.get("kind") in ("drawing", "deposit"):
-                raise ValidationError("المسحوبات والإيداع لصاحب النشاط فقط")
+                raise ValidationError("المسحوبات والإيداع للمالك فقط")
             mv = M.post(request.POST["kind"], num(request.POST.get("amount")), dt.date.fromisoformat(request.POST["date"]),
                         cash_account=box.account if box else None, from_owner=src == "owner",
                         partner=Partner.objects.filter(pk=request.POST.get("partner") or 0).first(),
@@ -1024,7 +1024,7 @@ def shop_settings(request):
             s = CompanySettings.get()
             s.cashier_can_edit = request.POST.get("on") == "1"
             s.save(update_fields=["cashier_can_edit"])
-            messages.success(request, "أصبح بإمكان الكاشير إلغاء الفواتير وتعديلها" if s.cashier_can_edit else "أصبح الإلغاء والتعديل لصاحب المحل فقط — يرسل الكاشير طلبًا")
+            messages.success(request, "أصبح بإمكان الكاشير إلغاء الفواتير وتعديلها" if s.cashier_can_edit else "أصبح الإلغاء والتعديل للمالك فقط — يرسل الكاشير طلبًا")
         elif a == "till" and V.is_owner(request.user):  # 1.25: the cashier's discount limit + the scale label
             from pos.services import set_till_cfg
 
@@ -1079,7 +1079,7 @@ def shop_settings(request):
                 AL.save_cfg(request.POST.getlist("on"), request.POST.get("short_min"), s)
                 if "test" in request.POST:
                     if not AL.owner_number(s):
-                        messages.error(request, "اكتب رقم واتساب صاحب المحل أولًا")
+                        messages.error(request, "اكتب رقم واتساب المالك أولًا")
                     else:
                         res = AL.deliver("void", "هذا تنبيه تجربة من الإعدادات — إن وصلك فالتنبيهات تعمل ✔", s)
                         if res.get("wa") == "ok":
@@ -1112,7 +1112,7 @@ def shop_settings(request):
                         s.save(update_fields=["telegram_chat"])
                         messages.success(request, "وُجد: " + "، ".join(f"{n} ({i})" for i, n in chats.items()))
                     else:
-                        messages.error(request, "لا توجد محادثة — اطلب من صاحب المحل فتح البوت والضغط على Start الأول")
+                        messages.error(request, "لا توجد محادثة — اطلب من المالك فتح البوت والضغط على Start الأول")
                 except Exception as e:  # noqa: BLE001
                     messages.error(request, f"تليجرام: {e}")
             elif "test" in request.POST:
@@ -1215,7 +1215,7 @@ def shop_settings(request):
 
 
 def _alerts_ctx():
-    """1.25: «تنبيهات صاحب المحل» in the settings — what is on, and whether Trio's server sends WhatsApp yet."""
+    """1.25: «تنبيهات المالك» in the settings — what is on, and whether Trio's server sends WhatsApp yet."""
     from core import alerts as AL
     from core import mobile as MB
 
@@ -1368,7 +1368,7 @@ def requests_page(request):
                 ChangeRequest.objects.create(uid=f"WEB-{uuid.uuid4().hex[:16]}", kind=request.POST.get("kind", "void"),
                                              target=request.POST["target"].strip(), reason=request.POST["reason"][:300],
                                              requested_by=request.user.first_name or request.user.get_username())
-                messages.success(request, "أُرسل الطلب إلى صاحب المحل")
+                messages.success(request, "أُرسل الطلب إلى المالك")
         except (ValidationError, ChangeRequest.DoesNotExist) as e:
             _errs(request, e)
         return redirect("shop_requests")
@@ -1517,7 +1517,7 @@ def whatsapp_text(day):
     lines = [f"ملخص {CompanySettings.get().name} — {day:%d/%m/%Y}",
              f"المبيعات: {_CUR.fmt(t['net'])} ({t['n']} فاتورة)", f"نقدي {t['cash']:,.2f} — فيزا/محافظ {t['card']:,.2f}" + (f" — InstaPay {t['insta']:,.2f}" if t['insta'] else "") + f" — آجل {t['credit']:,.2f}",
              f"مجمل الربح التقريبي: {t['net_ex_vat'] - cogs:,.2f}", f"رصيد الدرج: {T.cashbox_balance(drawer, upto=day) if drawer else 0:,.2f}",
-             f"رصيد صاحب المحل: {owner_balance():,.2f}", "بواسطة برنامج Trio"]
+             f"رصيد المالك: {owner_balance():,.2f}", "بواسطة برنامج Trio"]
     return "\n".join(lines)
 
 
@@ -1672,7 +1672,7 @@ def count(request):
         raise PermissionDenied
     if CompanySettings.get().business in ("gaming", "clinic") and not (V.is_owner(request.user) or request.user.has_perm("inventory.add_stockmove")):
         # 1.24.1 the hall worker / the reception: counting the buffet or the store is the owner's (or the store keeper's)
-        raise PermissionDenied("جرد المخزن لصاحب المحل أو أمين المخزن فقط")
+        raise PermissionDenied("جرد المخزن للمالك أو أمين المخزن فقط")
     from inventory import count as CNT
 
     b = _b(request)
@@ -1702,7 +1702,7 @@ def count(request):
                 counted[int(k[2:])] = n
     if request.method == "POST" and request.POST.get("action") == "post":
         if not ctx["can_post"]:
-            raise PermissionDenied("التسوية لصاحب المحل أو المدير")
+            raise PermissionDenied("التسوية للمالك أو المدير")
         rows = [r for r in _count_rows(wh, counted) if r["diff"]]
         if not rows:
             messages.success(request, "لا توجد فروق — الجرد مطابق ✔")
@@ -1773,7 +1773,7 @@ def damage(request):
 
 
 # ------------------------------------------------------------------ account statement for the owner (customer / supplier / employee / partners)
-STATEMENT_ACCOUNTS = {"1203010101": "كشف حساب عميل", "2301020101": "كشف حساب مورد", "1203030115": "كشف سلف موظف", "2304010101": "كشف حساب صاحب المحل / الشركاء",
+STATEMENT_ACCOUNTS = {"1203010101": "كشف حساب عميل", "2301020101": "كشف حساب مورد", "1203030115": "كشف سلف موظف", "2304010101": "كشف حساب المالك / الشركاء",
                       "2301050103": "كشف حساب طبيب"}
 
 

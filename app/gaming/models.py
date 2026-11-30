@@ -92,8 +92,8 @@ class PlayItem(models.Model):
 class HallSettings(models.Model):
     """The owner's rules for the hall worker (one row)."""
 
-    max_discount_pct = models.DecimalField("أقصى خصم للعامل بدون صاحب المحل (%)", max_digits=5, decimal_places=2, default=Decimal("10"),
-                                           help_text="خصم أكبر من هذه النسبة من الحساب يحتاج إلى اسم صاحب المحل وكلمة سره")
+    max_discount_pct = models.DecimalField("أقصى خصم للعامل بدون المالك (%)", max_digits=5, decimal_places=2, default=Decimal("10"),
+                                           help_text="خصم أكبر من هذه النسبة من الحساب يحتاج إلى اسم المالك وكلمة سره")
 
     class Meta:
         verbose_name = "إعدادات الصالة"

@@ -14,7 +14,7 @@
 <form method="post" class="card" id="disc">{% csrf_token %}<input type="hidden" name="op" value="disc">
 <h2 style="margin:0 0 10px">🏷 خصم الكاشير والويتر</h2>
 <label class="field">أقصى خصم يدوي دون موافقتك (%)<input name="disc_max" inputmode="decimal" value="{{ till.disc_max }}" dir="ltr" placeholder="0"></label>
-<p class="muted" style="margin:0 0 8px">صفر = لا خصم إلا بموافقتك (اسم المستخدم وكلمة السر على شاشة الكاشير). صاحب المحل والمدير يخصمان دائمًا، وكل خصم يظهر على الفاتورة وفي تقرير الوردية.</p>
+<p class="muted" style="margin:0 0 8px">صفر = لا خصم إلا بموافقتك (اسم المستخدم وكلمة السر على شاشة الكاشير). المالك والمدير يخصمان دائمًا، وكل خصم يظهر على الفاتورة وفي تقرير الوردية.</p>
 <button>حفظ</button></form>
 
 <form method="post" class="card">{% csrf_token %}<input type="hidden" name="op" value="st"><input type="hidden" name="n" value="{{ rows|length }}">

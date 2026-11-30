@@ -22,7 +22,7 @@ def _owner(view):
         from pos.voids import is_head
 
         if not is_head(request.user):  # payroll of every branch: the owner's
-            raise PermissionDenied("هذه الصفحة لصاحب المحل")
+            raise PermissionDenied("هذه الصفحة للمالك")
         return view(request, *a, **k)
 
     wrap.__name__ = view.__name__

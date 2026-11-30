@@ -106,13 +106,14 @@ class OrderLine(models.Model):
     qty = models.DecimalField(max_digits=14, decimal_places=3)
     price = models.DecimalField(max_digits=14, decimal_places=2)
     discount = models.DecimalField(max_digits=14, decimal_places=2, default=0)
+    serial = models.CharField("IMEI / الرقم التسلسلي", max_length=40, blank=True, db_index=True)  # 1.26.2: a device sold one by one
 
 
 class CashMove(models.Model):
     """Money in/out that is not a sale: owner drawings, running expenses, wages and advances, supplier payments.
     From the cashier drawer (POS, works offline) or from the back office (drawer, wallet, bank or the owner's own pocket)."""
 
-    KINDS = [("drawing", "مسحوبات صاحب المحل"), ("deposit", "إيداع من صاحب المحل"), ("expense", "مصروف تشغيل"),
+    KINDS = [("drawing", "مسحوبات المالك"), ("deposit", "إيداع من المالك"), ("expense", "مصروف تشغيل"),
              ("wage", "أجر / مرتب موظف"), ("advance", "سلفة موظف"), ("supplier", "سداد مورد"),
              ("doctor", "صرف مستحقات طبيب"), ("collect", "تحصيل من عميل آجل / مريض / شركة تأمين"),
              ("delivery", "تحصيل دليفري من الطيار")]
@@ -120,7 +121,7 @@ class CashMove(models.Model):
     kind = models.CharField("النوع", max_length=10, choices=KINDS)
     date = models.DateField("التاريخ")
     shift = models.ForeignKey(Shift, null=True, blank=True, on_delete=models.PROTECT, related_name="cash_moves")
-    from_owner = models.BooleanField("دُفع من مال صاحب المحل الخاص", default=False)
+    from_owner = models.BooleanField("دُفع من مال المالك الخاص", default=False)
     cash_effect = models.DecimalField("أثرها على الدرج/الخزينة", max_digits=14, decimal_places=2, default=0)
     amount = models.DecimalField("المبلغ", max_digits=14, decimal_places=2)
     deduct_advance = models.DecimalField("خصم سلفة", max_digits=14, decimal_places=2, default=0)
@@ -153,7 +154,7 @@ class ChangeRequest(models.Model):
     state = models.CharField("الحالة", max_length=10, choices=STATES, default="pending")
     decided_by = models.CharField("قرار", max_length=100, blank=True)
     decided_at = models.DateTimeField(null=True, blank=True)
-    decision_note = models.CharField("ملاحظة صاحب المحل", max_length=300, blank=True)
+    decision_note = models.CharField("ملاحظة المالك", max_length=300, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

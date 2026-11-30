@@ -17,7 +17,7 @@
 {% empty %}<tr><td colspan="6"><b class="ok">✔ لا توجد فروق — الجرد مطابق للبرنامج</b></td></tr>{% endfor %}</tbody></table></div>
 <div class="actions" style="margin-top:14px">{% if diffs and can_post %}<button name="action" value="post" onclick="return confirm('تسوية {{ diffs|length|count:"صنف" }}؟ سيُسجَّل العجز خسائر مخزون.')">✔ تسوية الفرق</button>{% endif %}
 <button class="light" name="action" value="back" formaction="?warehouse={{ wh.pk|unlocalize }}">رجوع للجرد</button></div>
-{% if diffs and not can_post %}<p class="note">التسوية لصاحب المحل أو المدير — أرسل إليه هذا الجرد.</p>{% endif %}
+{% if diffs and not can_post %}<p class="note">التسوية للمالك أو المدير — أرسل إليه هذا الجرد.</p>{% endif %}
 <p class="muted" style="font-size:13px">يُسجَّل العجز على «أعباء وخسائر (عجز/توالف)» ويقلل الربح، والزيادة على «إيرادات أخرى». وتُعدَّل الأرصدة في اللحظة نفسها.</p>
 </form>
 {% else %}

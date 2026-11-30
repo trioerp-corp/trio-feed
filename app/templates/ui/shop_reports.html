@@ -1,7 +1,7 @@
 {% extends "base.html" %}{% load ar l10n %}{% load gg %}{% block title %}التقارير{% endblock %}
 {% block content %}
-<div class="page-head"><div><h1>تقارير المحل</h1><p class="muted" style="margin:0">{{ d1|date:"d/m/Y" }} — {{ d2|date:"d/m/Y" }}</p></div>
-<div class="actions noprint"><button class="btn light" onclick="window.print()">🖨 طباعة</button>{% if 'valuation' in mods %}<a class="btn light" href="{% url 'shop_valuation' %}">تقييم المخزون</a>{% endif %}<a class="btn light" href="{% url 'shop_money' %}">رصيد صاحب المحل</a>{% if user.is_superuser %}<a class="btn light" href="{% url 'reports_index' %}">🔧 التقارير المحاسبية</a>{% endif %}</div></div>
+<div class="page-head"><div><h1>تقارير المنشأة</h1><p class="muted" style="margin:0">{{ d1|date:"d/m/Y" }} — {{ d2|date:"d/m/Y" }}</p></div>
+<div class="actions noprint"><button class="btn light" onclick="window.print()">🖨 طباعة</button>{% if 'valuation' in mods %}<a class="btn light" href="{% url 'shop_valuation' %}">تقييم المخزون</a>{% endif %}<a class="btn light" href="{% url 'shop_money' %}">رصيد المالك</a>{% if user.is_superuser %}<a class="btn light" href="{% url 'reports_index' %}">🔧 التقارير المحاسبية</a>{% endif %}</div></div>
 <form class="filters" method="get"><label>من<input type="date" name="from" value="{{ d1|date:'Y-m-d' }}"></label><label>إلى<input type="date" name="to" value="{{ d2|date:'Y-m-d' }}"></label>{% if branches|length > 1 %}<label>الفرع<select name="branch"><option value="">كل الفروع</option>{% for b in branches %}<option value="{{ b.pk|unlocalize }}" {% if g.branch == b.pk|stringformat:"s" %}selected{% endif %}>{{ b.name }}</option>{% endfor %}</select></label>{% endif %}<button>عرض</button></form>
 <section class="grid" style="margin-bottom:20px">
 <div class="card kpi hero"><span class="k">صافي المبيعات (بعد المرتجع)</span><span class="v">{{ t.net|money:0 }}</span><span class="k">{{ t.n|count:"فاتورة" }}</span></div>

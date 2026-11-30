@@ -71,7 +71,7 @@
 44010101,إيرادات أخرى,440101,5,no,EGP,profit_loss,income,credit,,no,no,none,none
 1101010701,كمبيوتر وأجهزة كاشير,11010107,6,yes,EGP,balance_sheet,asset,debit,investing,no,no,none,none
 1101010801,أجهزة كهربائية وثلاجات,11010108,6,yes,EGP,balance_sheet,asset,debit,investing,no,no,none,none
-1101010802,ديكورات وتجهيزات المحل,11010108,6,yes,EGP,balance_sheet,asset,debit,investing,no,no,none,none
+1101010802,ديكورات وتجهيزات المنشأة,11010108,6,yes,EGP,balance_sheet,asset,debit,investing,no,no,none,none
 1101010803,أثاث ورفوف,11010108,6,yes,EGP,balance_sheet,asset,debit,investing,no,no,none,none
 1201010101,البنك,12010101,6,yes,EGP,balance_sheet,asset,debit,cash,no,no,none,none
 1201030101,الخزينة (درج الكاشير),12010301,6,yes,EGP,balance_sheet,asset,debit,cash,no,no,none,none
@@ -89,10 +89,10 @@
 2301050101,إيجارات مستحقة,23010501,6,yes,EGP,balance_sheet,liability,credit,operating,no,no,none,none
 2301050102,مرتبات مستحقة,23010501,6,yes,EGP,balance_sheet,liability,credit,operating,no,no,none,none
 2301050104,مصروفات مستحقة,23010501,6,yes,EGP,balance_sheet,liability,credit,operating,no,no,none,none
-2304010101,جاري صاحب المحل,23040101,6,yes,EGP,balance_sheet,liability,credit,financing,no,no,none,none
+2304010101,جاري المالك,23040101,6,yes,EGP,balance_sheet,liability,credit,financing,no,no,none,none
 3101010101,تكلفة البضاعة المباعة,31010101,6,yes,EGP,profit_loss,expense,debit,operating,no,no,none,none
 3201010101,مرتبات وأجور,32010101,6,yes,EGP,profit_loss,expense,debit,operating,no,no,none,none
-3202010101,إيجار المحل,32020101,6,yes,EGP,profit_loss,expense,debit,operating,no,no,none,none
+3202010101,إيجار المنشأة,32020101,6,yes,EGP,profit_loss,expense,debit,operating,no,no,none,none
 3202010102,صيانة,32020101,6,yes,EGP,profit_loss,expense,debit,operating,no,no,none,none
 3202010104,بوفيه وضيافة,32020101,6,yes,EGP,profit_loss,expense,debit,operating,no,no,none,none
 3202010105,كهرباء ومياه,32020101,6,yes,EGP,profit_loss,expense,debit,operating,no,no,none,none

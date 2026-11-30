@@ -9,7 +9,7 @@
 {% empty %}<tr><td colspan="6" class="muted">لا توجد فواتير عليها بائع في هذه الفترة</td></tr>{% endfor %}
 {% if rows %}<tr><th>الإجمالي</th><th></th><th class="n">{{ tot.sales|money }}</th><th class="n">{{ tot.ret|money }}</th><th class="n">{{ tot.net|money }}</th><th class="n">{{ tot.comm|money }}</th></tr>{% endif %}</tbody></table></div>
 <form method="post" class="card">{% csrf_token %}<h2>الإعدادات ونسب العمولة</h2>
-<p class="muted" style="margin:0 0 8px">البائعون هم موظفو المحل: يختار الكاشير أحدهم على كل فاتورة. {% if not people %}لا يوجد موظفون بعد — {% endif %}<a class="btn light" href="{% url 'staff_list' %}">+ بائع (موظف جديد)</a></p>
+<p class="muted" style="margin:0 0 8px">البائعون هم موظفو المنشأة: يختار الكاشير أحدهم على كل فاتورة. {% if not people %}لا يوجد موظفون بعد — {% endif %}<a class="btn light" href="{% url 'staff_list' %}">+ بائع (موظف جديد)</a></p>
 <label class="field check"><input type="checkbox" name="on" value="1"{% if c.on %} checked{% endif %}> إظهار «البائع» على شاشة الكاشير</label>
 <label class="field check"><input type="checkbox" name="need" value="1"{% if c.need %} checked{% endif %}> اختيار البائع إلزامي في كل فاتورة</label>
 <label class="field">العمولة العامة لكل بائع (%)<input name="pct" inputmode="decimal" value="{{ c.pct|floatformat:-2 }}" dir="ltr" style="max-width:120px"></label>

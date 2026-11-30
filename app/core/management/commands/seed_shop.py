@@ -37,14 +37,14 @@ ROLES = {
 
 
 class Command(BaseCommand):
-    help = "تجهيز قاعدة بيانات جديدة لمحل / سوبر ماركت"
+    help = "تجهيز قاعدة بيانات جديدة لمنشأة / متجر"
 
     def add_arguments(self, p):
         p.add_argument("--name", default="")
         p.add_argument("--config", default="", help="ملف client.json به بيانات العميل (الاسم، المستخدمون، أجهزة الكاشير، المخازن، اللوجو)")
         p.add_argument("--name-en", default="")
         p.add_argument("--vat", default="14")
-        p.add_argument("--no-vat", action="store_true", help="المحل غير مسجّل في القيمة المضافة")
+        p.add_argument("--no-vat", action="store_true", help="المنشأة غير مسجّلة في القيمة المضافة")
         p.add_argument("--phone", default="")
         p.add_argument("--address", default="")
         p.add_argument("--allow-existing", action="store_true", help="للاختبارات بس")
@@ -60,9 +60,9 @@ class Command(BaseCommand):
             no_vat = no_vat or cfg.get("vat") is False
             phone, address = cfg.get("phone", phone), cfg.get("address", address)
         if not name:
-            raise CommandError("اكتب اسم المحل (--name) أو ملف العميل (--config)")
+            raise CommandError("اكتب اسم المنشأة (--name) أو ملف العميل (--config)")
         if Account.objects.filter(code="1103010127").exists() and not allow_existing:
-            raise CommandError("قاعدة البيانات هذه بها بيانات شركة أخرى — نسخة المحلات تُجهَّز على قاعدة جديدة فارغة")
+            raise CommandError("قاعدة البيانات هذه بها بيانات شركة أخرى — نسخة المنشآت تُجهَّز على قاعدة جديدة فارغة")
         s = CompanySettings.get()
         s.name, s.name_en, s.phone, s.address = name, name_en or name, phone, address
         s.pos_enabled, s.pos_prices_include_vat = True, True
@@ -100,7 +100,7 @@ class Command(BaseCommand):
         CashBox.objects.update_or_create(account=by["1201030103"], defaults=dict(name="إنستاباي", kind="wallet", currency="EGP", order=2))
         CashBox.objects.update_or_create(account=by["1201030104"], defaults=dict(name="فودافون كاش", kind="wallet", currency="EGP", order=3))
         CashBox.objects.update_or_create(account=by["1201010101"], defaults=dict(name="البنك", kind="bank", currency="EGP", order=4))
-        whs = cfg.get("warehouses") or [{"code": "WH01", "name": "المحل", "role": "shop"}]
+        whs = cfg.get("warehouses") or [{"code": "WH01", "name": "المنشأة", "role": "shop"}]
         wh = None
         for w in whs:
             obj, _ = Warehouse.objects.update_or_create(code=w["code"], defaults=dict(name=w["name"], project=store))
