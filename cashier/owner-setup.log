@@ -71,13 +71,15 @@ Running migrations:
   Applying gaming.0004_hall_settings_daily_no... OK
   Applying gaming.0005_bookings_packages... OK
   Applying inventory.0007_transfer_transferline... OK
+  Applying ledger.0003_owner_names... OK
   Applying pos.0011_order_paid_insta... OK
   Applying pos.0012_delivery_stages... OK
+  Applying pos.0013_line_serial... OK
   Applying sessions.0001_initial... OK
   Applying staff.0001_initial... OK
   Applying staff.0002_msa_labels... OK
 تم تجهيز «محل الاختبار»
-  مفتاح جهاز «كاشير 1»: j_pWBQpOw38SrI2I51wMjBFGOPlhJ9K-
+  مفتاح جهاز «كاشير 1»: Qqc2k-q3ZGh841zRG1W4a9dLPMqj2O1w
 95 objects imported automatically (use -v 2 for details).
 
 owner ok

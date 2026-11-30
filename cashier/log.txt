@@ -1,58 +1,58 @@
-10:45:58 == 1. owner PC: database, shop, owner user
-10:46:08 PASS owner server up on :8000
-10:46:08 == 2. owner: «رمز للتنزيل عبر شبكة المحل» → the cashier PC opens /c and types the code
-code 066172 addresses ['http://runnervmbpeip:8000/c', 'http://10.1.0.155:8000/c', 'http://172.29.176.1:8000/c']
-download 200 attachment; filename="Trio-Cashier-Setup.exe"; filename*=UTF-8''Trio%20Cashier%20Setup%20-%20CI%20%D9%83%D8%A7%D8%B4%D9%8A%D8%B1.exe 6381540
+18:52:12 == 1. owner PC: database, shop, owner user
+18:52:29 PASS owner server up on :8000
+18:52:29 == 2. owner: «رمز للتنزيل عبر شبكة المحل» → the cashier PC opens /c and types the code
+code 233641 addresses ['http://runnervmop6rv:8000/c', 'http://10.1.0.101:8000/c', 'http://172.29.192.1:8000/c']
+download 200 attachment; filename="Trio-Cashier-Setup.exe"; filename*=UTF-8''Trio%20Cashier%20Setup%20-%20CI%20%D9%83%D8%A7%D8%B4%D9%8A%D8%B1.exe 6381551
 second use refused: ok
-10:46:10 PASS setup file downloaded with the one-time code (second use refused)
-10:46:10 setup file size: 6381540
-10:46:10 PASS owner has data\shop_id.txt
-10:46:10 == 3. install on the «cashier PC» (per user, no admin)
-10:46:13 setup exit 0
-10:46:13 PASS installed TrioCashier.exe
-10:46:13 PASS installed window\TrioWindow.exe
-10:46:13 PASS installed pair.json
-10:46:13 PASS no Python on the cashier PC
-10:46:13 new desktop shortcuts: Trio – الكاشير.lnk
-10:46:13 PASS exactly one new desktop shortcut «Trio – الكاشير»
-10:46:13 PASS Start-menu entry
-10:46:13 PASS Apps entry (HKCU): Trio – الكاشير | "C:\Users\runneradmin\AppData\Local\Trio Cashier\TrioCashier.exe" -uninstall
-10:46:13 PASS shortcut → C:\Users\runneradmin\AppData\Local\Trio Cashier\TrioCashier.exe
-10:46:13 == 4. discovery: UDP 8001 on loopback with this shop's id
-10:46:16 discovery found: 10.1.0.155:8000, 172.29.176.1:8000, 127.0.0.1:8000
-10:46:16 PASS owner launcher answered the discovery
-10:46:16 == 5. the cashier app (proxy) → owner
-10:46:17 PASS cashier app connected to the owner PC
-10:46:17 PASS /cashier/ → till page through the proxy (boot.js injected)
-10:46:17 PASS catalog through the proxy with the paired device key
-10:46:17 PASS sync POST through the proxy
-10:46:18 PASS -nowindow app quit on request
-10:46:18 == 6. from the desktop shortcut: the till window
-10:46:19 PASS shortcut started the cashier app
-10:46:21 PASS till window open: Trio – الكاشير
-10:46:33 screenshot 1-till-online.png
-10:46:33 == 7. owner PC off → the till still opens (cache), API answers offline
-10:46:36 PASS owner server stopped
-10:46:44 PASS cashier app shows offline
-10:46:44 PASS till page served from the cache with the owner PC off
-10:46:44 PASS served from: cache
-10:46:44 PASS API offline answer: 503
-10:46:50 screenshot 2-till-offline.png
-10:46:50 == 8. owner PC back → reconnects
-10:46:52 PASS owner server up again
-10:46:52 PASS cashier app reconnected
-10:46:57 screenshot 3-till-back.png
-10:46:57 == 9. re-run the setup file (update / re-pair) then uninstall
-10:46:58 PASS re-run keeps the install
-10:46:58 PASS still one shortcut after re-run
-10:46:58 cashier.log: 2026-11-25 10:46:17 متصل بجهاز المحل: runnervmbpeip:8000
-10:46:58 cashier.log: 2026-11-25 10:46:17 شاشة الكاشير على http://127.0.0.1:8010/ — الجهاز: CI كاشير
-10:46:58 cashier.log: 2026-11-25 10:46:18 متصل بجهاز المحل: runnervmbpeip:8000
-10:46:58 cashier.log: 2026-11-25 10:46:18 شاشة الكاشير على http://127.0.0.1:8010/ — الجهاز: CI كاشير
-10:46:58 cashier.log: 2026-11-25 10:46:36 انقطع الاتصال بجهاز المحل: runnervmbpeip:8000 (0)
-10:46:58 cashier.log: 2026-11-25 10:46:52 متصل بجهاز المحل: 10.1.0.155:8000
-10:47:08 PASS uninstall removed the desktop shortcut
-10:47:08 PASS uninstall removed the Start-menu entry
-10:47:08 PASS uninstall removed the Apps entry
-10:47:08 PASS uninstall removed the folder
-10:47:08 == result: 0 failed
+18:52:32 PASS setup file downloaded with the one-time code (second use refused)
+18:52:32 setup file size: 6381551
+18:52:32 PASS owner has data\shop_id.txt
+18:52:32 == 3. install on the «cashier PC» (per user, no admin)
+18:52:35 setup exit 0
+18:52:35 PASS installed TrioCashier.exe
+18:52:35 PASS installed window\TrioWindow.exe
+18:52:35 PASS installed pair.json
+18:52:35 PASS no Python on the cashier PC
+18:52:35 new desktop shortcuts: Trio – الكاشير.lnk
+18:52:35 PASS exactly one new desktop shortcut «Trio – الكاشير»
+18:52:35 PASS Start-menu entry
+18:52:35 PASS Apps entry (HKCU): Trio – الكاشير | "C:\Users\runneradmin\AppData\Local\Trio Cashier\TrioCashier.exe" -uninstall
+18:52:35 PASS shortcut → C:\Users\runneradmin\AppData\Local\Trio Cashier\TrioCashier.exe
+18:52:35 == 4. discovery: UDP 8001 on loopback with this shop's id
+18:52:39 discovery found: 10.1.0.101:8000, 172.29.192.1:8000, 127.0.0.1:8000
+18:52:39 PASS owner launcher answered the discovery
+18:52:39 == 5. the cashier app (proxy) → owner
+18:52:39 PASS cashier app connected to the owner PC
+18:52:39 PASS /cashier/ → till page through the proxy (boot.js injected)
+18:52:39 PASS catalog through the proxy with the paired device key
+18:52:40 PASS sync POST through the proxy
+18:52:41 PASS -nowindow app quit on request
+18:52:41 == 6. from the desktop shortcut: the till window
+18:52:41 PASS shortcut started the cashier app
+18:52:43 PASS till window open: Trio – الكاشير
+18:52:56 screenshot 1-till-online.png
+18:52:56 == 7. owner PC off → the till still opens (cache), API answers offline
+18:52:59 PASS owner server stopped
+18:53:07 PASS cashier app shows offline
+18:53:07 PASS till page served from the cache with the owner PC off
+18:53:07 PASS served from: cache
+18:53:07 PASS API offline answer: 503
+18:53:13 screenshot 2-till-offline.png
+18:53:13 == 8. owner PC back → reconnects
+18:53:15 PASS owner server up again
+18:53:16 PASS cashier app reconnected
+18:53:22 screenshot 3-till-back.png
+18:53:22 == 9. re-run the setup file (update / re-pair) then uninstall
+18:53:23 PASS re-run keeps the install
+18:53:23 PASS still one shortcut after re-run
+18:53:23 cashier.log: 2026-11-30 18:52:39 متصل بجهاز المحل: runnervmop6rv:8000
+18:53:23 cashier.log: 2026-11-30 18:52:39 شاشة الكاشير على http://127.0.0.1:8010/ — الجهاز: CI كاشير
+18:53:23 cashier.log: 2026-11-30 18:52:41 متصل بجهاز المحل: runnervmop6rv:8000
+18:53:23 cashier.log: 2026-11-30 18:52:41 شاشة الكاشير على http://127.0.0.1:8010/ — الجهاز: CI كاشير
+18:53:23 cashier.log: 2026-11-30 18:52:58 انقطع الاتصال بجهاز المحل: runnervmop6rv:8000 (0)
+18:53:23 cashier.log: 2026-11-30 18:53:15 متصل بجهاز المحل: 10.1.0.101:8000
+18:53:32 PASS uninstall removed the desktop shortcut
+18:53:32 PASS uninstall removed the Start-menu entry
+18:53:32 PASS uninstall removed the Apps entry
+18:53:32 PASS uninstall removed the folder
+18:53:32 == result: 0 failed
