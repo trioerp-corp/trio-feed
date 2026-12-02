@@ -1,0 +1,311 @@
+{
+ "runs": [
+  {
+   "run": 1,
+   "activity": "صيدلية",
+   "business": "retail",
+   "phone": false,
+   "secs": 50,
+   "steps": [
+    "wizard: samples on",
+    "✔ أول تشغيل (معالج التجربة) (2.8s)",
+    "pages in the menu: 32",
+    "✔ كل الصفحات (2.1s)",
+    "✔ إضافة منتجات بيد المالك (0.8s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.4s)",
+    "till: every item is out of stock — a purchase invoice first",
+    "purchase: cash refused (رصيد الخزينة (درج الكاشير) الآن 0.00 ولا يكفي لدفع 29.00 — اختر «من المالك (من ج) — on credit",
+    "purchase: 3 lines, 29.00, credit",
+    "till: return refused with a wrong password, approved with the owner's",
+    "✖ الكاشير والبيع: empty range for randrange()",
+    "purchase: 4 lines, 139.75, credit",
+    "✔ فاتورة مشتريات (0.4s)",
+    "dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.",
+    "stocktake: 12 → 11",
+    "✔ الجرد والتسوية (0.3s)",
+    "returns: preturn 1 × 6",
+    "✔ مرتجع مشتريات / هالك (0.3s)",
+    "day close: 165.0 (3 orders)",
+    "✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.3s)",
+    "orders in the books: 3",
+    "✔ الحسابات متوازنة (0.0s)",
+    "✔ النماذج (6.6s)"
+   ],
+   "slowest": [
+    [
+     "setup",
+     0.9738168716430664
+    ],
+    [
+     "/ (أول تشغيل)",
+     0.3313710689544678
+    ],
+    [
+     "/ui/shop/pharmacy/",
+     0.10762667655944824
+    ],
+    [
+     "/ui/shop/count/",
+     0.08682465553283691
+    ],
+    [
+     "/ui/shop/settings/",
+     0.08376741409301758
+    ]
+   ]
+  },
+  {
+   "run": 2,
+   "activity": "صيدلية",
+   "business": "retail",
+   "phone": false,
+   "secs": 80,
+   "steps": [
+    "wizard: samples on",
+    "✔ أول تشغيل (معالج التجربة) (2.0s)",
+    "pages in the menu: 32",
+    "✔ كل الصفحات (2.0s)",
+    "✔ إضافة منتجات بيد المالك (0.8s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.3s)",
+    "till: every item is out of stock — a purchase invoice first",
+    "purchase: 5 lines, 109.00, credit",
+    "till: return refused with a wrong password, approved with the owner's",
+    "till: forged return refused by the server",
+    "till: blind close, float 0.00 cash sales 3485.00 expected 3485.0 (server 3485) counted 250",
+    "✔ الكاشير والبيع (59.5s)",
+    "purchase: 3 lines, 30.75, cash",
+    "✔ فاتورة مشتريات (0.5s)",
+    "dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.",
+    "stocktake: 2 → 4",
+    "✔ الجرد والتسوية (0.4s)",
+    "returns: preturn 1 × 8",
+    "✔ مرتجع مشتريات / هالك (0.3s)",
+    "day close: 3485.0 (9 orders)",
+    "✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.2s)",
+    "orders in the books: 9",
+    "✔ الحسابات متوازنة (0.0s)",
+    "✔ النماذج (8.0s)"
+   ],
+   "slowest": [
+    [
+     "setup",
+     0.7882490158081055
+    ],
+    [
+     "/ (أول تشغيل)",
+     0.2319486141204834
+    ],
+    [
+     "فاتورة مشتريات",
+     0.1074373722076416
+    ],
+    [
+     "/ui/shop/pharmacy/",
+     0.09924650192260742
+    ],
+    [
+     "/ui/shop/close/",
+     0.08379340171813965
+    ]
+   ]
+  },
+  {
+   "run": 3,
+   "activity": "صيدلية",
+   "business": "retail",
+   "phone": true,
+   "secs": 70,
+   "steps": [
+    "wizard: samples on",
+    "✔ أول تشغيل (معالج التجربة) (2.1s)",
+    "pages in the menu: 32",
+    "✔ كل الصفحات (1.9s)",
+    "✔ إضافة منتجات بيد المالك (0.9s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.3s)",
+    "till: every item is out of stock — a purchase invoice first",
+    "purchase: 4 lines, 1509.25, credit",
+    "till: cash refund above the drawer refused — refunded by card",
+    "till: return refused with a wrong password, approved with the owner's",
+    "till: forged return refused by the server",
+    "till: blind close, float 0.00 cash sales 2805.00 expected 2805.0 (server 2805) counted 100",
+    "✔ الكاشير والبيع (50.5s)",
+    "purchase: 3 lines, 135.50, owner",
+    "✔ فاتورة مشتريات (0.7s)",
+    "dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.",
+    "stocktake: 3 → 1",
+    "✔ الجرد والتسوية (0.3s)",
+    "returns: expired 1 × 4",
+    "✔ مرتجع مشتريات / هالك (0.3s)",
+    "day close: 1806.0 (6 orders)",
+    "✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.2s)",
+    "orders in the books: 6",
+    "✔ الحسابات متوازنة (0.0s)",
+    "✔ النماذج (7.3s)"
+   ],
+   "slowest": [
+    [
+     "setup",
+     0.7926561832427979
+    ],
+    [
+     "/ (أول تشغيل)",
+     0.2343597412109375
+    ],
+    [
+     "/ui/shop/pharmacy/",
+     0.09919500350952148
+    ],
+    [
+     "الأصناف",
+     0.08749747276306152
+    ],
+    [
+     "/ui/shop/close/",
+     0.07759881019592285
+    ]
+   ]
+  },
+  {
+   "run": 4,
+   "activity": "صيدلية",
+   "business": "retail",
+   "phone": false,
+   "secs": 55,
+   "steps": [
+    "wizard: samples on",
+    "✔ أول تشغيل (معالج التجربة) (2.0s)",
+    "pages in the menu: 32",
+    "✔ كل الصفحات (2.0s)",
+    "✔ إضافة منتجات بيد المالك (0.8s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.3s)",
+    "till: every item is out of stock — a purchase invoice first",
+    "purchase: cash refused (رصيد الخزينة (درج الكاشير) الآن 0.00 ولا يكفي لدفع 151.00 — اختر «من المالك (من ) — on credit",
+    "purchase: 3 lines, 302.00, credit",
+    "till: return refused with a wrong password, approved with the owner's",
+    "till: forged return refused by the server",
+    "till: blind close, float 200.00 cash sales 815.00 expected 1015.0 (server 1015) counted 1000",
+    "✔ الكاشير والبيع (37.0s)",
+    "purchase: 4 lines, 2950.00, credit",
+    "✔ فاتورة مشتريات (0.4s)",
+    "dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.",
+    "stocktake: 22 → 24",
+    "✔ الجرد والتسوية (0.3s)",
+    "returns: expired 1 × 4",
+    "✔ مرتجع مشتريات / هالك (0.4s)",
+    "day close: 880.0 (4 orders)",
+    "✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.2s)",
+    "orders in the books: 4",
+    "✔ الحسابات متوازنة (0.0s)",
+    "✔ النماذج (6.8s)"
+   ],
+   "slowest": [
+    [
+     "setup",
+     0.8200423717498779
+    ],
+    [
+     "/ (أول تشغيل)",
+     0.23576927185058594
+    ],
+    [
+     "/ui/shop/pharmacy/",
+     0.10847687721252441
+    ],
+    [
+     "/ui/shop/close/",
+     0.0803689956665039
+    ],
+    [
+     "/ui/shop/season/",
+     0.07741618156433105
+    ]
+   ]
+  },
+  {
+   "run": 5,
+   "activity": "صيدلية",
+   "business": "retail",
+   "phone": false,
+   "secs": 51,
+   "steps": [
+    "wizard: samples on",
+    "✔ أول تشغيل (معالج التجربة) (2.1s)",
+    "pages in the menu: 32",
+    "✔ كل الصفحات (2.0s)",
+    "✔ إضافة منتجات بيد المالك (0.7s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.3s)",
+    "till: every item is out of stock — a purchase invoice first",
+    "purchase: cash refused (رصيد الخزينة (درج الكاشير) الآن 0.00 ولا يكفي لدفع 52.00 — اختر «من المالك (من ج) — on credit",
+    "purchase: 3 lines, 52.00, credit",
+    "till: return refused with a wrong password, approved with the owner's",
+    "✖ الكاشير والبيع: empty range for randrange()",
+    "purchase: 2 lines, 14.00, cash",
+    "✔ فاتورة مشتريات (0.4s)",
+    "dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.",
+    "stocktake: 0 → 1",
+    "✔ الجرد والتسوية (0.3s)",
+    "returns: expired 1 × 11",
+    "✔ مرتجع مشتريات / هالك (0.3s)",
+    "day close: 1008.0 (5 orders)",
+    "✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.2s)",
+    "orders in the books: 5",
+    "✔ الحسابات متوازنة (0.0s)",
+    "✔ النماذج (6.7s)"
+   ],
+   "slowest": [
+    [
+     "setup",
+     0.8076796531677246
+    ],
+    [
+     "/ (أول تشغيل)",
+     0.27871274948120117
+    ],
+    [
+     "/ui/shop/returns/",
+     0.10442280769348145
+    ],
+    [
+     "/ui/shop/pharmacy/",
+     0.10204625129699707
+    ],
+    [
+     "/ui/shop/close/",
+     0.09302520751953125
+    ]
+   ]
+  }
+ ],
+ "issues": [
+  {
+   "kind": "flow",
+   "where": "الكاشير والبيع",
+   "msg": "ValueError: empty range for randrange()",
+   "sev": "high",
+   "runs": [
+    1,
+    5
+   ],
+   "shot": "shots/issue-1.jpg"
+  },
+  {
+   "kind": "ux-popup",
+   "where": "الكاشير",
+   "msg": "نافذة «أصناف وصلت لحد الطلب» تظهر بعد البيع وتوقف الكاشير حتى يضغط «تمام»",
+   "sev": "low",
+   "runs": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "shot": ""
+  }
+ ]
+}
