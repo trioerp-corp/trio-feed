@@ -1,0 +1,70 @@
+{
+ "runs": [
+  {
+   "run": 1,
+   "activity": "محل ملابس حريمي",
+   "business": "retail",
+   "phone": false,
+   "secs": 101,
+   "steps": [
+    "wizard: samples on",
+    "✔ أول تشغيل (معالج التجربة) (3.9s)",
+    "pages in the menu: 35",
+    "✔ كل الصفحات (3.7s)",
+    "✔ إضافة منتجات بيد المالك (1.7s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.6s)",
+    "till: return refused with a wrong password, approved with the owner's",
+    "till: forged return refused by the server",
+    "till: blind close, float 0.00 cash sales 3721.00 expected 3921.0 (server 3921) counted 100",
+    "✔ الكاشير والبيع (48.6s)",
+    "purchase: 5 lines, 63.50, cash",
+    "✔ فاتورة مشتريات (0.9s)",
+    "dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.",
+    "stocktake: 0 → 7",
+    "✔ الجرد والتسوية (0.7s)",
+    "returns: preturn 1 × 14",
+    "✔ مرتجع مشتريات / هالك (0.5s)",
+    "day close: 4270.0 (7 orders)",
+    "✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.4s)",
+    "orders in the books: 7",
+    "✔ الحسابات متوازنة (0.0s)",
+    "✔ النماذج (29.4s)"
+   ],
+   "slowest": [
+    [
+     "setup",
+     1.7414276599884033
+    ],
+    [
+     "/ (أول تشغيل)",
+     1.0055320262908936
+    ],
+    [
+     "/ui/shop/items/",
+     0.18626976013183594
+    ],
+    [
+     "الأصناف",
+     0.1594557762145996
+    ],
+    [
+     "/ui/shop/branches/",
+     0.14298129081726074
+    ]
+   ]
+  }
+ ],
+ "issues": [
+  {
+   "kind": "ux-popup",
+   "where": "الكاشير",
+   "msg": "نافذة «أصناف وصلت لحد الطلب» تظهر بعد البيع وتوقف الكاشير حتى يضغط «تمام»",
+   "sev": "low",
+   "runs": [
+    1
+   ],
+   "shot": ""
+  }
+ ]
+}
