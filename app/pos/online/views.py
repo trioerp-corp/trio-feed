@@ -320,6 +320,11 @@ def stores(request):
                 messages.info(request, f"{st.name}: {msg}")
         except (ValidationError, ApiError) as e:
             _errs(request, e)
+        except Exception as e:  # noqa: BLE001 — an answer the platform should not have sent: a message, never a 500 page
+            import logging
+
+            logging.getLogger(__name__).exception("online store op")
+            messages.error(request, f"تعذّر إتمام العملية مع المنصة ({type(e).__name__}) — راجع البيانات وحاول مرة أخرى")
         return redirect("online_stores")
     from pos.models import Branch
 

@@ -1,5 +1,6 @@
 """A small JSON client over the standard library (no extra package on the shop's computer). Every failure becomes ApiError
 with a plain Arabic reason; `retry` says the next run should simply try again (no internet, the server busy / limiting)."""
+import http.client
 import json
 import socket
 import time
@@ -36,6 +37,13 @@ def _detail(body):
 
 def request(method, url, *, headers=None, json_body=None, form=None, timeout=TIMEOUT, raw=False, tries=2):
     """→ (status, headers, data). data is the parsed JSON (or bytes with raw=True)."""
+    try:
+        u = urllib.parse.urlsplit(url)
+        ok = u.scheme in ("http", "https") and u.hostname and not any(c.isspace() for c in u.netloc) and (u.port or 1) <= 65535
+    except ValueError:
+        ok = False
+    if not ok:
+        raise ApiError("عنوان المتجر أو الخادم غير صحيح — اكتبه مثل https://example.com", retry=False)
     h = {"Accept": "application/json", "User-Agent": "Trio/1.27"}
     h.update(headers or {})
     data = None
@@ -66,7 +74,9 @@ def request(method, url, *, headers=None, json_body=None, form=None, timeout=TIM
                 time.sleep(min(float(wait) if wait and str(wait).replace(".", "").isdigit() else 2.0, 5.0))
                 continue
             raise _http_error(e.code, body)
-        except (urllib.error.URLError, socket.timeout, ConnectionError, TimeoutError) as e:
+        except http.client.InvalidURL:  # a typo in the address (a space, a wrong port) — never a 500 page
+            raise ApiError("عنوان المتجر أو الخادم غير صحيح — اكتبه مثل https://example.com", retry=False)
+        except (urllib.error.URLError, socket.timeout, ConnectionError, TimeoutError, http.client.HTTPException, OSError) as e:
             last = e
             if attempt + 1 < tries:
                 time.sleep(1)
