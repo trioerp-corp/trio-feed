@@ -7,6 +7,8 @@ on:
     inputs:
       cycle: { description: "cycle number (seed)", required: true, default: "1" }
       runs: { description: "runs per business", required: true, default: "50" }
+      only: { description: "one business only (empty = all)", required: false, default: "" }
+      act: { description: "an activity name part (optional)", required: false, default: "" }
 concurrency: { group: qa, cancel-in-progress: false }
 permissions: { contents: write }
 jobs:
@@ -16,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        biz: [market, pharmacy, retail, cafe, gaming, clinic]
+        biz: ${{ fromJSON(github.event.inputs.only != '' && format('["{0}"]', github.event.inputs.only) || '["market","pharmacy","retail","cafe","gaming","clinic"]') }}
     env:
       GH_TOKEN: ${{ github.token }}
       PYTHONUTF8: "1"
@@ -39,7 +41,11 @@ jobs:
           python -m playwright install chromium
       - name: ${{ matrix.biz }} × ${{ github.event.inputs.runs }}
         shell: pwsh
-        run: python qa\trio_qa.py --app C:\qa\Trio --python C:\qa\Trio\python\python.exe --runs ${{ github.event.inputs.runs }} --only ${{ matrix.biz }} --seed ${{ github.event.inputs.cycle }} --out out
+        run: python qa\trio_qa.py --app C:\qa\Trio --python C:\qa\Trio\python\python.exe --runs ${{ github.event.inputs.runs }} --only ${{ matrix.biz }} --seed ${{ github.event.inputs.cycle }} --out out ${{ github.event.inputs.act != '' && format('--act "{0}"', github.event.inputs.act) || '' }}
+      - name: program errors (data\errors.log)
+        if: always()
+        shell: pwsh
+        run: Get-ChildItem C:\qa -Recurse -Filter errors.log -ErrorAction SilentlyContinue | ForEach-Object { "== $($_.FullName)"; Get-Content $_.FullName -Tail 120 }
       - name: Results → branch qa-results (results/c<cycle>/<biz>/)
         if: always()
         shell: bash
