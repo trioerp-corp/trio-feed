@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     "pos.clinic",
     "pos.staff",
     "pos.credit",
+    "pos.online",
     "ui",
     "reports",
 ]

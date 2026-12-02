@@ -1,0 +1,46 @@
+{% extends "base.html" %}{% load gg l10n %}{% block title %}طلب {{ o.number }}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>🛍 طلب {{ o.number }} <span class="pill">{% if o.store %}{{ o.store.name }}{% else %}طلب يدوي{% endif %}</span></h1>
+<p class="muted" style="margin:0">{{ o.placed_at|date:"d/m/Y H:i" }} · {% if o.pay == "cod" %}💵 الدفع عند الاستلام{% else %}💳 مدفوع أونلاين{% endif %}{% if o.ext_status %} · على المنصة: <bdi dir="ltr">{{ o.ext_status }}</bdi>{% endif %}</p></div>
+<div class="actions"><a class="btn light" href="{% url 'online_print' o.pk 'slip' %}" target="_blank">🧾 إذن التجهيز</a><a class="btn light" href="{% url 'online_print' o.pk 'invoice' %}" target="_blank">🧾 الفاتورة</a>
+{% if can_label %}<a class="btn light" href="{% url 'online_label' o.pk %}" target="_blank">🏷 البوليصة (PDF)</a>{% endif %}<a class="btn light" href="{% url 'online_board' %}">↩ كل الطلبات</a></div></div>
+<style>.steps{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 14px}.steps span{padding:6px 12px;border-radius:999px;background:var(--brand-2);font-size:14px}.steps span.on{background:var(--brand);color:#fff;font-weight:700}.steps span.done{opacity:.6}</style>
+<div class="steps">{% for k, ic in steps %}<span class="{% if o.status == k %}on{% elif forloop.counter0 < step_i %}done{% endif %}">{{ ic }} {% if k == "new" %}جديد{% elif k == "preparing" %}قيد التجهيز{% elif k == "shipped" %}تم الشحن{% else %}تم التسليم{% endif %}</span>{% if not forloop.last %}<span style="background:none">←</span>{% endif %}{% endfor %}
+{% if o.status == "returned" %}<span class="on" style="background:#8A4B00">↩ مرتجع</span>{% elif o.status == "cancelled" %}<span class="on" style="background:#A13A2A">✖ ملغى</span>{% endif %}</div>
+{% if o.flags %}<div class="msg error">⚠ {{ o.flags }}</div>{% endif %}
+<div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));align-items:start;margin-bottom:16px">
+<div class="card"><h2 style="margin:0 0 10px">👤 العميل</h2>
+<p style="margin:0 0 4px"><b>{{ o.customer|default:"—" }}</b> · <a href="tel:{{ o.phone }}" dir="ltr">{{ o.phone }}</a></p>
+<p style="margin:0 0 4px">📍 {{ o.city }}{% if o.district %} — {{ o.district }}{% endif %}<br>{{ o.address }}</p>{% if o.note %}<p class="muted" style="margin:0">📝 {{ o.note }}</p>{% endif %}
+{% if o.carrier %}<hr><p style="margin:0">🚚 {{ o.carrier.name }}{% if o.awb %} · البوليصة <b dir="ltr">{{ o.awb }}</b>{% endif %}</p>{% if o.track %}<p class="muted" style="margin:4px 0 0">آخر حالة: {{ o.track }} ({{ o.track_at|date:"d/m H:i" }})</p>{% endif %}
+{% if o.status == "shipped" and o.carrier.kind != "own" %}<form method="post" style="margin-top:6px">{% csrf_token %}<input type="hidden" name="op" value="track"><button class="light">🔄 حالة الشحنة الآن</button></form>{% endif %}{% endif %}
+{% if o.payer %}<p class="muted" style="margin:6px 0 0">المبلغ مستحق على: {{ o.payer.name }}{% if o.cod_collected %} — حُصِّل من العميل{% endif %}{% if o.settlement %} — سُوّي{% endif %}</p>{% endif %}</div>
+
+<div class="card"><h2 style="margin:0 0 10px">➜ الخطوة التالية</h2>
+{% if o.status == "new" %}<form method="post" style="margin-bottom:8px">{% csrf_token %}<input type="hidden" name="op" value="prepare"><button>📦 بدء التجهيز</button></form>{% endif %}
+{% if o.status == "new" or o.status == "preparing" %}
+<form method="post">{% csrf_token %}<input type="hidden" name="op" value="ship"><fieldset style="border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:0 0 10px"><legend><b>🚚 الشحن</b></legend>
+{% if carriers %}<label class="field">شركة الشحن<select name="carrier" required>{% for c in carriers %}<option value="{{ c.pk|unlocalize }}">{{ c.name }}</option>{% endfor %}</select></label>
+<div class="form-grid"><label class="field">المحافظة<input name="city" value="{{ o.city }}"></label><label class="field">المنطقة<input name="district" value="{{ o.district }}"></label></div>
+<label class="field">العنوان<input name="address" value="{{ o.address }}"></label>
+<label class="field">رقم البوليصة (لمندوب التوصيل الخاص فقط — اختياري)<input name="awb" dir="ltr"></label>
+<p class="muted" style="font-size:12.5px;margin:0 0 8px">مع شركة شحن مربوطة تُنشأ الشحنة عندها ويصل رقم البوليصة. يُخصم المخزون ويُسجَّل البيع{% if o.pay == "cod" %} ويصبح المبلغ مستحقًا على شركة الشحن حتى تحوّله{% endif %}.</p>
+<button>🚚 شحن الطلب</button>{% else %}<p class="muted" style="margin:0">اربط شركة شحن أو أضف «مندوب التوصيل الخاص» من <a href="{% url 'shipping' %}">شركات الشحن</a>.</p>{% endif %}</fieldset></form>
+{% if o.status == "preparing" %}<form method="post" style="display:inline">{% csrf_token %}<input type="hidden" name="op" value="new"><button class="light">↩ إرجاعه إلى «جديد»</button></form>{% endif %}
+<form method="post" style="display:inline" onsubmit="const r=prompt('سبب الإلغاء');if(r===null)return false;this.reason.value=r">{% csrf_token %}<input type="hidden" name="op" value="cancel"><input type="hidden" name="reason"><button class="light" style="color:#A13A2A">✖ إلغاء الطلب</button></form>
+{% elif o.status == "shipped" %}<form method="post" style="margin-bottom:8px">{% csrf_token %}<input type="hidden" name="op" value="deliver"><button>✅ تم التسليم</button></form>{% endif %}
+{% if o.status == "shipped" or o.status == "delivered" %}<details><summary>↩ تسجيل مرتجع</summary><form method="post" style="margin-top:8px">{% csrf_token %}<input type="hidden" name="op" value="return">
+<label class="field">السبب<input name="reason" placeholder="مثال: رفض الاستلام / مقاس غير مناسب"></label>
+<label class="field check"><input type="checkbox" name="refund" value="1"> رُدّ المبلغ للعميل من الخزينة</label>
+<label class="field">من<select name="box">{% for b in boxes %}<option value="{{ b.pk|unlocalize }}">{{ b.name }}</option>{% endfor %}</select></label>
+<p class="muted" style="font-size:12.5px;margin:0 0 8px">ترجع القطع إلى المخزن ويُعكس قيد البيع. إن لم يُرد المبلغ من الخزينة يُخصم من المستحق على شركة الشحن / بوابة الدفع.</p><button class="light">تسجيل المرتجع</button></form></details>{% endif %}
+{% if o.status == "returned" or o.status == "cancelled" %}<p class="muted" style="margin:0">الطلب مغلق.</p>{% endif %}</div></div>
+
+<div class="card" style="margin-bottom:16px"><h2 style="margin:0 0 10px">الأصناف</h2><div class="table-wrap"><table><thead><tr><th>البند على المنصة</th><th>الصنف في البرنامج</th><th class="n">الكمية</th><th class="n">السعر</th><th class="n">الإجمالي</th></tr></thead><tbody>
+{% for ln in lines %}<tr><td>{{ ln.title }}{% if ln.sku %}<br><small class="muted" dir="ltr">{{ ln.sku }}</small>{% endif %}</td>
+<td>{% if ln.item %}{{ ln.item.name }}{% else %}<form method="post" style="display:flex;gap:6px">{% csrf_token %}<input type="hidden" name="op" value="line"><input type="hidden" name="line" value="{{ ln.pk|unlocalize }}"><input name="code" placeholder="باركود أو كود الصنف" required style="min-width:140px"><button class="light">اربط</button></form>{% endif %}</td>
+<td class="n">{{ ln.qty|floatformat:"-3" }}</td><td class="n">{{ ln.price|money }}</td><td class="n">{{ ln.total|money }}</td></tr>{% endfor %}</tbody>
+<tfoot>{% if o.shipping %}<tr><td colspan="4">الشحن</td><td class="n">{{ o.shipping|money }}</td></tr>{% endif %}{% if o.discount %}<tr><td colspan="4">الخصم</td><td class="n">− {{ o.discount|money }}</td></tr>{% endif %}
+<tr><th colspan="4">الإجمالي</th><th class="n">{{ o.total|money }}</th></tr></tfoot></table></div></div>
+{% if logs %}<div class="card"><h2 style="margin:0 0 10px">📜 ما حدث للطلب</h2>{% for l in logs %}<p style="margin:0 0 4px"><small class="muted">{{ l.at|date:"d/m H:i" }}</small> {{ l.message }}</p>{% endfor %}</div>{% endif %}
+{% endblock %}

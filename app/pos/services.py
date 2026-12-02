@@ -115,10 +115,18 @@ def catalog(device):
     from django.db.models import Q
 
     # 1.22: a product with sizes is ONE button (its sizes inside it); add-ons go with an order line, not on the grid
+    try:  # 1.27: items the owner shows online only never reach the till
+        from pos.online.catalog import hidden_at_till
+
+        _hide = hidden_at_till()
+    except Exception:  # noqa: BLE001 — the till never breaks on the online part
+        _hide = set()
     sizes = {}
     for v in Item.objects.filter(active=True, variant_of__isnull=False, variant_of__active=True, sale_price__isnull=False).order_by("id"):
-        sizes.setdefault(v.variant_of_id, []).append(v)
+        if v.pk not in _hide:
+            sizes.setdefault(v.variant_of_id, []).append(v)
     items = Item.objects.filter(Q(sale_price__isnull=False) | Q(pk__in=list(sizes)), active=True, variant_of__isnull=True, is_addon=False).exclude(
+        pk__in=_hide).exclude(
         category__name__startswith="مستلزمات تشغيل").exclude(code="PLAY").values(  # play time is billed by the hall screen only
         "id", "code", "name", "barcode", "sale_price", "vat_rate", "unit", "category__name", "extra", "aliases", "item_type", "qty_on_hand", "reorder_level")
 
@@ -139,6 +147,13 @@ def catalog(device):
     # 1.25 sizes × colours: each cell carries its size / colour, barcode and the branch's stock (the till's picker)
     grid_ids = [v.pk for vs in sizes.values() for v in vs if v.item_type == "stock" and ("size" in (v.extra or {}) or "color" in (v.extra or {}))]
     here = dict(StockQuant.objects.filter(item_id__in=grid_ids, warehouse=device.branch.warehouse).values_list("item_id", "qty")) if grid_ids else {}
+    try:  # 1.27: pieces reserved by open online orders are not on the shelf for the till
+        from pos.online.catalog import reserved as _online_reserved
+
+        for k, q in _online_reserved(grid_ids, device.branch).items():
+            here[k] = here.get(k, Decimal(0)) - q
+    except Exception:  # noqa: BLE001
+        pass
 
     def _cell(v):
         x = v.extra or {}

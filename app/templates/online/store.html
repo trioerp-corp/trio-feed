@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% load gg l10n %}{% block title %}ربط منتجات {{ st.name }}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>🔗 ربط منتجات {{ st.name }}</h1><p class="muted" style="margin:0">كل مقاس / لون على المنصة يُربط بصنف في البرنامج حتى يتحدث رصيده وسعره وتُعرف طلباته. الربط التلقائي يطابق الـ SKU أو الباركود على المنصة مع باركود الصنف أو كوده.</p></div>
+<div class="actions"><a class="btn light" href="{% url 'online_stores' %}">↩ المتاجر</a></div></div>
+{% with tab="stores" %}{% include "online/_nav.html" %}{% endwith %}
+<div class="card" style="margin-bottom:14px"><p style="margin:0 0 8px">على المنصة: <b>{{ n_all }}</b> منتج / مقاس — غير مربوط: <b>{{ n_free }}</b></p>
+<form method="post" style="display:flex;gap:8px;flex-wrap:wrap">{% csrf_token %}<button name="op" value="refresh" class="light">🔄 قراءة منتجات المنصة</button><button name="op" value="auto">⚡ ربط تلقائي بالـ SKU</button>
+{% if owner and n_free %}<button name="op" value="import" class="light" onclick="return confirm('إضافة المنتجات غير المربوطة كأصناف جديدة في البرنامج (مرة واحدة)؟')">📥 استيراد غير المربوط كأصناف جديدة</button>{% endif %}</form>
+<p class="muted" style="font-size:12.5px;margin:8px 0 0">الاستيراد ينشئ كل منتج بمقاساته وألوانه بنفس السعر والباركود، ويعرضه في نقطة البيع والأونلاين، دون أرصدة (يكتب الرصيد من الجرد أو المشتريات).</p></div>
+<p><a href="?show=free"{% if show == "free" %} style="font-weight:700"{% endif %}>غير المربوط</a> · <a href="?show=all"{% if show == "all" %} style="font-weight:700"{% endif %}>الكل</a></p>
+<div class="card"><div class="table-wrap"><table><thead><tr><th>على المنصة</th><th>SKU / باركود</th><th class="n">السعر</th><th class="n">الرصيد هناك</th><th>الصنف في البرنامج</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.title }}</td><td dir="ltr">{{ r.sku }}{% if r.barcode %}<br><small class="muted">{{ r.barcode }}</small>{% endif %}</td><td class="n">{{ r.price|money }}</td><td class="n">{{ r.qty|default_if_none:"—" }}</td>
+<td>{% if r.item %}{{ r.item.name }} <small class="muted">({% if r.how == "auto" %}تلقائي{% elif r.how == "import" %}استيراد{% else %}يدوي{% endif %})</small>
+<form method="post" style="display:inline">{% csrf_token %}<input type="hidden" name="op" value="unlink"><input type="hidden" name="lst" value="{{ r.pk|unlocalize }}"><button class="light" style="padding:1px 8px;font-size:12px">فك</button></form>
+{% else %}<form method="post" style="display:flex;gap:6px">{% csrf_token %}<input type="hidden" name="op" value="link"><input type="hidden" name="lst" value="{{ r.pk|unlocalize }}"><input name="code" placeholder="باركود أو كود الصنف" required style="min-width:140px"><button class="light">اربط</button></form>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="5" class="muted">لا توجد منتجات هنا.</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

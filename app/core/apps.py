@@ -33,3 +33,6 @@ class CoreConfig(AppConfig):
             from pos.clinic import online as clinic_online
 
             clinic_online.start()  # 1.25 the clinic's online booking requests
+            from pos.online import sync as online_sync
+
+            online_sync.start()  # 1.27 the online store(s) and the shipping companies

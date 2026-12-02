@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% load gg l10n %}{% block title %}تسويات الشحن والدفع{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>💰 ما تدين به شركات الشحن وبوابات الدفع</h1><p class="muted" style="margin:0">عند الشحن يصبح مبلغ الطلب مستحقًا على شركة الشحن (الدفع عند الاستلام) أو على بوابة الدفع (المدفوع أونلاين) حتى تحوّله لك. سجّل كل تحويل هنا: يدخل الخزينة أو البنك، وما خصمته الشركة من رسوم يُسجَّل مصروف شحن.</p></div></div>
+{% with tab="settle" %}{% include "online/_nav.html" %}{% endwith %}
+<div class="card" style="margin-bottom:14px"><div class="table-wrap"><table><thead><tr><th>الجهة</th><th class="n">مستحق لك الآن</th><th class="n">حُصِّل من العملاء ولم يُحوَّل</th><th class="n">شحنات في الطريق (عند الاستلام)</th><th></th></tr></thead><tbody>
+{% for r in rows %}<tr><td><b>{{ r.name }}</b></td><td class="n"><b{% if r.owed > 0 %} style="color:#B45F06"{% endif %}>{{ r.owed|money }}</b></td><td class="n">{{ r.collected|money }}</td><td class="n">{{ r.on_road|money }}</td>
+<td><a class="btn light" href="?p={{ r.partner.pk|unlocalize }}">تسجيل تحويل</a></td></tr>{% empty %}<tr><td colspan="5" class="muted">لا توجد مستحقات بعد.</td></tr>{% endfor %}</tbody></table></div></div>
+{% if sel %}<form method="post" class="card" style="margin-bottom:14px">{% csrf_token %}<input type="hidden" name="op" value="settle"><input type="hidden" name="partner" value="{{ sel.partner.pk|unlocalize }}">
+<h2 style="margin:0 0 10px">🏦 تحويل من {{ sel.name }}</h2>
+<div class="form-grid"><label class="field">المبلغ المحوَّل<input name="amount" inputmode="decimal" dir="ltr" required></label><label class="field">رسوم خصمتها الشركة<input name="fees" inputmode="decimal" dir="ltr" placeholder="0"></label>
+<label class="field">دخل في<select name="box">{% for b in boxes %}<option value="{{ b.pk|unlocalize }}">{{ b.name }}</option>{% endfor %}</select></label><label class="field">التاريخ<input type="date" name="date" value="{{ today|date:'Y-m-d' }}"></label></div>
+<label class="field">بيان<input name="note" maxlength="200" placeholder="مثال: كشف الأسبوع 1–7"></label>
+{% if open_orders %}<details open><summary>الطلبات التي يشملها التحويل (اختياري)</summary><div class="table-wrap"><table><tbody>{% for o in open_orders %}<tr><td><input type="checkbox" name="orders" value="{{ o.pk|unlocalize }}" checked></td><td>{{ o.number }}</td><td>{{ o.customer }}</td><td>{{ o.awb }}</td><td class="n">{{ o.total|money }}</td></tr>{% endfor %}</tbody></table></div></details>{% endif %}
+<p class="muted" style="font-size:12.5px">المبلغ + الرسوم يُخصمان من المستحق على {{ sel.name }}.</p><button>تسجيل التحويل</button></form>{% endif %}
+{% if done %}<div class="card"><h2 style="margin:0 0 10px">التحويلات المسجلة</h2><div class="table-wrap"><table><thead><tr><th>التاريخ</th><th>الجهة</th><th class="n">المبلغ</th><th class="n">الرسوم</th><th>دخل في</th><th>بيان</th><th></th></tr></thead><tbody>
+{% for x in done %}<tr{% if x.cancelled %} style="opacity:.5"{% endif %}><td>{{ x.date|date:"d/m/Y" }}</td><td>{{ x.partner.name }}</td><td class="n">{{ x.amount|money }}</td><td class="n">{{ x.fees|money }}</td><td>{{ x.box.name }}</td><td>{{ x.note }}</td>
+<td>{% if x.cancelled %}ملغاة{% elif owner %}<form method="post" onsubmit="return confirm('إلغاء هذه التسوية بقيد عكسي؟')">{% csrf_token %}<input type="hidden" name="op" value="cancel"><input type="hidden" name="pk" value="{{ x.pk|unlocalize }}"><button class="light" style="padding:2px 8px;font-size:12px">إلغاء</button></form>{% endif %}</td></tr>{% endfor %}</tbody></table></div></div>{% endif %}
+{% endblock %}

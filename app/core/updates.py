@@ -196,6 +196,7 @@ def apply_modules(p, s=None):
     added = [M.MODULES[m][0] for m in mods if m not in before]
     removed = [M.MODULES[m][0] for m in before if m not in mods]
     s.plan, s.business, s.modules, s.modules_stamp = plan, business, mods, p["t"]
+    s.modules_off = [m for m in M.ONLINE_ONLY if m not in mods]  # 1.27: an Offline copy (left unticked in Trio License)
     s.report_whatsapp, s.report_telegram, s.report_email = "report_whatsapp" in mods, "report_telegram" in mods, "report_email" in mods
     s.save()
     f = folder()
@@ -252,6 +253,7 @@ def apply_licence(lic, s=None):
     mods = [m for m in M.MODULES if m in mods and M.fits(m, business)]
     added = [M.MODULES[m][0] for m in mods if m not in before]
     s.plan, s.business, s.modules = lic["p"], business, mods
+    s.modules_off = [m for m in M.ONLINE_ONLY if m not in mods]
     s.report_whatsapp, s.report_telegram, s.report_email = "report_whatsapp" in mods, "report_telegram" in mods, "report_email" in mods
     s.save()
     f = folder()

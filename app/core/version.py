@@ -1,5 +1,5 @@
 """Trio version — raise it with every release published to clients (Trio License «نشر تحديث»)."""
-VERSION = "1.26.4"
+VERSION = "1.27.0"
 
 
 def parse(v):

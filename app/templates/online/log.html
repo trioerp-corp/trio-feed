@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}سجل المزامنة{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>📜 سجل المزامنة</h1><p class="muted" style="margin:0">كل ما فعله البرنامج مع المتاجر وشركات الشحن، وكل مشكلة بسببها وما يجب فعله.</p></div></div>
+{% with tab="log" %}{% include "online/_nav.html" %}{% endwith %}
+<p><a href="?">الكل</a> · <a href="?level=error"{% if level == "error" %} style="font-weight:700"{% endif %}>❌ أخطاء</a> · <a href="?level=warn"{% if level == "warn" %} style="font-weight:700"{% endif %}>⚠ تنبيهات</a> · <a href="?level=ok"{% if level == "ok" %} style="font-weight:700"{% endif %}>✔ تم</a></p>
+<div class="card"><div class="table-wrap"><table><thead><tr><th>الوقت</th><th>الجهة</th><th></th><th>ما حدث</th></tr></thead><tbody>
+{% for l in rows %}<tr><td style="white-space:nowrap">{{ l.at|date:"d/m H:i" }}</td><td>{% if l.store %}{{ l.store.name }}{% elif l.carrier %}{{ l.carrier.name }}{% endif %}</td>
+<td>{% if l.level == "error" %}❌{% elif l.level == "warn" %}⚠{% else %}✔{% endif %}</td><td>{{ l.message }}{% if l.order %} — <a href="{% url 'online_order' l.order.pk %}">الطلب {{ l.order.number }}</a>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="4" class="muted">لا شيء بعد.</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

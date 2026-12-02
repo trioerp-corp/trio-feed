@@ -29,6 +29,11 @@ MODULES = {
     "report_email": ("ملخص اليوم على البريد", "يُرسل تلقائيًا آخر اليوم إلى بريد المالك", ()),
     "drive_backup": ("نسخة احتياطية على جوجل درايف", "نسخة أونلاين بجانب النسخة المحلية", ()),
     "mobile": ("تابع منشأتك من الهاتف", "رابط على هاتفك بأيقونة Trio: مبيعات اليوم والخزينة والنواقص وآخر الفواتير — يُحدَّث كل 10 دقائق", ()),
+    # 1.27 — the ONLINE package only (Trio License switches them off for Offline copies): a clothes / shoes business that sells
+    # on its own online store runs it from the program; the program talks to the platform / carrier directly with the owner's keys
+    "online_store": ("المتجر الإلكتروني", "ربط متجرك على Shopify أو WooCommerce أو EasyOrders: المخزون والأسعار والطلبات الأونلاين من داخل البرنامج",
+                     ("/ui/online/",)),
+    "shipping": ("شركات الشحن", "بوسطة ومايلرز وأرامكس: إنشاء الشحنة وطباعة البوليصة وتتبعها وتسوية مبالغ التحصيل", ("/ui/shipping/",)),
 }
 
 PLANS = {
@@ -48,7 +53,7 @@ BUSINESS = {
 }
 
 ALWAYS = ("pos", "items", "profit_monthly", "expiry")
-LATER = ("mobile",)  # parts added after copies were set up with an explicit list
+LATER = ("mobile", "online_store", "shipping")  # parts added after copies were set up with an explicit list
 
 # parts that only make sense for some business types: a clothes shop never sees the gaming hall or manufacturing,
 # whatever the plan says (the «شامل» plan included)
@@ -61,7 +66,12 @@ FOR_BUSINESS = {
     "labels": ("market", "retail", "cafe", "gaming"),
     "units": ("market", "retail", "cafe", "gaming"),
     "promos": ("market", "retail", "cafe", "gaming"),
+    "online_store": ("retail",),  # and only a clothes / shoes activity (online.gate)
+    "shipping": ("retail",),
 }
+# 1.27: parts sold with the ONLINE package only. Every part is open (ALL_OPEN), except these when the last Trio License order
+# for this copy left them unticked (CompanySettings.modules_off) — an Offline copy never shows them.
+ONLINE_ONLY = ("online_store", "shipping")
 
 
 def fits(key, business):
@@ -80,7 +90,8 @@ def enabled(settings_obj=None):
     s = settings_obj or CompanySettings.get()
     business = getattr(s, "business", "") or "market"
     if ALL_OPEN:
-        return {m for m in MODULES if fits(m, business)}
+        off = set(getattr(s, "modules_off", None) or []) - set(ALWAYS)
+        return {m for m in MODULES if fits(m, business) and m not in off}
     plan = getattr(s, "plan", "pro") or "pro"
     mods = set(s.modules) if s.modules else set(defaults(plan, business))
     if plan == "pro" and s.modules:  # a full «شامل» saved before a part existed gets the new part too
@@ -117,6 +128,8 @@ PAGES_FOR = {
     "/ui/shop/supply/returns": SHELF,
     "/ui/shop/supply/orders": ("market", "retail", "cafe", "clinic"),
     "/ui/shop/production": ("market",),
+    "/ui/online": ("retail",),
+    "/ui/shipping": ("retail",),
     "/pos/": ("market", "retail", "cafe", "gaming"),  # a clinic checks out at the reception, never at a till
 }
 

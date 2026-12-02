@@ -103,7 +103,7 @@ def build(request, ctx):
         if not url:
             return None
         keys = match or (url,)
-        on = any(path == k for k in keys) if exact else any(path.startswith(k) for k in keys)
+        on = any(path == k for k in keys) if exact else any((path == k[:-1]) if k.endswith("$") else path.startswith(k) for k in keys)
         return dict(label=label, url=url, on=on, icon=icon, badge=badge, new_tab=new_tab)
 
     def group(icon, title, *links):
@@ -181,6 +181,15 @@ def build(request, ctx):
               link(w["money"], _url("shop_money") if "money" in mods else None, "💸", ("/ui/shop/money",)),
               link(w["treasury"], _url("voucher_list") if "treasury" in mods else None, "🏦", ("/ui/vouchers",)),
               link(w["close"], _url("shop_close"), "🔒", ("/ui/shop/close",)))
+        online, ship = _online_on(s, mods)  # 1.27: a clothes / shoes business with the ONLINE package
+        group("🛍", "المتجر الإلكتروني",
+              link("الطلبات الأونلاين", _url("online_board") if online or ship else None, "🛍", ("/ui/online/$", "/ui/online/order", "/ui/online/new"), badge=_online_new() if online or ship else None),
+              link("عرض الأصناف أونلاين", _url("online_items") if online else None, "👕", ("/ui/online/items",)),
+              link("المتاجر المرتبطة", _url("online_stores") if online and owner else None, "🔗", ("/ui/online/stores",)),
+              link("شركات الشحن", _url("shipping") if ship else None, "🚚", ("/ui/shipping/",), exact=True),
+              link("تسويات الشحن والدفع", _url("shipping_settle") if ship else None, "💰", ("/ui/shipping/settle",)),
+              link("تقرير القنوات", _url("online_report") if online else None, "📊", ("/ui/online/report",)),
+              link("سجل المزامنة", _url("online_log") if online or ship else None, "📜", ("/ui/online/log",)))
         group("👥", "الموظفون والضرائب",
               link("الموظفين والمرتبات", _url("staff_list") if owner else None, "🧑‍💼", ("/ui/staff",)),
               link("الإقرارات الضريبية", _url("tax_home") if owner else None, "🧮", ("/ui/tax",)))
@@ -209,6 +218,26 @@ def build(request, ctx):
               link("إعدادات المطور", "/admin/", "🔧", ("/admin/",)),
               link("التثبيت والخطة", "/trio/setup/" if u.username == "ACC" else None, "🔧", ("/trio/setup",)))
     return groups
+
+
+def _online_on(s, mods):
+    """1.27: (online store open, shipping open) — the ONLINE package, a clothes / shoes activity."""
+    try:
+        from pos.online.sync import gate
+
+        g = gate(s)
+    except Exception:  # a menu never breaks on a half-set-up copy
+        g = False
+    return g and "online_store" in mods, g and "shipping" in mods
+
+
+def _online_new():
+    try:
+        from pos.online.models import OnlineOrder
+
+        return OnlineOrder.objects.filter(status="new").count() or None
+    except Exception:  # noqa: BLE001
+        return None
 
 
 def _platforms_on(s):

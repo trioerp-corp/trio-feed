@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% load gg l10n %}{% block title %}شركات الشحن{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>🚚 شركات الشحن</h1><p class="muted" style="margin:0">اربط حسابك في شركة الشحن: ينشئ البرنامج الشحنة ويحصل على رقم البوليصة ويطبعها، ويتابع حالتها حتى التسليم أو المرتجع. بيانات الدخول مشفرة على هذا الجهاز فقط.</p></div></div>
+{% with tab="ship" %}{% include "online/_nav.html" %}{% endwith %}
+{% for c in carriers %}<div class="card" style="margin-bottom:12px"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><h2 style="margin:0">{{ c.name }}</h2><span class="pill">{{ c.get_kind_display }}</span>
+<span class="pill {% if not c.active %}warn{% elif c.status == 'ok' %}ok{% elif c.status == 'error' %}err{% endif %}">{% if not c.active %}مفصولة{% elif c.status == 'error' %}مشكلة{% else %}متصلة{% endif %}</span>
+<span class="muted" style="font-size:13px">شحنات في الطريق: {{ on_road|get:c.pk }}{% if c.status_msg %} — {{ c.status_msg }}{% endif %}</span></div>
+{% if owner and c.kind != "own" %}<div style="margin-top:8px"><form method="post" style="display:inline">{% csrf_token %}<input type="hidden" name="pk" value="{{ c.pk|unlocalize }}"><button name="op" value="test" class="light">🔌 اختبار الاتصال</button> <button name="op" value="track" class="light">🔄 تحديث حالات الشحنات</button></form>
+<details style="margin-top:8px"><summary>🔑 بيانات الدخول والراسل</summary><form method="post" style="margin-top:8px">{% csrf_token %}<input type="hidden" name="op" value="keys"><input type="hidden" name="pk" value="{{ c.pk|unlocalize }}">
+{% for k, label, secret in fields|get:c.kind %}<label class="field">{{ label }}<input name="{{ k }}" dir="ltr" autocomplete="off"{% if secret %} type="password" placeholder="اتركه فارغًا ليبقى كما هو"{% endif %}></label>{% endfor %}
+{% for k, label in sender_fields|get:c.kind %}<label class="field">{{ label }}<input name="s_{{ k }}" value="{{ c.sender|get:k }}"></label>{% endfor %}
+<label class="field">عنوان الواجهة البرمجية (للتجربة فقط)<input name="api_url" dir="ltr" value="{{ c.api_url }}"></label><button class="light">حفظ واختبار</button></form></details>
+<form method="post" style="margin-top:8px" onsubmit="return confirm('فصل الشركة وحذف بيانات الدخول؟ تبقى شحناتها وحسابها.')">{% csrf_token %}<input type="hidden" name="op" value="disconnect"><input type="hidden" name="pk" value="{{ c.pk|unlocalize }}"><button class="light" style="color:#A13A2A">⛔ فصل الربط</button></form></div>{% endif %}</div>{% endfor %}
+{% if owner %}<div class="card"><h2 style="margin:0 0 10px">➕ ربط شركة شحن</h2><div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));align-items:start">
+{% for key, kname in kinds %}<form method="post" style="border:1px solid var(--line);border-radius:12px;padding:10px 12px">{% csrf_token %}<input type="hidden" name="op" value="add"><input type="hidden" name="kind" value="{{ key }}">
+<h3 style="margin:0 0 6px">{{ kname }}</h3><p class="muted" style="font-size:12.5px;margin:0 0 8px">{{ help|get:key }}</p>
+<label class="field">الاسم<input name="name" placeholder="{{ kname }}"></label>
+{% for k, label, secret in fields|get:key %}<label class="field">{{ label }}<input name="{{ k }}" dir="ltr" autocomplete="off"{% if k != "warehouse" %} required{% endif %}{% if secret %} type="password"{% endif %}></label>{% endfor %}
+{% for k, label in sender_fields|get:key %}<label class="field">{{ label }}<input name="s_{{ k }}"></label>{% endfor %}
+{% if key != "own" %}<details><summary class="muted" style="font-size:12.5px">للتجربة</summary><label class="field">عنوان الواجهة البرمجية<input name="api_url" dir="ltr" placeholder="http://127.0.0.1:8101"></label></details>{% endif %}
+<button>{% if key == "own" %}إضافة{% else %}🔌 اختبار وربط{% endif %}</button></form>{% endfor %}</div></div>{% endif %}
+{% endblock %}

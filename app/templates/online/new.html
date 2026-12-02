@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load l10n %}{% block title %}طلب يدوي{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>➕ طلب يدوي</h1><p class="muted" style="margin:0">طلب وصل بالهاتف أو واتساب أو صفحات التواصل: يمر بنفس الخطوات (تجهيز ← شحن ← تسليم) ويُحجز مخزونه فورًا.</p></div></div>
+{% with tab="board" %}{% include "online/_nav.html" %}{% endwith %}
+<form method="post" class="card">{% csrf_token %}
+<div class="form-grid"><label class="field">اسم العميل<input name="customer" required value="{{ post.customer }}"></label><label class="field">الهاتف<input name="phone" required dir="ltr" value="{{ post.phone }}"></label>
+<label class="field">المحافظة<input name="city" value="{{ post.city }}"></label><label class="field">المنطقة<input name="district" value="{{ post.district }}"></label></div>
+<label class="field">العنوان<input name="address" value="{{ post.address }}"></label>
+<div class="table-wrap"><table><thead><tr><th>باركود أو كود الصنف (المقاس واللون)</th><th class="n">الكمية</th><th class="n">السعر (فارغ = سعر الأونلاين)</th></tr></thead><tbody>
+{% for i in rows %}<tr><td><input name="code" dir="ltr"></td><td><input name="qty" inputmode="decimal" dir="ltr" value="1" style="width:70px"></td><td><input name="price" inputmode="decimal" dir="ltr" style="width:110px"></td></tr>{% endfor %}</tbody></table></div>
+<div class="form-grid"><label class="field">الشحن<input name="shipping" inputmode="decimal" dir="ltr" value="{{ post.shipping|default:'0' }}"></label><label class="field">الخصم<input name="discount" inputmode="decimal" dir="ltr" value="{{ post.discount|default:'0' }}"></label>
+<label class="field">الدفع<select name="pay"><option value="cod">الدفع عند الاستلام</option><option value="prepaid"{% if post.pay == "prepaid" %} selected{% endif %}>مدفوع مقدمًا (تحويل / محفظة)</option></select></label></div>
+<label class="field">ملاحظات<input name="note" value="{{ post.note }}"></label><button>حفظ الطلب</button></form>
+{% endblock %}

@@ -74,6 +74,7 @@ class CompanySettings(models.Model):
         ("market", "سوبر ماركت / بقالة"), ("retail", "متجر تجزئة"), ("cafe", "كافيه / مطعم"), ("gaming", "بلايستيشن / بلياردو + كافيه")])
     plan = models.CharField("خطة الأسعار", max_length=10, default="pro", choices=[("basic", "أساسي"), ("standard", "متقدم"), ("pro", "شامل")])
     modules = models.JSONField("الأجزاء المفتوحة", default=list, blank=True, help_text="يُحدَّد من واجهة التثبيت حسب الخطة")
+    modules_off = models.JSONField("أجزاء أغلقها Trio License", default=list, blank=True)  # 1.27: ONLINE-package parts left unticked
     gaming_round_minutes = models.PositiveSmallIntegerField("تقريب وقت اللعب لأقرب (دقيقة)", default=15)
     gaming_min_minutes = models.PositiveSmallIntegerField("أقل وقت يُحاسب عليه (دقيقة)", default=30)
     gaming_grace_minutes = models.PositiveSmallIntegerField("سماح قبل التقريب (دقيقة)", default=5,

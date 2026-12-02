@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% load gg l10n %}{% block title %}عرض الأصناف أونلاين{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>👕 أين يظهر كل صنف</h1><p class="muted" style="margin:0">حدد لكل صنف أو مقاس / لون: يظهر في نقطة البيع، أو يُعرض أونلاين، أو الاثنين — وسعرًا خاصًا للأونلاين إن أردت. الصنف المعروض أونلاين فقط لا يظهر للكاشير. ما يصل للمتجر الإلكتروني = رصيد المخزن − المحجوز للطلبات − هامش الأمان.</p></div></div>
+{% with tab="items" %}{% include "online/_nav.html" %}{% endwith %}
+<p class="muted" style="margin:0 0 10px">معروض أونلاين: <b>{{ n_online }}</b> — منها أونلاين فقط: <b>{{ n_only }}</b></p>
+<form method="get" class="card" style="display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-bottom:12px">
+<label class="field" style="margin:0">التصنيف<select name="cat"><option value="">الكل</option>{% for c in opts.cats %}<option value="{{ c.pk|unlocalize }}"{% if f.cat == c.pk|stringformat:"d" %} selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></label>
+<label class="field" style="margin:0">المقاس<select name="size"><option value="">الكل</option>{% for x in opts.sizes %}<option{% if f.size == x %} selected{% endif %}>{{ x }}</option>{% endfor %}</select></label>
+<label class="field" style="margin:0">اللون<select name="color"><option value="">الكل</option>{% for x in opts.colors %}<option{% if f.color == x %} selected{% endif %}>{{ x }}</option>{% endfor %}</select></label>
+<label class="field" style="margin:0">يظهر<select name="where"><option value="">الكل</option><option value="online"{% if f.where == "online" %} selected{% endif %}>معروض أونلاين</option><option value="pos_only"{% if f.where == "pos_only" %} selected{% endif %}>نقطة البيع فقط</option><option value="online_only"{% if f.where == "online_only" %} selected{% endif %}>أونلاين فقط</option></select></label>
+<label class="field" style="margin:0;flex:1;min-width:160px">بحث<input name="q" value="{{ f.q }}"></label><button class="light">عرض</button></form>
+<form method="post" class="card">{% csrf_token %}
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-bottom:10px;position:sticky;top:0;background:var(--card,#fff);padding:6px 0;z-index:2">
+<b>للمحدد:</b><button name="act" value="online_on">🌐 اعرضه أونلاين</button><button name="act" value="online_off" class="light">إيقاف الأونلاين</button>
+<button name="act" value="pos_off" class="light">أونلاين فقط (إخفاء من الكاشير)</button><button name="act" value="pos_on" class="light">أظهره في نقطة البيع</button>
+<label class="field" style="margin:0">سعر الأونلاين<input name="price" inputmode="decimal" dir="ltr" style="width:100px" placeholder="فارغ = سعر البيع"></label><button name="act" value="price" class="light">حفظ السعر</button>
+<label class="field" style="margin:0">هامش الأمان<input name="buffer" inputmode="numeric" dir="ltr" style="width:70px" placeholder="المتجر"></label><button name="act" value="buffer" class="light">حفظ الهامش</button></div>
+<div class="table-wrap"><table><thead><tr><th><input type="checkbox" onclick="document.querySelectorAll('input[name=pick]').forEach(x=>x.checked=this.checked)" aria-label="تحديد الكل"></th><th>الصنف</th><th>المقاس</th><th>اللون</th><th class="n">الرصيد</th><th class="n">محجوز</th><th>يظهر في نقطة البيع</th><th>يُعرض أونلاين</th><th class="n">سعر البيع</th><th class="n">سعر الأونلاين</th><th class="n">الهامش</th></tr></thead><tbody>
+{% for r in rows %}<tr><td><input type="checkbox" name="pick" value="{{ r.item.pk|unlocalize }}"></td><td>{% if r.item.variant_of %}{{ r.item.variant_of.name }}{% else %}{{ r.item.name }}{% endif %}<br><small class="muted" dir="ltr">{{ r.item.barcode }}</small></td>
+<td>{{ r.size }}</td><td>{{ r.color }}</td><td class="n">{{ r.item.qty_on_hand|floatformat:"-3" }}</td><td class="n">{% if r.reserved %}{{ r.reserved|floatformat:"-3" }}{% endif %}</td>
+<td>{% if r.at_pos %}✔{% else %}<span class="pill warn">مخفي</span>{% endif %}</td><td>{% if r.online %}<span class="pill ok">🌐 معروض</span>{% else %}—{% endif %}</td>
+<td class="n">{{ r.item.sale_price|money }}</td><td class="n">{% if r.price %}{{ r.price|money }}{% endif %}</td><td class="n">{{ r.buffer|default_if_none:"" }}</td></tr>
+{% empty %}<tr><td colspan="11" class="muted">لا توجد أصناف بهذه الفلاتر.</td></tr>{% endfor %}</tbody></table></div></form>
+{% endblock %}

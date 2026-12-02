@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% load gg l10n %}{% block title %}الطلبات الأونلاين{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>🛍 الطلبات الأونلاين</h1><p class="muted" style="margin:0">طلبات متجرك الإلكتروني تصل هنا وحدها كل بضع دقائق. تُحجز القطع عند وصول الطلب وتُخصم من المخزن عند الشحن.</p></div>
+<div class="actions"><a class="btn" href="{% url 'online_new' %}">➕ طلب يدوي (هاتف / واتساب)</a>
+<form method="post" style="display:inline">{% csrf_token %}<input type="hidden" name="op" value="sync"><button class="light">🔄 زامن الآن</button></form></div></div>
+{% with tab="board" %}{% include "online/_nav.html" %}{% endwith %}
+{% if no_store %}<div class="card" style="margin-bottom:14px;border-inline-start:5px solid #C9A227"><b>ابدأ من هنا:</b> اربط متجرك الإلكتروني من «المتاجر المرتبطة»، ثم اختر الأصناف المعروضة أونلاين من «عرض الأصناف»، ثم اربط شركة الشحن.</div>{% endif %}
+{% if problems %}<div class="msg error">⚠ توجد {{ problems }} مشكلة في المزامنة خلال آخر يوم — راجع <a href="{% url 'online_log' %}?level=error">سجل المزامنة</a>.</div>{% endif %}
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">{% for st in stores %}<span class="pill {% if st.status == 'ok' %}ok{% elif st.status == 'error' %}err{% endif %}" title="{{ st.status_msg }}">{{ st.name }} · {% if st.last_ok %}آخر مزامنة {{ st.last_ok|date:"H:i" }}{% else %}لم تتم مزامنة بعد{% endif %}</span>{% endfor %}</div>
+<form method="get" style="display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-bottom:12px"><label class="field" style="margin:0;flex:1;min-width:200px">بحث<input name="q" value="{{ q }}" placeholder="رقم الطلب، اسم العميل، الهاتف، رقم البوليصة"></label><button class="light">بحث</button></form>
+<style>.oboard{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}@media(max-width:1000px){.oboard{grid-template-columns:1fr}}
+.ocol{background:var(--brand-2);border-radius:14px;padding:8px;min-width:0}.ocol h3{margin:2px 4px 8px;font-size:15px}
+.ocard{display:block;background:var(--card,#fff);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:8px;font-size:14px;color:inherit;text-decoration:none}
+.ocard:hover{border-color:var(--brand)}.ocard .sub{display:block;color:var(--muted);font-size:12.5px}</style>
+<div class="oboard">{% for c in cols %}<div class="ocol"><h3>{{ c.icon }} {{ c.name }} ({{ c.rows|length }})</h3>
+{% for o in c.rows %}<a class="ocard" href="{% url 'online_order' o.pk %}"><b>{{ o.number }}</b> <span class="pill">{% if o.store %}{{ o.store.name }}{% else %}يدوي{% endif %}</span> <b style="float:left">{{ o.total|money }}</b>
+<span class="sub">{{ o.customer|default:"—" }} · <bdi dir="ltr">{{ o.phone }}</bdi></span><span class="sub">{{ o.city }} · {% if o.pay == "cod" %}💵 عند الاستلام{% else %}💳 مدفوع{% endif %}{% if o.carrier %} · {{ o.carrier.name }}{% endif %}</span>
+{% if o.track %}<span class="sub">📍 {{ o.track }}</span>{% endif %}{% if o.flags %}<span class="sub" style="color:#A13A2A">⚠ {{ o.flags }}</span>{% endif %}</a>
+{% empty %}<p class="muted" style="margin:4px">—</p>{% endfor %}</div>{% endfor %}</div>
+<div class="card"><h2 style="margin:0 0 8px">الطلبات المغلقة</h2>
+<p style="margin:0 0 8px"><a href="?s=returned">↩ المرتجعات</a> · <a href="?s=cancelled">✖ الملغاة</a> · <a href="?s=delivered">✅ كل ما سُلّم</a></p>
+{% if closed %}<div class="table-wrap"><table><thead><tr><th>الطلب</th><th>المتجر</th><th>العميل</th><th>الحالة</th><th class="n">الإجمالي</th></tr></thead><tbody>
+{% for o in closed %}<tr><td><a href="{% url 'online_order' o.pk %}">{{ o.number }}</a></td><td>{% if o.store %}{{ o.store.name }}{% else %}يدوي{% endif %}</td><td>{{ o.customer }}</td><td>{{ o.get_status_display }}</td><td class="n">{{ o.total|money }}</td></tr>{% endfor %}</tbody></table></div>
+{% else %}<p class="muted" style="margin:0">لا توجد.</p>{% endif %}</div>
+{% endblock %}

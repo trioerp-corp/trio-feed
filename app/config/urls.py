@@ -73,6 +73,7 @@ urlpatterns = [
     path("ui/accruals/", include("accruals.urls")),
     path("pos/", include("pos.urls")),
     path("lang/", i18n_mw.set_lang, name="set_lang"),
+    path("", include("pos.online.urls")),  # 1.27 the online store and the shipping companies
     path("", include("ui.urls")),
     path("", include("reports.urls")),
 ]

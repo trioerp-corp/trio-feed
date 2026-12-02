@@ -1,0 +1,37 @@
+{% extends "base.html" %}{% load gg l10n %}{% block title %}المتاجر المرتبطة{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>🔗 المتاجر المرتبطة</h1><p class="muted" style="margin:0">يتصل البرنامج بمتجرك مباشرة عبر الإنترنت ببيانات دخولك أنت. تُحفظ البيانات مشفرة على هذا الجهاز فقط ولا تُرسل إلى خوادم Trio. إن انقطع الإنترنت تكمل المزامنة وحدها عند عودته ولا يضيع طلب.</p></div></div>
+{% with tab="stores" %}{% include "online/_nav.html" %}{% endwith %}
+{% for st in stores %}<div class="card" style="margin-bottom:14px"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+<h2 style="margin:0">{{ st.name }}</h2><span class="pill">{{ st.get_platform_display }}</span>
+<span class="pill {% if st.status == 'ok' %}ok{% elif st.status == 'error' %}err{% else %}warn{% endif %}">{% if not st.active %}متوقف{% elif st.status == 'ok' %}متصل{% elif st.status == 'error' %}مشكلة{% else %}لم تتم مزامنة بعد{% endif %}</span>
+<span class="muted" style="font-size:13px">{% if st.last_ok %}آخر مزامنة ناجحة {{ st.last_ok|date:"d/m H:i" }}{% endif %}{% if st.status_msg %} — {{ st.status_msg }}{% endif %}</span>
+<span style="margin-inline-start:auto"><a class="btn light" href="{% url 'online_store' st.pk %}">ربط المنتجات</a></span></div>
+{% if owner %}<div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));margin-top:10px">
+<form method="post">{% csrf_token %}<input type="hidden" name="op" value="cfg"><input type="hidden" name="pk" value="{{ st.pk|unlocalize }}">
+<label class="field">الاسم<input name="name" value="{{ st.name }}"></label>
+<label class="field check"><input type="checkbox" name="active" value="1"{% if st.active %} checked{% endif %}{% if not st.secret %} disabled{% endif %}> المزامنة تعمل</label>
+<label class="field check"><input type="checkbox" name="pull_orders" value="1"{% if st.pull_orders %} checked{% endif %}> استقبال الطلبات</label>
+<label class="field check"><input type="checkbox" name="push_stock" value="1"{% if st.push_stock %} checked{% endif %}> إرسال المخزون (البرنامج هو المرجع)</label>
+<label class="field check"><input type="checkbox" name="push_price" value="1"{% if st.push_price %} checked{% endif %}> إرسال الأسعار</label>
+<label class="field">هامش أمان لكل صنف (قطع لا تُعرض أونلاين)<input name="buffer" inputmode="numeric" dir="ltr" value="{{ st.buffer|unlocalize }}"></label>
+{% if branches|length > 1 %}<label class="field">الفرع الذي يشحن<select name="branch">{% for b in branches %}<option value="{{ b.pk|unlocalize }}"{% if b.pk == st.branch_id %} selected{% endif %}>{{ b.name }}</option>{% endfor %}</select></label>{% endif %}
+<button>حفظ</button></form>
+<div><form method="post" style="display:inline">{% csrf_token %}<input type="hidden" name="pk" value="{{ st.pk|unlocalize }}"><button name="op" value="test" class="light">🔌 اختبار الاتصال</button> <button name="op" value="sync" class="light">🔄 زامن الآن</button></form>
+<details style="margin-top:10px"><summary>🔑 بيانات الدخول {% with m=masks|get:st.pk %}{% if m|get:"_" %}<span class="pill err">{{ m|get:"_" }}</span>{% endif %}{% endwith %}</summary><form method="post" style="margin-top:8px">{% csrf_token %}<input type="hidden" name="op" value="keys"><input type="hidden" name="pk" value="{{ st.pk|unlocalize }}">
+<label class="field">عنوان المتجر<input name="address" dir="ltr" value="{{ st.address }}"></label>
+{% for k, label, secret in fields|get:st.platform %}<label class="field">{{ label }}<input name="{{ k }}" dir="ltr" autocomplete="off"{% if secret %} type="password" placeholder="{% with m=masks|get:st.pk %}{{ m|get:k }}{% endwith %} — اتركه فارغًا ليبقى كما هو"{% else %} value=""{% endif %}></label>{% endfor %}
+<label class="field">عنوان الواجهة البرمجية (للتجربة فقط)<input name="api_url" dir="ltr" value="{{ st.api_url }}" placeholder="http://127.0.0.1:8001"></label><button class="light">حفظ واختبار</button></form></details>
+<form method="post" style="margin-top:10px" onsubmit="return confirm('فصل المتجر وحذف بيانات الدخول من الجهاز؟ تبقى طلباته وسجله.')">{% csrf_token %}<input type="hidden" name="op" value="disconnect"><input type="hidden" name="pk" value="{{ st.pk|unlocalize }}"><button class="light" style="color:#A13A2A">⛔ فصل الربط</button></form></div></div>{% endif %}</div>
+{% endfor %}
+{% if owner %}<div class="card"><h2 style="margin:0 0 10px">➕ ربط متجر</h2>
+<div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));align-items:start">
+{% for key, pname in platforms %}<form method="post" style="border:1px solid var(--line);border-radius:12px;padding:10px 12px">{% csrf_token %}<input type="hidden" name="op" value="add"><input type="hidden" name="platform" value="{{ key }}">
+<h3 style="margin:0 0 6px">{{ pname }}</h3><ol class="muted" style="font-size:12.5px;margin:0 0 8px;padding-inline-start:18px">{% for h in help|get:key %}<li>{{ h }}</li>{% endfor %}</ol>
+<label class="field">اسم يظهر في البرنامج<input name="name" placeholder="{{ pname }}"></label>
+{% if key != "easyorders" %}<label class="field">{% if key == "shopify" %}عنوان المتجر (mystore.myshopify.com){% else %}عنوان الموقع (https://mystore.com){% endif %}<input name="address" dir="ltr" required></label>{% endif %}
+{% for k, label, secret in fields|get:key %}<label class="field">{{ label }}<input name="{{ k }}" dir="ltr" autocomplete="off" required{% if secret %} type="password"{% endif %}></label>{% endfor %}
+{% if key == "easyorders" %}<label class="field">آخر رقم طلب لديك الآن (يستقبل البرنامج ما بعده)<input name="start" inputmode="numeric" dir="ltr" value="0"></label>{% endif %}
+<details><summary class="muted" style="font-size:12.5px">للتجربة</summary><label class="field">عنوان الواجهة البرمجية<input name="api_url" dir="ltr" placeholder="http://127.0.0.1:8001"></label></details>
+<button>🔌 اختبار وربط</button></form>{% endfor %}</div></div>{% endif %}
+{% endblock %}

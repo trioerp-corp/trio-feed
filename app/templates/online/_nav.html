@@ -1,0 +1,12 @@
+<style>.onav{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}.onav a{padding:6px 12px;border-radius:999px;background:var(--brand-2);color:var(--brand);font-weight:600;font-size:14px;text-decoration:none}
+.onav a.on{background:var(--brand);color:#fff}.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;background:var(--brand-2);color:var(--brand)}
+.pill.warn{background:#FFF4E0;color:#8A4B00}.pill.err{background:#FDECEA;color:#A13A2A}.pill.ok{background:#E8F5E9;color:#1B5E20}</style>
+<nav class="onav" aria-label="المتجر الإلكتروني">
+<a href="{% url 'online_board' %}"{% if tab == 'board' %} class="on"{% endif %}>🛍 الطلبات الأونلاين</a>
+<a href="{% url 'online_items' %}"{% if tab == 'items' %} class="on"{% endif %}>👕 عرض الأصناف</a>
+<a href="{% url 'online_stores' %}"{% if tab == 'stores' %} class="on"{% endif %}>🔗 المتاجر المرتبطة</a>
+<a href="{% url 'shipping' %}"{% if tab == 'ship' %} class="on"{% endif %}>🚚 شركات الشحن</a>
+<a href="{% url 'shipping_settle' %}"{% if tab == 'settle' %} class="on"{% endif %}>💰 التسويات</a>
+<a href="{% url 'online_report' %}"{% if tab == 'report' %} class="on"{% endif %}>📊 تقرير القنوات</a>
+<a href="{% url 'online_log' %}"{% if tab == 'log' %} class="on"{% endif %}>📜 سجل المزامنة</a>
+</nav>
