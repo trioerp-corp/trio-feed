@@ -7,6 +7,7 @@
 - the full download package: the last Trio-online.zip with the new program files laid over it (same rule as Trio License);
 - incoming/<name>.done (the version) or incoming/<name>.err (why) so the phone panel can tell what happened.
 """
+import copy
 import hashlib
 import io
 import json
@@ -50,7 +51,7 @@ def main():
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         for i in zin.infolist():
             if not i.filename.startswith("_trio_license/"):
-                z.writestr(i, zin.read(i))
+                z.writestr(copy.copy(i), zin.read(i.filename))  # a copy: writestr changes the ZipInfo it is given
     data = out.getvalue()
     Path("updates").mkdir(exist_ok=True)
     Path(f"updates/trio-{ver}.zip").write_bytes(data)
@@ -65,11 +66,11 @@ def main():
         with zipfile.ZipFile(sys.argv[3], "w", zipfile.ZIP_DEFLATED) as z:
             for i in base.infolist():
                 if i.filename in repl:
-                    z.writestr(i.filename, zin.read(repl.pop(i.filename)))
+                    z.writestr(i.filename, zin.read(repl.pop(i.filename).filename))
                 else:
-                    z.writestr(i, base.read(i))
+                    z.writestr(copy.copy(i), base.read(i.filename))
             for n, i in repl.items():
-                z.writestr(n, zin.read(i))
+                z.writestr(n, zin.read(i.filename))
         print("online package:", sys.argv[3])
     Path(f"incoming/{name}.done").write_text(ver, encoding="utf-8")
     print("release", ver, len(data), "bytes")
