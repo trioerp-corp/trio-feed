@@ -39,7 +39,7 @@ def main():
     if not m:
         fail(name, "لم أجد رقم الإصدار داخل الملف")
     ver = m.group(1)
-    if Path(f"updates/trio-{ver}.json").exists():
+    if Path(f"updates/trio-{ver}.json").exists() or Path(f"updates/trio-{ver}.zip").exists():  # also one published from the PC
         fail(name, f"الإصدار {ver} مرفوع من قبل — كل تعديل يحتاج رقم إصدار جديد")
     notes = ""
     for n in names:
