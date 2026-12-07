@@ -81,7 +81,7 @@ jobs:
           USE StoreDB;
           CREATE TABLE Department (ID int, Name varchar(30));
           CREATE TABLE Category (ID int, Name varchar(30), DepartmentID int);
-          CREATE TABLE Item (ID int, ItemLookupCode varchar(25), Description varchar(30), DepartmentID int, CategoryID int, Price money, Cost money, Quantity float, ReorderPoint float, Inactive bit, UnitOfMeasure varchar(4), Picture image NULL);
+          CREATE TABLE Item (ID int, ItemLookupCode varchar(25), Description nvarchar(40), DepartmentID int, CategoryID int, Price money, Cost money, Quantity float, ReorderPoint float, Inactive bit, UnitOfMeasure nvarchar(10), Picture image NULL);
           CREATE TABLE Alias (ID int, ItemID int, Alias varchar(25));
           CREATE TABLE Supplier (ID int, Code varchar(17), SupplierName varchar(30), PhoneNumber varchar(30));
           CREATE TABLE Customer (ID int, AccountNumber varchar(20), FirstName varchar(30), LastName varchar(30), Company varchar(30), PhoneNumber varchar(30), AccountBalance money, CreditLimit money);
