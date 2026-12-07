@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% block title %}الاستيراد من Microsoft RMS{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>الاستيراد من Microsoft Dynamics RMS</h1>
+<p class="muted" style="margin:0">انقل الأصناف والباركود والأسعار والأرصدة والعملاء والموردين من RMS إلى Trio دفعة واحدة.</p></div></div>
+{% if not preview %}
+<div class="card" style="margin-bottom:16px"><h2 style="margin-top:0">الخطوات</h2><ol style="line-height:2">
+<li>على جهاز RMS الرئيسي (الذي عليه قاعدة البيانات): نزّل <a href="{% url 'import_rms_tool' %}"><b>أداة التصدير Trio-RMS-Export.bat</b></a> وافتحها بالمستخدم الذي يفتح RMS عادةً.</li>
+<li>تقرأ الأداة البيانات فقط دون أي تعديل في RMS، وتضع الملف <b>Trio-RMS.zip</b> على سطح المكتب.</li>
+<li>انقل الملف إلى هذا الجهاز وارفعه هنا، وراجع المعاينة ثم اضغط «حفظ».</li></ol>
+<p class="muted">يُنقل: الأصناف بالتصنيف (القسم / الفئة) والباركود وسعر البيع والتكلفة وحد الطلب، والكمية الحالية كرصيد أول المدة، والعملاء بأرصدتهم وحدود المديونية، والموردون. ولا تُنقل فواتير البيع القديمة.</p></div>
+<form method="post" enctype="multipart/form-data" class="card form-grid">{% csrf_token %}
+<label class="field">ملف Trio-RMS.zip (أو ملفات CSV)<input type="file" name="files" accept=".zip,.csv" multiple required></label>
+<label class="field">تاريخ رصيد أول المدة<input type="date" name="date" value="{{ date }}"></label>
+<div><button>معاينة</button></div></form>
+{% else %}
+<div class="card" style="margin-bottom:16px"><h2 style="margin-top:0">المعاينة</h2>
+<p>{{ counts.items }} صنف — {{ counts.custs }} عميل — {{ counts.sups }} مورد</p>
+{% for label, errs, summary in res %}<p><b>{{ label }}:</b> {{ summary }}{% if errs %} — <span style="color:#b00">{{ errs|length }} خطأ</span>{% endif %}</p>
+{% if errs %}<ul>{% for r, m in errs|slice:":30" %}<li>سطر {{ r }}: {{ m }}</li>{% endfor %}</ul>{% endif %}{% endfor %}
+{% for n in notes %}<p class="muted">⚠ {{ n }}</p>{% endfor %}
+{% if bad %}<p style="color:#b00">صحّح هذه الأخطاء في RMS ثم صدّر مرة أخرى — لن يُحفظ شيء ما دامت فيها أخطاء.</p>
+{% else %}<form method="post">{% csrf_token %}<button name="confirm" value="1">✔ حفظ ونقل كل البيانات</button> <a class="btn light" href="{% url 'import_rms' %}">إلغاء</a></form>{% endif %}</div>
+<div class="table-wrap"><table><thead><tr><th>الكود</th><th>الصنف</th><th>التصنيف</th><th>الباركود</th><th>التكلفة</th><th>السعر</th><th>الكمية</th></tr></thead><tbody>
+{% for r in sample %}<tr><td>{{ r.code }}</td><td>{{ r.name }}</td><td>{{ r.category }}</td><td>{{ r.barcode }}</td><td>{{ r.cost }}</td><td>{{ r.price|default_if_none:"" }}</td><td>{{ r.qty|default_if_none:"" }}</td></tr>{% endfor %}
+</tbody></table></div><p class="muted">أول 15 صنفًا فقط للمعاينة.</p>
+{% endif %}
+{% endblock %}

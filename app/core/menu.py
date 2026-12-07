@@ -169,6 +169,7 @@ def build(request, ctx):
               link("الصلاحية", _url("shop_expiry") if "expiry" in mods and "expiry" not in off else None, "⏳", ("/ui/shop/expiry",)),
               link("مرتجعات الشركات", _url("supply_returns") if "expiry" in mods and "expiry" not in off and "returns" in mods and shelf else None, "📦",
                    ("/ui/shop/supply/returns",)),
+              link("التجميعات", _url("shop_kits") if shelf and (owner or u.has_perm("inventory.change_item")) else None, "🎁", ("/ui/shop/kits",)),
               link("العروض والخصومات", _url("shop_promos") if owner and "promos" in mods and shelf else None, "🎁", ("/ui/shop/promos",)),
               link("التخفيض الموسمي والراكد", _url("plus_season") if owner and "promos" in mods and shelf else None, "🏷", ("/ui/shop/season",)))
 

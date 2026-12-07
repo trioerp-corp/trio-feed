@@ -1,0 +1,69 @@
+@echo off
+title Trio - export from Microsoft Dynamics RMS
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$s=[IO.File]::ReadAllText('%~f0',[Text.Encoding]::UTF8);$i=$s.IndexOf('#PS'+'START');iex $s.Substring($i)"
+pause
+exit /b
+#PSSTART
+# Reads the RMS Store Operations database on this computer (Windows sign-in, read only) and writes its items, departments,
+# categories, suppliers, customers and barcodes as CSV files in "Trio-RMS" on the desktop, then zips them for Trio.
+$ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName System.Windows.Forms
+function Say($t, $icon) { if ($env:TRIO_QUIET) { Write-Host $t; return }; [void][System.Windows.Forms.MessageBox]::Show($t, 'Trio', 'OK', $icon, 'Button1', 'RtlReading,RightAlign') }
+$tables = 'Item', 'Department', 'Category', 'Supplier', 'Customer', 'Alias'
+$inv = [Globalization.CultureInfo]::InvariantCulture
+$servers = New-Object System.Collections.ArrayList
+foreach ($k in 'HKLM:\SOFTWARE\Microsoft\Microsoft SQL Server', 'HKLM:\SOFTWARE\Wow6432Node\Microsoft\Microsoft SQL Server') {
+  try { foreach ($n in (Get-ItemProperty $k -ErrorAction Stop).InstalledInstances) { if ($n -eq 'MSSQLSERVER') { $x = '.' } else { $x = ".\$n" }; if (-not $servers.Contains($x)) { [void]$servers.Add($x) } } } catch {}
+}
+foreach ($x in '.\SQLEXPRESS', '.', '(local)', '(localdb)\MSSQLLocalDB') { if (-not $servers.Contains($x)) { [void]$servers.Add($x) } }
+$best = $null; $bestScore = 0
+foreach ($srv in $servers) {
+  Write-Host "Looking at SQL Server $srv ..."
+  try {
+    $c = New-Object System.Data.SqlClient.SqlConnection "Server=$srv;Database=master;Integrated Security=True;Connect Timeout=5"
+    $c.Open()
+    $cmd = $c.CreateCommand(); $cmd.CommandText = "SELECT name FROM sys.databases WHERE database_id > 4"
+    $r = $cmd.ExecuteReader(); $dbs = @(); while ($r.Read()) { $dbs += $r.GetString(0) }; $r.Close()
+    foreach ($db in $dbs) {
+      try {
+        $cmd.CommandText = "SELECT COUNT(*) FROM [$db].INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME IN ('Item','Department','Category','Supplier','Customer','Alias','Register')"
+        $n = [int]$cmd.ExecuteScalar()
+        if ($n -ge 5 -and $n -gt $bestScore) { $best = @($srv, $db); $bestScore = $n }
+      } catch {}
+    }
+    $c.Close()
+  } catch {}
+}
+if (-not $best) { Say "لم يُعثر على قاعدة بيانات RMS على هذا الجهاز.`nشغّل الأداة على جهاز RMS الرئيسي (الذي عليه SQL Server) بمستخدم ويندوز يفتح RMS." 'Error'; exit }
+Write-Host "Database: $($best[1]) on $($best[0])"
+$out = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Trio-RMS'
+New-Item -ItemType Directory -Force -Path $out | Out-Null
+$c = New-Object System.Data.SqlClient.SqlConnection "Server=$($best[0]);Database=$($best[1]);Integrated Security=True;Connect Timeout=10"
+$c.Open()
+$counts = @()
+foreach ($t in $tables) {
+  try {
+    $cmd = $c.CreateCommand(); $cmd.CommandTimeout = 300; $cmd.CommandText = "SELECT * FROM [dbo].[$t]"
+    $dt = New-Object System.Data.DataTable
+    [void](New-Object System.Data.SqlClient.SqlDataAdapter $cmd).Fill($dt)
+    $cols = @($dt.Columns | ForEach-Object { $_.ColumnName })
+    $w = New-Object IO.StreamWriter((Join-Path $out "$t.csv"), $false, (New-Object Text.UTF8Encoding $true))
+    $w.WriteLine((($cols | ForEach-Object { '"' + $_.Replace('"', '""') + '"' }) -join ','))
+    foreach ($row in $dt.Rows) {
+      $vals = foreach ($cn in $cols) { $v = $row[$cn]; if ($v -is [DBNull] -or $v -is [byte[]]) { '""' } else { '"' + ([Convert]::ToString($v, $inv)).Replace('"', '""') + '"' } }
+      $w.WriteLine(($vals -join ','))
+    }
+    $w.Close()
+    $counts += "$t : $($dt.Rows.Count)"
+    Write-Host "$t : $($dt.Rows.Count)"
+  } catch { Write-Host "$t : skipped ($($_.Exception.Message))" }
+}
+$c.Close()
+$zip = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Trio-RMS.zip'
+try {
+  if (Test-Path $zip) { Remove-Item $zip }
+  Compress-Archive -Path (Join-Path $out '*.csv') -DestinationPath $zip
+  $done = $zip
+} catch { $done = $out }
+Say ("تم التصدير ✔`n`n" + ($counts -join "`n") + "`n`nارفع هذا الملف في Trio من صفحة «الاستيراد من RMS»:`n$done") 'Information'
+if (-not $env:TRIO_QUIET) { Start-Process explorer.exe "/select,`"$done`"" }

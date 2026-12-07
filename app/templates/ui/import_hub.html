@@ -5,5 +5,6 @@
 <p class="muted" style="margin:6px 0 14px">الترتيب المقترح لمنشأة جديدة: الأصناف (بكمياتها) ← العملاء والموردين بأرصدتهم ← الموظفين{% if 'recipes' in mods %} ← الوصفات{% endif %}.</p>
 <section class="tiles imp">
 {% for k, v, n in kinds %}<a class="tile" href="{% url 'import_upload' k %}"><span class="ic" aria-hidden="true" style="font-size:30px">{{ v.icon }}</span><b>{{ v.title }}</b><span>{% if n %}موجود {{ n }}{% else %}فارغ حتى الآن{% endif %}</span></a>{% endfor %}
+{% if perms.inventory.add_item and perms.ledger.add_partner %}<a class="tile" href="{% url 'import_rms' %}"><span class="ic" aria-hidden="true" style="font-size:30px">🔄</span><b>الانتقال من Microsoft RMS</b><span>كل البيانات دفعة واحدة</span></a>{% endif %}
 </section>
 {% endblock %}

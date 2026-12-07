@@ -1,6 +1,7 @@
 {% extends "base.html" %}{% load gg l10n %}{% block title %}العروض والخصومات{% endblock %}
 {% block content %}
-<div class="page-head"><div><h1>العروض والخصومات</h1><p class="muted" style="margin:0">يُطبّق الكاشير العرض تلقائيًا ويظهر في الإيصال</p></div></div>
+<div class="page-head"><div><h1>العروض والخصومات</h1><p class="muted" style="margin:0">يُطبّق الكاشير العرض تلقائيًا ويظهر في الإيصال — ويمكن تحديد الفرع والأيام والساعات (مثل «الساعة السعيدة»)</p></div></div>
+<h2>عروض الأصناف</h2>
 <form method="post" class="card form-grid" style="margin-bottom:16px">{% csrf_token %}
 <label class="field">اسم العرض<input name="name" placeholder="مثلًا: اشترِ 2 والثالث هدية"></label>
 <label class="field">النوع<select name="kind" id="pk">{% for v, n in kinds %}<option value="{{ v }}">{{ n }}</option>{% endfor %}</select></label>
@@ -9,11 +10,33 @@
 <label class="field">من كمية<input name="min_qty" inputmode="decimal" value="1"></label>
 <label class="field" id="fL">الهدية<input name="free_qty" inputmode="decimal" value="0"></label>
 <label class="field">من<input type="date" name="start" value="{{ today|date:'Y-m-d' }}"></label><label class="field">حتى<input type="date" name="end" value="{{ month|date:'Y-m-d' }}"></label>
+{% include "ui/_offer_when.html" %}
 <div><button>إضافة</button></div></form>
-<div class="table-wrap"><table><thead><tr><th>العرض</th><th>الصنف</th><th>النوع</th><th>التفاصيل</th><th>المدة</th><th></th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>العرض</th><th>الصنف</th><th>النوع</th><th>التفاصيل</th><th>المدة</th><th>متى</th><th></th></tr></thead><tbody>
 {% for p in promos %}<tr><td>{{ p.name }}</td><td>{{ p.item.name }}</td><td>{{ p.get_kind_display }}</td>
-<td>{% if p.kind == 'percent' %}{{ p.value|floatformat:-2 }}%{% elif p.kind == 'amount' %}−{{ p.value|money }} للوحدة{% elif p.kind == 'bxgy' %}اشتري {{ p.min_qty|floatformat:-3 }} وخد {{ p.free_qty|floatformat:-3 }} هدية{% else %}{{ p.value|money }} للوحدة{% endif %}{% if p.kind != 'bxgy' and p.min_qty > 1 %} من {{ p.min_qty|floatformat:-3 }}{% endif %}</td>
-<td>{{ p.start|date:"d/m" }} — {{ p.end|date:"d/m" }}</td><td><form method="post">{% csrf_token %}<button class="light" name="toggle" value="{{ p.pk|unlocalize }}">{% if p.active %}إيقاف{% else %}تشغيل{% endif %}</button> <button class="light danger" name="delete" value="{{ p.pk|unlocalize }}" onclick="return confirm('حذف هذا العرض؟')">🗑</button></form></td></tr>
-{% empty %}<tr><td colspan="6" class="muted">لا توجد عروض</td></tr>{% endfor %}</tbody></table></div>
+<td>{% if p.kind == 'percent' %}{{ p.value|floatformat:-2 }}%{% elif p.kind == 'amount' %}−{{ p.value|money }} للوحدة{% elif p.kind == 'bxgy' %}اشترِ {{ p.min_qty|floatformat:-3 }} وخذ {{ p.free_qty|floatformat:-3 }} هدية{% else %}{{ p.value|money }} للوحدة{% endif %}{% if p.kind != 'bxgy' and p.min_qty > 1 %} من {{ p.min_qty|floatformat:-3 }}{% endif %}</td>
+<td>{{ p.start|date:"d/m" }} — {{ p.end|date:"d/m" }}</td><td>{% include "ui/_offer_rule.html" with o=p %}</td><td><form method="post">{% csrf_token %}<button class="light" name="toggle" value="{{ p.pk|unlocalize }}">{% if p.active %}إيقاف{% else %}تشغيل{% endif %}</button> <button class="light danger" name="delete" value="{{ p.pk|unlocalize }}" onclick="return confirm('حذف هذا العرض؟')">🗑</button></form></td></tr>
+{% empty %}<tr><td colspan="7" class="muted">لا توجد عروض</td></tr>{% endfor %}</tbody></table></div>
+
+<h2 style="margin-top:24px">عروض على الفاتورة والكوبونات</h2>
+<p class="muted">بدون كود: يُطبَّق تلقائيًا على كل فاتورة تصل إلى الحد (مثل «اشترِ بـ 500 وخذ خصم 10%»). بكود: يكتبه الكاشير من زر «🎟 كوبون» — ويعمل دون إنترنت.</p>
+<form method="post" class="card form-grid" style="margin-bottom:16px">{% csrf_token %}<input type="hidden" name="what" value="inv">
+<label class="field">اسم العرض<input name="name" placeholder="مثلًا: خصم العيد"></label>
+<label class="field">كود الكوبون<input name="code" placeholder="فارغ = تلقائي" style="text-transform:uppercase"></label>
+<label class="field">النوع<select name="kind">{% for v, n in inv_kinds %}<option value="{{ v }}">{{ n }}</option>{% endfor %}</select></label>
+<label class="field">القيمة<input name="value" inputmode="decimal" required></label>
+<label class="field">أقل قيمة للفاتورة<input name="min_total" inputmode="decimal" value="0"></label>
+<label class="field">أقصى خصم (للنسبة)<input name="max_disc" inputmode="decimal" value="0" title="0 = بلا حد"></label>
+<label class="field">عدد مرات الاستخدام<input name="max_uses" inputmode="numeric" value="0" title="0 = بلا حد"></label>
+<label class="field">من<input type="date" name="start" value="{{ today|date:'Y-m-d' }}"></label><label class="field">حتى<input type="date" name="end" value="{{ month|date:'Y-m-d' }}"></label>
+{% include "ui/_offer_when.html" %}
+<div><button>إضافة</button></div></form>
+<div class="table-wrap"><table><thead><tr><th>العرض</th><th>الكود</th><th>الخصم</th><th>الشرط</th><th>الاستخدام</th><th>المدة</th><th>متى</th><th></th></tr></thead><tbody>
+{% for o in invs %}<tr><td>{{ o.name }}</td><td>{% if o.code %}<code>{{ o.code }}</code>{% else %}<span class="muted">تلقائي</span>{% endif %}</td>
+<td>{% if o.kind == 'percent' %}{{ o.value|floatformat:-2 }}%{% if o.max_disc %} (حتى {{ o.max_disc|money }}){% endif %}{% else %}−{{ o.value|money }}{% endif %}</td>
+<td>{% if o.min_total %}من {{ o.min_total|money }}{% else %}—{% endif %}</td><td>{{ o.used }}{% if o.max_uses %} / {{ o.max_uses }}{% endif %}</td>
+<td>{{ o.start|date:"d/m" }} — {{ o.end|date:"d/m" }}</td><td>{% include "ui/_offer_rule.html" %}</td>
+<td><form method="post">{% csrf_token %}<input type="hidden" name="what" value="inv"><button class="light" name="toggle" value="{{ o.pk|unlocalize }}">{% if o.active %}إيقاف{% else %}تشغيل{% endif %}</button> <button class="light danger" name="delete" value="{{ o.pk|unlocalize }}" onclick="return confirm('حذف هذا العرض؟')">🗑</button></form></td></tr>
+{% empty %}<tr><td colspan="8" class="muted">لا توجد عروض على الفاتورة</td></tr>{% endfor %}</tbody></table></div>
 <script>const k=document.getElementById('pk');function sh(){document.getElementById('fL').style.display=k.value==='bxgy'?'':'none';document.getElementById('vL').style.display=k.value==='bxgy'?'none':''}k.onchange=sh;sh();</script>
 {% endblock %}

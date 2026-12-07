@@ -1,0 +1,3 @@
+{% load l10n %}{% if branches|length > 1 %}<label class="field">الفرع<select name="branch"><option value="">كل الفروع</option>{% for b in branches %}<option value="{{ b.pk|unlocalize }}">{{ b.name }}</option>{% endfor %}</select></label>{% endif %}
+<fieldset class="field" style="grid-column:1/-1;border:0;padding:0;margin:0">الأيام (اتركها كلها فارغة = كل الأيام)<div style="display:flex;gap:10px;flex-wrap:wrap">{% for v, n in wdays %}<label style="font-weight:400"><input type="checkbox" name="days" value="{{ v }}"> {{ n }}</label>{% endfor %}</div></fieldset>
+<label class="field">من الساعة<input type="time" name="t_from"></label><label class="field">حتى الساعة<input type="time" name="t_to"></label>

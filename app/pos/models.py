@@ -177,11 +177,46 @@ class Promotion(models.Model):
     start = models.DateField("من")
     end = models.DateField("حتى")
     active = models.BooleanField("شغال", default=True)
+    # 1.28: an offer for one branch only, on some weekdays only, or in a time window («ساعة سعيدة»)
+    branch = models.ForeignKey("pos.Branch", null=True, blank=True, on_delete=models.CASCADE, related_name="+", verbose_name="الفرع",
+                               help_text="فارغ = كل الفروع")
+    days = models.CharField("الأيام", max_length=7, blank=True, default="", help_text="أرقام أيام الأسبوع (0 = الإثنين … 6 = الأحد) — فارغ = كل الأيام")
+    t_from = models.TimeField("من الساعة", null=True, blank=True)
+    t_to = models.TimeField("حتى الساعة", null=True, blank=True)
 
     class Meta:
         verbose_name = "عرض"
         verbose_name_plural = "العروض والخصومات"
         ordering = ["-start"]
+
+    def __str__(self):
+        return self.name
+
+
+class InvoiceOffer(models.Model):
+    """1.28 an offer on the whole invoice: automatic («اشترِ بـ 500 وخذ خصم 10%») or with a coupon code the customer gives.
+    The till checks it offline (the code travels hashed); the program checks it again at sync, so it is never a manual discount."""
+
+    KINDS = [("percent", "خصم نسبة % من الفاتورة"), ("amount", "خصم مبلغ ثابت")]
+    name = models.CharField("اسم العرض", max_length=100)
+    code = models.CharField("كود الكوبون", max_length=30, blank=True, default="", help_text="فارغ = عرض تلقائي على كل فاتورة تستوفي الشرط")
+    kind = models.CharField("النوع", max_length=10, choices=KINDS, default="percent")
+    value = models.DecimalField("القيمة", max_digits=10, decimal_places=2)
+    min_total = models.DecimalField("أقل قيمة للفاتورة", max_digits=12, decimal_places=2, default=0)
+    max_disc = models.DecimalField("أقصى خصم", max_digits=12, decimal_places=2, default=0, help_text="للنسبة فقط — 0 = بلا حد")
+    max_uses = models.PositiveIntegerField("عدد مرات الاستخدام", default=0, help_text="0 = بلا حد")
+    branch = models.ForeignKey("pos.Branch", null=True, blank=True, on_delete=models.CASCADE, related_name="+", verbose_name="الفرع")
+    days = models.CharField("الأيام", max_length=7, blank=True, default="")
+    t_from = models.TimeField("من الساعة", null=True, blank=True)
+    t_to = models.TimeField("حتى الساعة", null=True, blank=True)
+    start = models.DateField("من")
+    end = models.DateField("حتى")
+    active = models.BooleanField("شغال", default=True)
+
+    class Meta:
+        verbose_name = "عرض على الفاتورة"
+        verbose_name_plural = "عروض الفاتورة والكوبونات"
+        ordering = ["-start", "-id"]
 
     def __str__(self):
         return self.name

@@ -13,6 +13,7 @@ concurrency: { group: qa, cancel-in-progress: false }
 permissions: { contents: write }
 jobs:
   qa:
+    if: github.event.inputs.only != 'rms'
     runs-on: windows-latest
     timeout-minutes: 330
     strategy:
@@ -59,3 +60,50 @@ jobs:
           for f in $(ls out/shots/ 2>/dev/null | head -25); do cp "out/shots/$f" "res/$D/shots/"; done
           cd res && git add -A && git commit -q -m "QA c${{ github.event.inputs.cycle }} ${{ matrix.biz }} (run ${{ github.run_id }})"
           for i in 1 2 3 4 5 6 7 8; do git push -q origin HEAD:qa-results && break; git pull -q --rebase origin qa-results || true; sleep $((RANDOM % 9 + 2)); done
+  rms:
+    # 1.28: the «Trio-RMS-Export.bat» tool against a real SQL Server (LocalDB) holding RMS-shaped tables with Arabic text
+    if: github.event.inputs.only == 'rms'
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: LocalDB + an RMS-shaped database
+        shell: pwsh
+        run: |
+          if (-not (Get-Command sqllocaldb -ErrorAction SilentlyContinue)) { choco install sqllocaldb -y --no-progress | Out-Null; $env:Path += ";C:\Program Files\Microsoft SQL Server\150\Tools\Binn" }
+          sqllocaldb create MSSQLLocalDB 2>$null; sqllocaldb start MSSQLLocalDB; sqllocaldb info MSSQLLocalDB
+          $q = @"
+          CREATE DATABASE StoreDB COLLATE Arabic_CI_AS;
+          "@
+          $c = New-Object System.Data.SqlClient.SqlConnection "Server=(localdb)\MSSQLLocalDB;Integrated Security=True"; $c.Open()
+          $cmd = $c.CreateCommand(); $cmd.CommandText = $q; [void]$cmd.ExecuteNonQuery()
+          $cmd.CommandText = @"
+          USE StoreDB;
+          CREATE TABLE Department (ID int, Name varchar(30));
+          CREATE TABLE Category (ID int, Name varchar(30), DepartmentID int);
+          CREATE TABLE Item (ID int, ItemLookupCode varchar(25), Description varchar(30), DepartmentID int, CategoryID int, Price money, Cost money, Quantity float, ReorderPoint float, Inactive bit, UnitOfMeasure varchar(4), Picture image NULL);
+          CREATE TABLE Alias (ID int, ItemID int, Alias varchar(25));
+          CREATE TABLE Supplier (ID int, Code varchar(17), SupplierName varchar(30), PhoneNumber varchar(30));
+          CREATE TABLE Customer (ID int, AccountNumber varchar(20), FirstName varchar(30), LastName varchar(30), Company varchar(30), PhoneNumber varchar(30), AccountBalance money, CreditLimit money);
+          CREATE TABLE Register (ID int);
+          INSERT Department VALUES (1, N'مشروبات'); INSERT Category VALUES (5, N'مياه', 1);
+          INSERT Item VALUES (1, '6221000000011', N'مياه 1.5 لتر', 1, 5, 8.5, 6.25, 120, 24, 0, N'زجاجة', NULL), (2, 'SODA-1', N'صودا "كبيرة", باردة', 1, 0, 12, 9, -3, 0, 0, '', 0x0102);
+          INSERT Alias VALUES (1, 2, '6221000000028');
+          INSERT Supplier VALUES (1, 'S1', N'شركة المياه', '0223456789');
+          INSERT Customer VALUES (1, 'C1', N'أحمد', N'علي', '', '01001234567', 350.5, 1000);
+          "@
+          [void]$cmd.ExecuteNonQuery(); $c.Close()
+      - name: Run the export tool (as the shop would, quietly)
+        shell: pwsh
+        env: { TRIO_QUIET: "1" }
+        run: |
+          $b = Join-Path $env:TEMP 'Trio-RMS-Export.bat'
+          [IO.File]::WriteAllText($b, ((Get-Content app\ui\rms_tool.ps1.txt -Raw -Encoding UTF8) -replace "`r?`n", "`r`n"), (New-Object Text.UTF8Encoding $false))
+          cmd /c "echo.| `"$b`""
+      - name: Check what it wrote
+        shell: pwsh
+        run: |
+          $z = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Trio-RMS.zip'
+          if (-not (Test-Path $z)) { throw "no zip at $z" }
+          Expand-Archive $z -DestinationPath rmsout -Force; Get-ChildItem rmsout
+          python qa\rms_check.py rmsout

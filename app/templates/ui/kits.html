@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% load gg l10n %}{% block title %}التجميعات{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>التجميعات</h1><p class="muted" style="margin:0">صنف واحد بسعر واحد يُخصم مع بيعه كل مكون من المخزن — مثل علبة هدايا أو عرض «موبايل + جراب + شاحن».</p></div></div>
+<form method="post" class="card" style="margin-bottom:16px">{% csrf_token %}
+<h2 style="margin-top:0">{% if kit %}تعديل «{{ kit.name }}»{% else %}تجميعة جديدة{% endif %}</h2>
+<div class="form-grid">
+<label class="field">اسم التجميعة<input name="name" required value="{{ kit.name|default:'' }}"></label>
+<label class="field">سعر البيع<input name="price" inputmode="decimal" required value="{% if kit %}{{ kit.sale_price|unlocalize }}{% endif %}"></label>
+<label class="field">الباركود<input name="barcode" value="{{ kit.barcode|default:'' }}" placeholder="اختياري"></label>
+<label class="field">التصنيف<select name="category"><option value="">تجميعات</option>{% for c in cats %}<option value="{{ c.pk|unlocalize }}"{% if kit and kit.category_id == c.pk %} selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></label>
+</div>
+<h3>المكونات</h3><datalist id="stk">{% for i in stock %}<option value="{{ i.code }}">{{ i.name }}</option>{% endfor %}</datalist>
+<div class="table-wrap"><table><thead><tr><th>الصنف (الكود أو الباركود أو الاسم)</th><th>الكمية</th></tr></thead><tbody>
+{% for ln in lines %}<tr><td><input name="part" list="stk" value="{{ ln.ingredient.code }}" title="{{ ln.ingredient.name }}"> <span class="muted">{{ ln.ingredient.name }}</span></td><td><input name="qty" inputmode="decimal" value="{{ ln.qty|floatformat:-3|unlocalize }}" style="width:90px"></td></tr>{% endfor %}
+{% for _ in blanks %}<tr><td><input name="part" list="stk"></td><td><input name="qty" inputmode="decimal" value="1" style="width:90px"></td></tr>{% endfor %}
+</tbody></table></div>
+<div class="actions" style="margin-top:10px"><button>حفظ</button>{% if kit %}<a class="btn light" href="{% url 'shop_kits' %}">إلغاء</a>{% endif %}</div></form>
+<div class="table-wrap"><table><thead><tr><th>التجميعة</th><th>المكونات</th><th>السعر</th><th>تكلفة المكونات</th><th></th></tr></thead><tbody>
+{% for k, c in rows %}<tr{% if not k.active %} class="muted"{% endif %}><td>{{ k.name }}{% if k.barcode %}<br><small class="muted">{{ k.barcode }}</small>{% endif %}</td>
+<td>{% for ln in k.recipe.lines.all %}{{ ln.qty|floatformat:-3 }} × {{ ln.ingredient.name }}{% if not forloop.last %}، {% endif %}{% endfor %}</td>
+<td>{{ k.sale_price|money }}</td><td>{% if c %}{{ c|money }}{% else %}—{% endif %}</td>
+<td><a class="btn light" href="{% url 'shop_kit' k.pk %}">تعديل</a> <form method="post" style="display:inline">{% csrf_token %}<button class="light" name="toggle" value="{{ k.pk|unlocalize }}">{% if k.active %}إيقاف{% else %}تشغيل{% endif %}</button></form></td></tr>
+{% empty %}<tr><td colspan="5" class="muted">لا توجد تجميعات</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

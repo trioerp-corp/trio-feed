@@ -1382,31 +1382,71 @@ from inventory.models import ItemUnit  # noqa: E402
 from pos.models import Promotion  # noqa: E402
 
 
+def _when(post):
+    """1.28 branch / weekdays / hours of an offer form."""
+    import datetime as _d
+
+    from pos.models import Branch
+
+    br = Branch.objects.filter(pk=post.get("branch") or 0, active=True).first()
+    days = "".join(sorted(set(d for d in post.getlist("days") if d in "0123456")))
+    tf, tt = post.get("t_from") or "", post.get("t_to") or ""
+    tf = _d.time.fromisoformat(tf) if tf else None
+    tt = _d.time.fromisoformat(tt) if tt else None
+    if bool(tf) != bool(tt) or (tf and tf == tt):
+        raise ValueError("اكتب ساعة البداية وساعة النهاية معًا (ومختلفتين) — أو اتركهما فارغتين")
+    return dict(branch=br, days="" if len(days) == 7 else days, t_from=tf, t_to=tt)
+
+
 @login_required
 def promos(request):
+    from pos.models import Branch, InvoiceOffer
+    from pos.offers import norm_code
+
     if not V.is_head(request.user):
         raise PermissionDenied
     if request.method == "POST":
+        M = InvoiceOffer if request.POST.get("what") == "inv" else Promotion
         try:
             if "delete" in request.POST:  # an offer is only a rule: the sales it gave keep their discount lines
-                Promotion.objects.filter(pk=request.POST["delete"]).delete()
+                M.objects.filter(pk=request.POST["delete"]).delete()
                 messages.success(request, "حُذف العرض")
             elif "toggle" in request.POST:
-                p = Promotion.objects.get(pk=request.POST["toggle"])
+                p = M.objects.get(pk=request.POST["toggle"])
                 p.active = not p.active
                 p.save(update_fields=["active"])
+            elif M is InvoiceOffer:
+                code = norm_code(request.POST.get("code"))
+                if code and InvoiceOffer.objects.filter(code=code).exists():
+                    raise ValueError(f"الكود {code} مستخدم في عرض آخر")
+                val = num(request.POST.get("value")) or 0
+                kind = request.POST.get("kind") if request.POST.get("kind") in ("percent", "amount") else "percent"
+                if val <= 0 or kind == "percent" and val > 100:
+                    raise ValueError("اكتب قيمة الخصم (النسبة بين 1 و100)")
+                InvoiceOffer.objects.create(name=request.POST.get("name") or ("كوبون " + code if code else "عرض على الفاتورة"), code=code, kind=kind,
+                                            value=val, min_total=num(request.POST.get("min_total")) or 0, max_disc=num(request.POST.get("max_disc")) or 0,
+                                            max_uses=int(num(request.POST.get("max_uses")) or 0), start=dt.date.fromisoformat(request.POST["start"]),
+                                            end=dt.date.fromisoformat(request.POST["end"]), **_when(request.POST))
+                messages.success(request, "أُضيف العرض — يظهر في الكاشير مع آخر تحديث للأصناف")
             else:
                 Promotion.objects.create(name=request.POST["name"] or "عرض", kind=request.POST["kind"], item_id=request.POST["item"],
                                          value=num(request.POST.get("value")) or 0, min_qty=num(request.POST.get("min_qty")) or 1,
                                          free_qty=num(request.POST.get("free_qty")) or 0, start=dt.date.fromisoformat(request.POST["start"]),
-                                         end=dt.date.fromisoformat(request.POST["end"]))
+                                         end=dt.date.fromisoformat(request.POST["end"]), **_when(request.POST))
                 messages.success(request, "أُضيف العرض — سيظهر في الكاشير مع آخر تحديث للأصناف")
-        except (KeyError, ValueError, Promotion.DoesNotExist) as e:
+        except (KeyError, ValueError, Promotion.DoesNotExist, InvoiceOffer.DoesNotExist) as e:
             _errs(request, e)
         return redirect("shop_promos")
+    from pos import offers as OF
+
     today = timezone.localdate()
-    return render(request, "ui/shop_promos.html", dict(promos=Promotion.objects.select_related("item")[:200], kinds=Promotion.KINDS, today=today,
-                                                        month=(today + dt.timedelta(days=30)), items=Item.objects.filter(active=True).exclude(code="0").order_by("name")))
+    invs = list(InvoiceOffer.objects.select_related("branch")[:200])
+    for o in invs:
+        o.used = OF.uses(o)
+    return render(request, "ui/shop_promos.html", dict(promos=Promotion.objects.select_related("item", "branch")[:200], kinds=Promotion.KINDS, today=today,
+                                                        month=(today + dt.timedelta(days=30)), items=Item.objects.filter(active=True).exclude(code="0").order_by("name"),
+                                                        invs=invs, inv_kinds=InvoiceOffer.KINDS, branches=list(Branch.objects.filter(active=True)),
+                                                        wdays=[("0", "الإثنين"), ("1", "الثلاثاء"), ("2", "الأربعاء"), ("3", "الخميس"), ("4", "الجمعة"), ("5", "السبت"), ("6", "الأحد")]))
 
 
 @login_required

@@ -69,15 +69,14 @@ def _dt(s):
     return d or timezone.now()
 
 
-def promos():
+def promos(branch=None):
+    """The item offers the till applies (1.28: this branch's and every branch's, with their weekdays and hours)."""
     import datetime as _dt
 
-    from .models import Promotion
+    from . import offers
 
     today = _dt.date.today()
-    return [{"item": p.item.code, "kind": p.kind, "name": p.name, "value": str(p.value), "min_qty": str(p.min_qty), "free_qty": str(p.free_qty),
-             "start": p.start.isoformat(), "end": p.end.isoformat()}
-            for p in Promotion.objects.filter(active=True, end__gte=today).select_related("item")] + __import__("pos.plus", fromlist=["x"]).sale_promos(today)
+    return offers.item_promos(branch, today) + __import__("pos.plus", fromlist=["x"]).sale_promos(today)
 
 
 def customer_balance(partner):
@@ -191,7 +190,8 @@ def catalog(device):
         **_extras(s),
         "addons": addons,
         "scale": {"prefix": s.scale_prefix, "mode": s.scale_mode, "digits": s.scale_item_digits},
-        "promos": promos(),
+        "promos": promos(device.branch),
+        "inv_offers": __import__("pos.offers", fromlist=["x"]).inv_offers(device.branch, __import__("datetime").date.today()),
         "employees": [{"id": p.pk, "name": p.name} for p in Partner.objects.filter(kind="employee", active=True, merged_into__isnull=True).order_by("name")],
         "suppliers": [{"id": p.pk, "name": p.name} for p in Partner.objects.filter(kind="supplier", active=True, merged_into__isnull=True).order_by("name")],
         "expenses": [{"id": a.pk, "name": a.name} for a in __import__("pos.money", fromlist=["x"]).expense_accounts()],
@@ -353,6 +353,8 @@ def ingest_order(device, data, renumber=False):
     move = StockMove.objects.create(kind="return" if is_return else "issue", date=order.created_at_device.date(), warehouse=branch.warehouse,
                                     description=f"نقطة بيع {uid}", legacy_number=uid)
     under, gross, manual, day = [], Decimal(0), Decimal(0), order.created_at_device.date()
+    when = __import__("pos.offers", fromlist=["x"]).local(order.created_at_device)
+    day, offer_base = when.date(), Decimal(0)
     swap = _swap_prices(data) if renumber and not is_return else {}
     for ln in data.get("lines", []):
         item = Item.objects.filter(code=ln["item_code"]).first()
@@ -367,8 +369,10 @@ def ingest_order(device, data, renumber=False):
                 and not price >= swap.get(item.variant_of_id or item.pk, price + 1) - Decimal("0.005"):  # a swap at the price paid is not under
             under.append(f"«{item.name}» بيع بـ {L.q2(price)} والسعر {L.q2(_lowest_price(item))}")
         gross += qty * price
+        pm = _promo_max(item, qty, price, day, when, branch) if renumber and not is_return and disc > 0 else Decimal(0)
         if renumber and not is_return and disc > 0:  # 1.25: what the offers do not explain is a manual discount
-            manual += max(Decimal(0), disc - _promo_max(item, qty, price, day))
+            manual += max(Decimal(0), disc - pm)
+        offer_base += qty * price - min(disc, pm)  # 1.28 the invoice offer counts the goods after the item offers
         line_total = L.q2(qty * price - disc)
         rate = item.vat_rate if item.vat_rate is not None else s.default_vat_rate
         line_vat = L.q2(line_total * rate / (100 + rate)) if s.pos_prices_include_vat else L.q2(line_total * rate / 100)
@@ -407,8 +411,11 @@ def ingest_order(device, data, renumber=False):
     loy_amt, loy_note = plus.loy_check(data, is_return, device, order.pk)  # 1.26 points redeemed = a discount the balance approves
     if loy_note:
         flags.append(loy_note)
+    off_amt, off_note = __import__("pos.offers", fromlist=["x"]).check(data, is_return, branch, order.created_at_device, offer_base, order.pk)
+    if off_note:
+        flags.append(off_note)
     if renumber and not is_return:
-        manual = max(Decimal(0), manual - loy_amt)
+        manual = max(Decimal(0), manual - loy_amt - off_amt)
         note = check_discount(device, data, L.q2(manual), gross, order.pk)
         if note:
             flags.append(note)
@@ -558,12 +565,16 @@ def disc_token(device, user, amount=None):
                           "n": __import__("secrets").token_hex(6)}, salt=DISC_SALT)
 
 
-def _promo_max(item, qty, price, day):
-    """The largest discount the active offers give this line (the till computes the same) — the rest is a manual discount."""
+def _promo_max(item, qty, price, day, when=None, branch=None):
+    """The largest discount the active offers give this line (the till computes the same) — the rest is a manual discount.
+    1.28: `when` (the till's local time) and `branch` decide the offers by branch / weekday / hour."""
+    from . import offers
     from .models import Promotion
 
     best = Decimal(0)
     for p in Promotion.objects.filter(item=item, active=True, start__lte=day, end__gte=day):
+        if when is not None and not offers.when_ok(p, when, branch):
+            continue
         v, mn, fr, d = p.value, p.min_qty, p.free_qty, Decimal(0)
         if p.kind == "percent" and qty >= mn:
             d = qty * price * v / 100

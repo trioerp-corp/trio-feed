@@ -176,10 +176,16 @@ def shortages():
              if i.qty_on_hand <= i.reorder_level and not (i.variant_of_id is None and isinstance((i.extra or {}).get("grid"), dict))]
     skip = never_stocked([i.pk for i in items])
     items = [i for i in items if i.pk not in skip]
+    from django.db.models import Sum
+
+    since = dt.date.today() - dt.timedelta(days=30)  # 1.28: a fast seller is ordered for two weeks of its sales
+    sold = {r["item_id"]: r["q"] or Z for r in StockMoveLine.objects.filter(item_id__in=[i.pk for i in items], move__state="posted", move__kind="issue",
+                                                                               move__date__gte=since).values("item_id").annotate(q=Sum("qty"))}
     rows = []
     for i in items:
-        need = max(i.reorder_level * 2 - max(i.qty_on_hand, Z), i.reorder_level)
-        rows.append(dict(item=i, need=need, why=f"الرصيد {fq(i.qty_on_hand)} — الحد {fq(i.reorder_level)}"))
+        have, s30 = max(i.qty_on_hand, Z), sold.get(i.pk, Z)
+        need = max(i.reorder_level * 2 - have, i.reorder_level, Decimal(math.ceil(s30 / 30 * 14 - have)))
+        rows.append(dict(item=i, need=need, why=f"الرصيد {fq(i.qty_on_hand)} — الحد {fq(i.reorder_level)}" + (f" — مبيعات 30 يومًا {fq(s30)}" if s30 else "")))
     return rows
 
 
