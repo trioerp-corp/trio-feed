@@ -7,6 +7,7 @@ from pathlib import Path
 d = Path(sys.argv[1])
 rows = lambda n: list(csv.DictReader(io.StringIO((d / n).read_text(encoding="utf-8-sig"))))  # noqa: E731
 it = rows("Item.csv")
+sys.stdout.reconfigure(encoding="utf-8")
 print(it)
 assert it[0]["Description"] == "مياه 1.5 لتر" and it[0]["Price"].startswith("8.5") and it[0]["Quantity"] == "120", it[0]
 assert it[1]["Description"] == 'صودا "كبيرة", باردة' and it[1]["Picture"] == "" and it[1]["Quantity"] == "-3", it[1]
