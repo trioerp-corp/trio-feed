@@ -2194,7 +2194,9 @@ async function adminRoutes(req, env, url) {
   if (!env.KEY || !env.BREVO_KEY || !adminEmail(env)) return page("لوحة Trio", "اللوحة محتاجة KEY و BREVO_KEY في الـ Worker الأول.");
   const sid = await session(req, env);
   if (path === "/admin/login" && req.method === "POST") {
-    if ((await bump(env, "al:" + new Date().toISOString().slice(0, 13), 3600)) > 8) return loginPage("", "", "طلبات كثيرة — انتظر ساعة");
+    // 1.28.1: limited per address (5 an hour) — one stranger can no longer lock the owner out of his own login for an hour
+    const hr = new Date().toISOString().slice(0, 13), ip = req.headers.get("CF-Connecting-IP") || "x";
+    if ((await bump(env, "al:" + ip + ":" + hr, 3600)) > 5 || (await bump(env, "al:" + hr, 3600)) > 40) return loginPage("", "", "طلبات كثيرة — انتظر ساعة");
     const code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, "0");
     await env.ACC.put("aotp", JSON.stringify({ h: await sha(code + env.KEY), n: 0 }), { expirationTtl: 600 });
     try { await mail(env, [adminEmail(env)], "كود دخول لوحة Trio: " + code, `كود الدخول من الموبايل: ${code}\nصالح 10 دقائق. إن لم تطلبه أنت فتجاهل الرسالة.`, "Trio"); }
