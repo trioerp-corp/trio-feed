@@ -317,8 +317,10 @@ def edit(request, kind, pk):
     k = _kind(request, kind)
     obj = get_object_or_404(_qs(k), pk=pk)
     back = request.GET.get("next") or (reverse(k["list_url"]) if k.get("list_url") else reverse("data_list", args=[kind]))
-    if not back.startswith("/") or back.startswith("//"):
-        back = "/"
+    from django.utils.http import url_has_allowed_host_and_scheme
+
+    if not back.startswith("/") or not url_has_allowed_host_and_scheme(back, {request.get_host()}) or "\\" in back:
+        back = "/"  # 1.28.1: «/\\evil.com» is another site to a browser
     if request.method == "POST" and request.POST.get("op") == "delete":
         try:
             _, msg = remove(obj, k.get("guard"))

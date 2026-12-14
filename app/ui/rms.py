@@ -30,6 +30,7 @@ from . import imports as IM
 TABLES = ("item", "department", "category", "supplier", "customer", "alias")
 TOOL = Path(__file__).with_name("rms_tool.ps1.txt")
 WORK = Path(settings.BASE_DIR) / "data" / "rms-import"
+MAX_TOTAL = 100 * 1024 * 1024
 TOOL_TEXT = {
     "ar": ("لم يُعثر على قاعدة بيانات RMS على هذا الجهاز.`nشغّل الأداة على جهاز RMS الرئيسي (الذي عليه SQL Server) بمستخدم ويندوز يفتح RMS.",
            "تم التصدير ✔`n`n", "`n`nارفع هذا الملف في Trio من صفحة «الاستيراد من RMS»:`n"),
@@ -42,7 +43,9 @@ TOOL_TEXT = {
 
 def _can(request):
     u = request.user
-    if not (u.is_superuser or (u.has_perm("inventory.add_item") and u.has_perm("ledger.add_partner"))):
+    # 1.28.1: the move posts opening stock and opening balances — the item / partner rights alone are not enough
+    if not (u.is_superuser or all(u.has_perm(p) for p in ("inventory.add_item", "ledger.add_partner", "inventory.add_stockmove",
+                                                          "ledger.add_journalentry"))):
         raise PermissionDenied
 
 
@@ -74,19 +77,38 @@ def read_tables(files):
     """{table: [row dict with lower-case keys]} from the uploaded zip or CSV files."""
     out = {}
 
+    budget = [MAX_TOTAL]
+
+    def stem_of(name):
+        return re.sub(r"\.csv$", "", Path(name).name.lower())
+
     def take(name, raw):
-        stem = re.sub(r"\.csv$", "", Path(name).name.lower())
-        if stem in TABLES:
-            out[stem] = _csv(raw)
+        if stem_of(name) in TABLES:
+            out[stem_of(name)] = _csv(raw)
 
     for f in files:
-        data = f.read()
+        if getattr(f, "size", 0) and f.size > MAX_TOTAL:
+            raise ValidationError("الملف أكبر من المسموح (100 ميجا)")
+        data = f.read(MAX_TOTAL + 1)
+        if len(data) > MAX_TOTAL:
+            raise ValidationError("الملف أكبر من المسموح (100 ميجا)")
         if f.name.lower().endswith(".zip"):
             try:
                 with zipfile.ZipFile(io.BytesIO(data)) as z:
-                    for n in z.namelist():
-                        if n.lower().endswith(".csv") and z.getinfo(n).file_size < 200_000_000:
-                            take(n, z.read(n))
+                    infos = z.infolist()
+                    if len(infos) > 50:
+                        raise ValidationError("الملف المضغوط فيه ملفات كثيرة — ارفع ملف أداة التصدير كما هو")
+                    for i in infos:  # 1.28.1: only the wanted tables, within one total size — never a «zip bomb»
+                        if not i.filename.lower().endswith(".csv") or stem_of(i.filename) not in TABLES:
+                            continue
+                        budget[0] -= i.file_size
+                        if budget[0] < 0:
+                            raise ValidationError("بيانات RMS أكبر من المسموح (100 ميجا) — تواصل مع الدعم")
+                        with z.open(i) as fh:
+                            raw = fh.read(i.file_size + 1)
+                        if len(raw) > i.file_size:
+                            raise ValidationError("ملف مضغوط تالف — شغّل أداة التصدير مرة أخرى")
+                        take(i.filename, raw)
             except zipfile.BadZipFile:
                 raise ValidationError("ملف مضغوط تالف — شغّل أداة التصدير مرة أخرى")
         elif f.name.lower().endswith(".csv"):
@@ -207,8 +229,14 @@ def page(request):
         date = dt.date.fromisoformat(request.POST.get("date") or ctx["date"])
         res = _run((items, custs, sups), False, date)
         WORK.mkdir(parents=True, exist_ok=True)
-        for old in WORK.glob("*.json"):  # one pending import at a time
-            old.unlink(missing_ok=True)
+        prev = (request.session.get("rms_import") or {}).get("tok", "")
+        if re.fullmatch(r"[0-9a-f]{16}", prev):  # this user's own earlier preview only (1.28.1)
+            (WORK / f"{prev}.json").unlink(missing_ok=True)
+        import time as _time
+
+        for old in WORK.glob("*.json"):  # previews left for more than a day
+            if _time.time() - old.stat().st_mtime > 86400:
+                old.unlink(missing_ok=True)
         tok = secrets.token_hex(8)
         (WORK / f"{tok}.json").write_text(_dump((items, custs, sups)), encoding="utf-8")
         request.session["rms_import"] = dict(tok=tok, date=date.isoformat())

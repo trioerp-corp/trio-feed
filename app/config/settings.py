@@ -9,7 +9,7 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-DEBUG = os.environ.get("GG_DEBUG", "1") == "1"
+DEBUG = os.environ.get("GG_DEBUG", "0") == "1"  # 1.28.1: off unless asked (a copy started by hand is on the shop network)
 SECRET_KEY = os.environ.get("GG_SECRET_KEY", "")
 if not SECRET_KEY:
     # the launcher always passes GG_SECRET_KEY; started by hand without it, keep a random key in data/ (never a fixed one)

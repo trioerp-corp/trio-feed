@@ -145,7 +145,7 @@ def api_cashier(request):
         TH.fail(name, f"dev{dev.pk}")
         return JsonResponse({"ok": False, "error": "اسم الكاشير أو كلمة السر غير صحيحة"}, status=403)
     TH.clear(name)
-    from .voids import is_owner
+    from .voids import approves_on, is_owner  # noqa: F401
 
     out = {"ok": True, "name": u.first_name or u.username, "role": P.till_role(u)}
     try:  # the cash the books hold for this branch's drawer (the till offers to book an opening float above it as the owner's deposit)
@@ -157,8 +157,8 @@ def api_cashier(request):
             out["book"] = str(T.cashbox_balance(dev.branch.cashbox))
     except Exception:  # noqa: BLE001 — never blocks opening the shift
         pass
-    if is_owner(u):  # the owner / manager on the till may always discount: his shift carries his signed approval
-        out["boss"] = P.disc_token(dev, u)
+    if approves_on(u, dev):  # the owner / manager on the till may always discount: his shift carries his signed approval
+        out["boss"] = P.disc_token(dev, u, shift=str(body.get("shift_uid") or "")[:60])
     return JsonResponse(out)
 
 
@@ -207,7 +207,7 @@ def api_disc_ok(request):
 
     from core import throttle as TH
 
-    from .voids import is_owner
+    from .voids import approves_on, is_owner  # noqa: F401
 
     b = _tables_json(request)
     try:
@@ -220,7 +220,7 @@ def api_disc_ok(request):
     if TH.blocked(name, f"dev{dev.pk}"):
         return JsonResponse({"error": TH.MSG}, status=403)
     u = authenticate(username=name, password=str(b.get("password") or ""))
-    if not (u and u.is_active and is_owner(u)):
+    if not (u and u.is_active and approves_on(u, dev)):
         TH.fail(name, f"dev{dev.pk}")
         return JsonResponse({"error": "اسم المستخدم أو كلمة السر غير صحيحة، أو ليس له صلاحية اعتماد الخصم"}, status=403)
     TH.clear(name)
@@ -232,7 +232,7 @@ def api_order_find(request):
     dev, err = _device(request)
     if err:
         return err
-    return JsonResponse({"orders": P.find_orders(request.GET.get("q", ""))})
+    return JsonResponse({"orders": P.find_orders(request.GET.get("q", ""), branch=dev.branch)})
 
 
 @csrf_exempt
@@ -248,7 +248,7 @@ def api_return_ok(request):
 
     from core import throttle as TH
 
-    from .voids import is_owner
+    from .voids import approves_on, is_owner  # noqa: F401
 
     b = _tables_json(request)
     reason = str(b.get("reason") or "").strip()[:200]
@@ -267,7 +267,7 @@ def api_return_ok(request):
     if TH.blocked(name, f"dev{dev.pk}"):
         return JsonResponse({"error": TH.MSG}, status=403)
     u = authenticate(username=name, password=str(b.get("password") or ""))
-    if not (u and u.is_active and is_owner(u)):
+    if not (u and u.is_active and approves_on(u, dev)):
         TH.fail(name, f"dev{dev.pk}")
         return JsonResponse({"error": "اسم المستخدم أو كلمة السر غير صحيحة، أو ليس له صلاحية اعتماد المرتجع"}, status=403)
     TH.clear(name)
@@ -384,9 +384,9 @@ def api_tables(request, tid=None, tab=None, op=None):
             if not ok and b.get("owner"):  # the owner / manager types his password on the till
                 from core import throttle as TH
 
-                from .voids import is_owner
+                from .voids import approves_on, is_owner  # noqa: F401
 
-                u, stop = TH.owner_login(b.get("owner"), b.get("password"), f"dev{dev.pk}", is_owner)
+                u, stop = TH.owner_login(b.get("owner"), b.get("password"), f"dev{dev.pk}", lambda x: approves_on(x, dev))
                 if stop:
                     return JsonResponse({"error": TH.MSG}, status=403)
                 ok = bool(u)

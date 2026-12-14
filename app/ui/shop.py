@@ -1029,7 +1029,8 @@ def shop_settings(request):
             from pos.services import set_till_cfg
 
             try:
-                set_till_cfg(request.POST.get("disc_max", "0"), policy=request.POST.get("policy") if "policy" in request.POST else None)
+                set_till_cfg(request.POST.get("disc_max", "0"), policy=request.POST.get("policy") if "policy" in request.POST else None,
+                             ret_any=request.POST.get("ret_any") == "1" if "ret_any_shown" in request.POST else None)
                 s = CompanySettings.get()
                 pre = request.POST.get("scale_preset", "")
                 if pre in SCALE_PRESETS:
@@ -1209,7 +1210,7 @@ def shop_settings(request):
                                                           users=U.objects.filter(is_superuser=False).order_by("username"),
                                                           s=CompanySettings.get(), br=Branch.objects.first(), bkey=_bkey(request),
                                                           printers=__import__("pos.kitchen", fromlist=["x"]).printers(),
-                                                          insta=__import__("pos.instapay", fromlist=["x"]).cfg(), till=__import__("pos.services", fromlist=["x"]).till_cfg(), policy=__import__("pos.services", fromlist=["x"]).receipt_policy(), plus=__import__("pos.plus", fromlist=["x"]).cfg(), scale_presets=[
+                                                          insta=__import__("pos.instapay", fromlist=["x"]).cfg(), till=__import__("pos.services", fromlist=["x"]).till_cfg(), policy=__import__("pos.services", fromlist=["x"]).receipt_policy(), ret_any=__import__("pos.services", fromlist=["x"]).ret_any_branch(), branches_n=__import__("pos.models", fromlist=["x"]).Branch.objects.filter(active=True).count(), plus=__import__("pos.plus", fromlist=["x"]).cfg(), scale_presets=[
                                                               (k, v[0]) for k, v in SCALE_PRESETS.items()], scale_now=_scale_now(), off=__import__("core.activities", fromlist=["x"]).unused(),
                                                           **_alerts_ctx(), **_user_roles()))
 

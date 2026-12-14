@@ -82,6 +82,16 @@ class Item(models.Model):
         verbose_name_plural = "الأصناف"
         ordering = ["code"]
 
+    def save(self, *args, **kwargs):
+        # 1.28.1: keep the price before a change for 3 days — a till that sold offline at the old price is not "under the price"
+        if self.pk and self.sale_price is not None:
+            old = Item.objects.filter(pk=self.pk).values_list("sale_price", flat=True).first()
+            if old is not None and old != self.sale_price:
+                import datetime as _dt
+
+                self.extra = {**(self.extra or {}), "pp": [str(old), _dt.datetime.now(_dt.timezone.utc).isoformat()]}
+        super().save(*args, **kwargs)
+
     def __str__(self):
         return f"{self.code} - {self.name}"
 

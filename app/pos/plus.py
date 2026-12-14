@@ -462,6 +462,16 @@ def loy_earn(order, data):
                 data["loy"] = {"ph": olo["ph"], "n": olo.get("n", ""), "use": 0, "amt": "0", "ok": False, "earn": -min(n, int(olo.get("earn") or 0))}
         return
     n = int((order.total / c["per"]).to_integral_value(ROUND_FLOOR)) if order.total > 0 else 0
+    if order.is_return and (data.get("ret_of") or data.get("exch_of")):  # 1.28.1: the points leave the phone that earned them
+        from .models import Order
+
+        orig = Order.objects.filter(uid=str(data.get("ret_of") or data.get("exch_of") or "")).only("raw").first()
+        olo = (orig.raw or {}).get("loy") if orig else None
+        if isinstance(olo, dict) and olo.get("ph"):
+            lo["ph"], lo["n"] = olo["ph"], olo.get("n", lo.get("n", ""))
+            n = min(n, int(olo.get("earn") or 0))
+        else:
+            n = 0  # the invoice earned no points: a phone typed on its return takes none from anyone
     lo["earn"] = -n if order.is_return else n
 
 

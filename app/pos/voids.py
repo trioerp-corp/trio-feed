@@ -32,6 +32,16 @@ def is_owner(user):
     return can(user, "approve")
 
 
+def approves_on(user, device):
+    """1.28.1: may approve on this till — a branch manager only on his own branch's tills."""
+    if not is_owner(user):
+        return False
+    from .branches import home_branch
+
+    hb = home_branch(user)
+    return hb is None or device is None or hb.pk == device.branch_id
+
+
 def is_head(user):
     """The whole shop's owner pages (setup, payroll, taxes, prices / offers, master data): the owner or a head-office user who may
     approve — never a user tied to one branch (a branch manager approves his branch's voids, but does not run the business)."""

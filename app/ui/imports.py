@@ -556,6 +556,21 @@ cust_now, run_customers = _partners("customer", "1203010101", "عميل", True)
 sup_now, run_suppliers = _partners("supplier", "2301020101", "مورد", False)
 emp_now, run_employees = _partners("employee", "1203030115", "موظف", True)
 
+def posting_errors(user, rows):
+    """1.28.1: an import that posts opening stock needs the stock right, and one that posts opening balances the ledger's —
+    the item / partner rights alone (a storekeeper's) do not move the books."""
+    out = []
+    stock = user.is_superuser or user.has_perm("inventory.add_stockmove")
+    books = user.is_superuser or user.has_perm("ledger.add_journalentry")
+    for i, r in enumerate(rows):
+        n = r.get("rown", i + 2)
+        if not stock and r.get("qty") not in (None, "", 0, "0"):
+            out.append((n, "رصيد البضاعة أول المدة يحتاج صلاحية حركات المخزن — اترك عمود الكمية فارغًا"))
+        if not books and r.get("balance") not in (None, "", 0, "0"):
+            out.append((n, "الرصيد الافتتاحي يحتاج صلاحية القيود — اترك عمود الرصيد فارغًا"))
+    return out
+
+
 KINDS = {
     "items": dict(title="الأصناف والأسعار", icon="📦", back="shop_items", perm="inventory.add_item", run=run_items, rows=items_rows, opening=True,
                   desc="كل صنف في سطر. الكود اختياري — وإن تركته فارغًا يرمّزه البرنامج تلقائيًا. ويُنشأ التصنيف الجديد تلقائيًا. "
@@ -772,6 +787,7 @@ def upload(request, kind):
             return redirect("import_upload", kind=kind)
         opts = dict(date=dt.date.fromisoformat(request.POST.get("date") or ctx["date"]), warehouse=request.POST.get("warehouse", ""))
         errs, summary = spec["run"](rows, False, opts)
+        errs = errs + posting_errors(request.user, rows)
         clean = [{k: (v.isoformat() if isinstance(v, (dt.date, dt.datetime)) else (str(v) if isinstance(v, Decimal) else v)) for k, v in r.items()} for r in rows]
         request.session[key] = dict(rows=clean, date=opts["date"].isoformat(), warehouse=opts["warehouse"])
         bad = {r for r, _ in errs}
@@ -788,6 +804,7 @@ def upload(request, kind):
         try:
             with transaction.atomic():
                 errs, summary = spec["run"](rows, True, opts)
+                errs = errs + posting_errors(request.user, rows)
                 if errs:
                     raise ValidationError(f"سطر {errs[0][0]}: {errs[0][1]}")
         except ValidationError as e:

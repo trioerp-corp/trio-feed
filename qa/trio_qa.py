@@ -682,8 +682,7 @@ class Run:
             t = time.time()
         p.wait_for_timeout(800)
         for _ in range(3):
-            if p.is_visible("#lowModal"):
-                self.I.add("ux-popup", "الكاشير", "نافذة «أصناف وصلت لحد الطلب» تظهر بعد البيع وتوقف الكاشير حتى يضغط «تمام»", self.n, None, "low")
+            if p.is_visible("#lowModal"):  # 1.28: a corner note that does not stop the cashier — hidden so it covers nothing
                 p.click("#lowOk")
             p.wait_for_timeout(200)
         if time.time() - t > 4:
@@ -912,6 +911,77 @@ class Run:
                 self.I.add("purchase-pay", "فاتورة مشتريات", f"«من صاحب المحل»: لم يُسجَّل للمالك {total:.2f} ({own})", self.n, None, "high")
         self.bought = dict(items=want, move=mv[0][0], supplier=self.q1("SELECT partner_id FROM inventory_stockmove WHERE id=?", mv[0][0]))
         self.steps.append(f"purchase: {len(want)} lines, {total:.2f}, {pay}")
+
+    def offers_kits(self):
+        """1.28: a kit (two stock items sold as one) and a coupon typed at the till — checked in the program's data."""
+        p = self.page
+        parts = [r for r in self.stock_items(12) if self.qty(r[0]) >= 2][:2]
+        if len(parts) < 2:
+            self.steps.append("kits: fewer than two stock items in stock — skipped")
+            return
+        name = f"تجميعة QA {self.n}-{self.rnd.randint(100, 999)}"
+        self.goto(p, "/ui/shop/kits/", "التجميعات")
+        p.fill("input[name=name]", name)
+        p.fill("input[name=price]", "150")
+        for i, (_, code, _) in enumerate(parts):
+            p.locator("input[name=part]").nth(i).fill(code)
+            p.locator("input[name=qty]").nth(i).fill("1")
+        p.locator("form.card button", has_text="حفظ").first.click()
+        p.wait_for_load_state()
+        kid = self.q1("SELECT id FROM inventory_item WHERE name=? AND item_type='recipe'", name)
+        if not kid:
+            self.I.add("kit", "التجميعات", f"لم تُحفظ التجميعة: {' | '.join(self.errors_on(p))}", self.n, p, "high")
+            return
+        code = f"QA{self.n}{self.rnd.randint(10, 99)}"
+        self.goto(p, "/ui/shop/promos/", "العروض")
+        f = p.locator("form", has=p.locator("input[name=what][value=inv]")).first
+        f.locator("input[name=name]").fill("كوبون QA")
+        f.locator("input[name=code]").fill(code)
+        f.locator("input[name=value]").fill("10")
+        f.locator("button", has_text="إضافة").click()
+        p.wait_for_load_state()
+        oid = self.q1("SELECT id FROM pos_invoiceoffer WHERE code=?", code)
+        if not oid:
+            self.I.add("coupon", "العروض", f"لم يُحفظ الكوبون: {' | '.join(self.errors_on(p))}", self.n, p, "high")
+            return
+        before = {iid: self.qty(iid) for iid, _, _ in parts}
+        self.goto(p, "/pos/", "الكاشير")
+        p.wait_for_timeout(2500)
+        if p.is_visible("#tview") and p.is_visible("#takeaway"):
+            p.click("#takeaway")
+        self.open_shift()
+        p.fill("#scan", self.q1("SELECT code FROM inventory_item WHERE id=?", kid))
+        p.press("#scan", "Enter")
+        p.wait_for_timeout(500)
+        for _ in range(3):
+            if p.is_visible("#dlgModal"):
+                p.click("#dlgOk")
+                p.wait_for_timeout(200)
+        if p.inner_text("#tot").strip() in ("0.00", "0"):
+            self.I.add("kit", "الكاشير", "التجميعة لم تُضف للفاتورة بالكود", self.n, p, "high")
+            return
+        if not p.is_visible("#cpnB"):
+            self.I.add("coupon", "الكاشير", "زر «🎟 كوبون» لا يظهر رغم وجود كوبون", self.n, p, "high")
+            return
+        p.once("dialog", lambda d: d.accept(code.lower()))
+        p.click("#cpnB")
+        p.wait_for_timeout(600)
+        if "🎟" not in p.inner_text("#discRow"):
+            self.I.add("coupon", "الكاشير", "الكوبون لم يظهر خصمه على الفاتورة", self.n, p, "high")
+        with contextlib.suppress(Exception):
+            p.click("#payKinds button[data-k=cash]", timeout=2000)
+        p.click("#pay")
+        p.wait_for_timeout(9000)
+        got = self.q("SELECT json_extract(raw, '$.off.ok'), flags FROM pos_order WHERE json_extract(raw, '$.off.id')=?", oid)
+        if not got:
+            self.I.add("coupon", "الكاشير", "فاتورة الكوبون لم تصل إلى البرنامج", self.n, p, "high")
+        elif got[0][0] != 1 or "خصم يدوي" in (got[0][1] or "") and "بموافقة" not in (got[0][1] or ""):
+            self.I.add("coupon", "الكاشير", f"البرنامج لم يقبل الكوبون عند المزامنة: {got[0][1]}", self.n, None, "high")
+        for iid, code_, nm in parts:
+            if abs(self.qty(iid) - (before[iid] - 1)) > 0.001:
+                self.I.add("kit", "المخزن", f"بيع التجميعة لم يخصم «{nm}» من المخزن ({before[iid]} → {self.qty(iid)})", self.n, None, "high")
+        self.steps.append(f"kits+coupon: kit {name} sold with coupon {code}")
+        self.close_shift()
 
     def stocktake(self):
         p, r = self.page, self.rnd
@@ -1194,6 +1264,8 @@ class Run:
             if self.act[1] == "clinic":
                 self.step("العيادة: استقبال وكشف وحساب", self.clinic)
             self.step("فاتورة مشتريات", self.purchase)  # after the sales: the drawer has cash to pay a supplier
+            if self.act[1] in ("retail", "market"):
+                self.step("التجميعات وكوبون الخصم", self.offers_kits)
             self.step("الجرد والتسوية", self.stocktake)
             self.step("مرتجع مشتريات / هالك", self.returns)
             self.step("التقارير (تقفيل اليوم، الأرباح، قيمة المخزون)", self.reports)

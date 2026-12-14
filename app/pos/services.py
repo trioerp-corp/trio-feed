@@ -236,6 +236,15 @@ def _lowest_price(item):
     from inventory.models import ItemUnit
 
     low = item.sale_price
+    pp = (item.extra or {}).get("pp")
+    if isinstance(pp, list) and len(pp) == 2:  # 1.28.1 the price before a change in the last 3 days (offline tills)
+        try:
+            import datetime as _dt
+
+            if _dt.datetime.now(_dt.timezone.utc) - _dt.datetime.fromisoformat(pp[1]) < _dt.timedelta(seconds=RET_AGE):
+                low = min(low, Decimal(pp[0]))
+        except (ValueError, TypeError, ArithmeticError):
+            pass
     for u in ItemUnit.objects.filter(item=item, sale_price__isnull=False):
         if u.factor and u.factor > 0:
             low = min(low, u.sale_price / u.factor)
@@ -368,6 +377,9 @@ def ingest_order(device, data, renumber=False):
         if renumber and not is_return and item.sale_price and price < _lowest_price(item) - Decimal("0.005") \
                 and not price >= swap.get(item.variant_of_id or item.pk, price + 1) - Decimal("0.005"):  # a swap at the price paid is not under
             under.append(f"«{item.name}» بيع بـ {L.q2(price)} والسعر {L.q2(_lowest_price(item))}")
+            gap = (_lowest_price(item) - price) * qty  # 1.28.1: a lower price typed at the till is a discount too (cap / approval)
+            manual += gap
+            gross += gap
         gross += qty * price
         pm = _promo_max(item, qty, price, day, when, branch) if renumber and not is_return and disc > 0 else Decimal(0)
         if renumber and not is_return and disc > 0:  # 1.25: what the offers do not explain is a manual discount
@@ -400,7 +412,7 @@ def ingest_order(device, data, renumber=False):
                 uc = unit_cost(ing) or None
             StockMoveLine.objects.create(move=move, item=ing, qty=iq, dim1=branch.cost_center, account=cogs, unit_cost=uc)
     if renumber and is_return and data.get("ret_of"):
-        check_ret_of(data, order.pk)
+        check_ret_of(data, order.pk, device)
     from . import plus
 
     sp = plus.take_sp(data)  # 1.26 «البائع» (a return follows its original invoice)
@@ -419,6 +431,9 @@ def ingest_order(device, data, renumber=False):
         note = check_discount(device, data, L.q2(manual), gross, order.pk)
         if note:
             flags.append(note)
+        tab_note = _tab_check(uid, gross)
+        if tab_note:
+            flags.append(tab_note)
     from treasury.models import DayClose
 
     if DayClose.objects.filter(date__gte=order.created_at_device.date()).exists():
@@ -540,7 +555,13 @@ def receipt_policy(s=None):
     return p
 
 
-def set_till_cfg(disc_max, policy=None):
+def ret_any_branch(s=None):
+    """1.28.1: may a branch find / take back another branch's invoice? (off by default — on for chains that allow it)"""
+    s = s or CompanySettings.get()
+    return bool(((s.menu_cfg or {}).get("till") or {}).get("ret_any"))
+
+
+def set_till_cfg(disc_max, policy=None, ret_any=None):
     s = CompanySettings.get()
     try:
         mx = Decimal(str(disc_max).replace(",", ".").strip() or "0")
@@ -552,17 +573,19 @@ def set_till_cfg(disc_max, policy=None):
     m["till"] = {**dict(m.get("till") or {}), "disc_max": str(L.q2(mx))}
     if policy is not None:
         m["till"]["policy"] = " ".join(str(policy).split())[:300]
+    if ret_any is not None:
+        m["till"]["ret_any"] = bool(ret_any)
     s.menu_cfg = m
     s.save(update_fields=["menu_cfg"])
 
 
-def disc_token(device, user, amount=None):
+def disc_token(device, user, amount=None, shift=""):
     """The owner's / manager's approval of a discount: for one amount (typed on the till), or — amount None — for every
     discount of the shift he opens himself (he may always discount)."""
     from django.core import signing
 
     return signing.dumps({"d": device.pk, "u": user.username, "a": None if amount is None else str(L.q2(Decimal(str(amount)))),
-                          "n": __import__("secrets").token_hex(6)}, salt=DISC_SALT)
+                          "n": __import__("secrets").token_hex(6), **({"s": str(shift)[:60]} if amount is None and shift else {})}, salt=DISC_SALT)
 
 
 def _promo_max(item, qty, price, day, when=None, branch=None):
@@ -593,6 +616,29 @@ def _promo_max(item, qty, price, day, when=None, branch=None):
     return L.q2(best) + Decimal("0.01") if best > 0 else Decimal(0)  # a piastre of rounding on an offer line
 
 
+def _tab_check(uid, gross):
+    """1.28.1: a table bill closed (or split) by sale `uid` — the sale must carry the bill's items, not fewer."""
+    import datetime as _d
+
+    from django.db.models import Q
+    from django.utils import timezone as _tz
+
+    from .models import TableTab
+
+    recent = _tz.now() - _d.timedelta(days=4)
+    for tab in TableTab.objects.filter(Q(order_uid=uid) | Q(state="open") | Q(closed_at__gte=recent)).select_related("table"):
+        for g in tab.log or []:
+            if g.get("part") == uid and g.get("amt"):
+                try:
+                    amt = Decimal(str(g["amt"]))
+                except ArithmeticError:
+                    continue
+                if gross < amt - Decimal("0.01"):
+                    return f"⚠ فاتورة حساب {tab.table.name} بقيمة {L.q2(gross)} أقل من الحساب المقفول {L.q2(amt)}"
+                return ""
+    return ""
+
+
 def check_discount(device, data, manual, gross, pk=None):
     """A manual discount above the owner's % needs his approval (signed token from /pos/api/disc/ok/ or the shift he opened).
     Returns the note kept on the order (the owner sees it on the sales page); raises when it has no approval."""
@@ -613,16 +659,22 @@ def check_discount(device, data, manual, gross, pk=None):
         raise ValidationError(f"{txt} أكبر من المسموح للكاشير ({mx}%) دون موافقة المالك — لم يُسجَّل")
     if t.get("d") != device.pk:
         raise ValidationError("موافقة الخصم لا تخص هذا الجهاز — لم يُسجَّل")
+    legacy = ""
     if t.get("a") is None:  # the owner's own shift-wide approval: only on the shift he opened himself
         sh = Shift.objects.filter(uid=data.get("shift_uid"), device=device).first()
         if not sh or sh.cashier != t.get("u"):
             raise ValidationError("موافقة الخصم للمالك في ورديته فقط — لم يُسجَّل")
+        # 1.28.1: the approval names the shift it was given for — a copied approval opens no other shift
+        if t.get("s") and t["s"] != sh.uid:
+            raise ValidationError("موافقة الخصم لوردية أخرى — لم يُسجَّل")
+        if not t.get("s"):
+            legacy = " (موافقة من نسخة سابقة — راجعها)"
     if t.get("a") is not None:
         if manual > Decimal(t["a"]) + Decimal("0.01"):
             raise ValidationError(f"{txt} أكبر من الخصم المعتمد ({t['a']}) — لم يُسجَّل")
         if Order.objects.filter(raw__disc__tok=tok).exclude(pk=pk).exists():
             raise ValidationError("موافقة الخصم استُخدمت من قبل — لم يُسجَّل")
-    return f"{txt} — بموافقة {t.get('u')}"
+    return f"{txt} — بموافقة {t.get('u')}{legacy}"
 
 
 def returned_qty(uid, exclude=None):
@@ -634,13 +686,15 @@ def returned_qty(uid, exclude=None):
     return out
 
 
-def find_orders(q, limit=8):
+def find_orders(q, limit=8, branch=None):
     """The till's «استبدال / مرتجع بفاتورة»: an invoice by its reference (MAIN-01-0000123), its number tail, or its receipt
     number (the big «رقم» of the last days)."""
     q = str(q or "").strip()[:40]
     if not q:
         return []
     qs = Order.objects.filter(is_return=False, cancelled=False)
+    if branch is not None and not ret_any_branch():  # 1.28.1 a till sees its own branch's invoices
+        qs = qs.filter(device__branch=branch)
     hits = list(qs.filter(uid=q)[:1])
     if not hits and q.isdigit():
         since = timezone.now() - dt.timedelta(days=60)
@@ -676,12 +730,14 @@ def _swap_prices(data):
     return out
 
 
-def check_ret_of(data, pk=None):
+def check_ret_of(data, pk=None, device=None):
     """A return / exchange made from an invoice: never more than was sold and not given back yet, never above its price."""
     uid = str(data.get("ret_of"))
-    orig = Order.objects.filter(uid=uid, is_return=False, cancelled=False).first()
+    orig = Order.objects.filter(uid=uid, is_return=False, cancelled=False).select_related("device").first()
     if not orig:
         raise ValidationError(f"الفاتورة الأصلية {uid} غير موجودة — لم يُسجَّل المرتجع")
+    if device is not None and orig.device and orig.device.branch_id != device.branch_id and not ret_any_branch():
+        raise ValidationError(f"الفاتورة {uid} من فرع آخر — المرتجع في فرعها فقط (أو فعّل الإرجاع بين الفروع) — لم يُسجَّل")
     sold = {}
     for ln in orig.lines.select_related("item"):
         a = sold.setdefault(ln.item.code, [Decimal(0), Decimal(0)])
@@ -791,7 +847,11 @@ def check_return(device, data):
     paid = sum((Decimal(str(data.get(k) or 0)) for k in ("paid_cash", "paid_card", "paid_credit", "paid_insta")), Decimal(0))
     if not tok and data.get("exch_to"):  # an exchange where no money goes back: its new invoice (synced first) pays the whole return
         sale = Order.objects.filter(device=device, is_return=False, cancelled=False, raw__exch_of=str(data.get("uid"))).first()
-        if sale and sale.total >= L.q2(paid) - Decimal("0.01"):
+        cash = L.q2(Decimal(str(data.get("paid_cash") or 0)))
+        # 1.28.1: the till's exchange gives the return's value back as cash that the new invoice takes in as cash — anything else
+        # (a return paid by card / on account, a new invoice paid by card, no original invoice) is real money going out
+        if (sale and data.get("ret_of") and cash == L.q2(paid) and sale.paid_cash >= cash - Decimal("0.01")
+                and sale.total >= L.q2(paid) - Decimal("0.01")):
             return f"استبدال بالفاتورة {sale.uid} — لم يُرد مال للعميل"
     try:
         t = signing.loads(tok, salt=RET_SALT, max_age=RET_AGE)
@@ -835,9 +895,16 @@ def ingest_cash_move(device, data):
         from .delivery import collect
 
         return collect(device, dict(data, uid=uid), shift)
+    # 1.28.1: the till books an expense only on the expense accounts its list shows, and pays only a supplier as a supplier
+    acc = money.expense_accounts().filter(pk=data.get("account_id") or 0).first() if data.get("kind") == "expense" else None
+    if data.get("kind") == "expense" and acc is None:
+        raise ValidationError("حساب المصروف غير مسموح من الكاشير")
+    partner = Partner.objects.filter(pk=data.get("partner_id") or 0).first()
+    if data.get("kind") == "supplier" and (partner is None or partner.kind != "supplier"):
+        raise ValidationError("السداد من الكاشير لمورد مسجّل فقط")
     return money.post(data["kind"], data.get("amount"), _dt(data.get("created_at")).date(), cash_account=device.branch.cashbox.account,
-                      partner=Partner.objects.filter(pk=data.get("partner_id") or 0).first(),
-                      account=Account.objects.filter(pk=data.get("account_id") or 0).first(), deduct_advance=data.get("deduct_advance") or 0,
+                      partner=partner,
+                      account=acc, deduct_advance=data.get("deduct_advance") or 0,
                       deduct_penalty=data.get("deduct_penalty") or 0, note=data.get("note", ""), uid=uid, shift=shift,
                       cost_center=device.branch.cost_center, by=shift.cashier if shift else "")
 

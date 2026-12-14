@@ -534,10 +534,10 @@ $('mUser').onchange=mRole;
 $('mCancel').onclick=()=>{$('shiftModal').style.display='none';afterShift=null};
 $('mOk').onclick=async()=>{const user=$('mUser').value,pass=$('mPass').value;if(!user)return;const cu=cat.cashiers.find(u=>u.username===user)||{};let verified=false,name=cu.name||user,role=cu.w?'waiter':'cashier',boss='';
 const fl=role==='waiter'?0:num($('mFloat').value);if(!(fl>=0)){$('mErr').textContent='اكتب النقدية الموجودة في الدرج بالأرقام (صفر إن كان فارغًا)';$('mErr').style.display='block';return}
-bookCash=null;try{const r=await api('cashier/',{method:'POST',body:JSON.stringify({username:user,password:pass})});verified=true;name=r.name;role=r.role||role;boss=r.boss||'';if(r.book!=null&&isFinite(+r.book))bookCash=+r.book}
+bookCash=null;const suid=cat.branch.code+'-'+cat.device+'-S'+Date.now();try{const r=await api('cashier/',{method:'POST',body:JSON.stringify({username:user,password:pass,shift_uid:suid})});verified=true;name=r.name;role=r.role||role;boss=r.boss||'';if(r.book!=null&&isFinite(+r.book))bookCash=+r.book}
 catch(e){if(e.status===403){$('mErr').textContent='كلمة السر غير صحيحة';$('mErr').style.display='block';return}
 if(!(await yes('جهاز البرنامج غير متاح الآن — هل تُفتح الوردية دون تأكيد كلمة السر؟ (تظهر للمدير للمراجعة)','فتح الوردية','افتح الوردية','رجوع')))return}
-shift={uid:cat.branch.code+'-'+cat.device+'-S'+Date.now(),cashier:user,cashier_name:name,verified,opened_at:new Date().toISOString(),opening_float:fmt(role==='waiter'?0:fl),cash:0,st:{cash:0,card:0,credit:0,ret:0,out:0,in:0},...(role==='waiter'?{role}:{}),...(boss?{boss}:{})};
+shift={uid:suid,cashier:user,cashier_name:name,verified,opened_at:new Date().toISOString(),opening_float:fmt(role==='waiter'?0:fl),cash:0,st:{cash:0,card:0,credit:0,ret:0,out:0,in:0},...(role==='waiter'?{role}:{}),...(boss?{boss}:{})};
 if(role==='waiter'){$('shiftModal').style.display='none';save();if(tOn()){tView=true;showView();loadTables()}if(afterShift){afterShift=null}return}  // a waiter: no drawer, no shift on the server
 const sh=shift;$('shiftModal').style.display='none';save();
 // the drawer holds more than the books know (the first float, or cash the owner put in): book the difference as the owner's deposit
