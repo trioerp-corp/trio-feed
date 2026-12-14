@@ -1838,6 +1838,39 @@ async function trialAct(env, f) {
   await d.prepare("UPDATE trials SET extra = ? WHERE m = ?").bind(x, r.m).run();
   return x ? `${r.name || r.m}: صارت تجربته ${TRIAL_DAYS + x} يومًا ✔ — تصله خلال ساعة` : `${r.name || r.m}: أُلغيت الأيام الإضافية`;
 }
+// ---------------------------------------------------------------- 1.29 self-check reports from the shops
+const HCHK = { files: "ملفات البرنامج", db: "قاعدة البيانات", migrations: "تحديثات قاعدة البيانات", ledger: "توازن القيود", stock: "أرصدة المخزن",
+  backup: "النسخ الاحتياطي", disk: "مساحة الجهاز", errors: "أخطاء التشغيل", selfcheck: "الفحص نفسه" };
+async function healthPut(req, env) {
+  let d = {};
+  try { d = await req.json(); } catch (e) { return new Response("bad", { status: 400 }); }
+  if (!MACHINE.test(d.m || "") || !Array.isArray(d.items)) return new Response("bad", { status: 400 });
+  if ((await bump(env, "rl:h:" + d.m + ":" + today(), 90000)) > 30) return new Response("later", { status: 429 });
+  const cut = (x, n) => String(x || "").slice(0, n);
+  const items = d.items.slice(0, 20).map((i) => ({ c: cut(i.c, 20), s: ["fixed", "warn", "error"].includes(i.s) ? i.s : "warn", m: cut(i.m, 200), n: Math.max(0, Math.min(1e6, parseInt(i.n, 10) || 0)) }));
+  const rec = { v: cut(d.v, 20), b: cut(d.b, 12), at: cut(d.at, 32), rcv: new Date().toISOString(), items };
+  if (items.length) await env.ACC.put("h:" + d.m, JSON.stringify(rec)); else await env.ACC.delete("h:" + d.m);
+  return new Response("ok");
+}
+async function healthAll(env) { try { return await all(env, "h:"); } catch (e) { return {}; } }
+function healthGroups(hs) {
+  // the same check failing on the same version at several shops = a fault of that version (fix it and publish)
+  const g = {};
+  for (const [m, h] of Object.entries(hs)) for (const i of h.items || []) if (i.s !== "fixed") { const k = h.v + "|" + i.c; (g[k] = g[k] || { v: h.v, c: i.c, ms: [], msg: i.m }).ms.push(m); }
+  return Object.values(g).sort((a, b) => b.ms.length - a.ms.length);
+}
+async function healthPage(env, st) {
+  const hs = await healthAll(env), clients = (st && st.clients) || {}, pres = await presenceAll(env);
+  const nm = (m) => esc((clients[m] && clients[m].Name) || (pres[m] && pres[m].n) || m);
+  const groups = healthGroups(hs);
+  const badge = { error: '<span class="tag red">يحتاج إصلاح</span>', warn: '<span class="tag warn">تنبيه</span>', fixed: '<span class="tag">أُصلح تلقائيًا</span>' };
+  const shops = Object.entries(hs).sort((a, b) => (a[1].rcv < b[1].rcv ? 1 : -1));
+  return apage("الفحص الذاتي", `<h1>🩺 الفحص الذاتي عند العملاء</h1>
+<p class="muted">كل نسخة تفحص نفسها يوميًا وبعد كل تحديث، وتصلح ما يمكن تلقائيًا، وترسل هنا ما تبقى (بدون أي بيانات للعميل).</p>
+${groups.length ? `<div class="card"><h2>مشاكل مكررة حسب الإصدار</h2><div class="list">${groups.map((x) => `<div style="padding:8px 0;border-bottom:1px solid #eee"><b>${esc(HCHK[x.c] || x.c)}</b> — الإصدار <span dir="ltr">${esc(x.v)}</span> — ${x.ms.length} ${x.ms.length > 1 ? "عملاء" : "عميل"}${x.ms.length > 1 ? ' <span class="tag red">غالبًا عيب في الإصدار</span>' : ""}<br><small dir="ltr">${esc(x.msg)}</small><br><small>${x.ms.slice(0, 8).map(nm).join("، ")}</small></div>`).join("")}</div></div>` : '<div class="card"><p class="muted">✔ لا توجد مشاكل مفتوحة عند العملاء.</p></div>'}
+${shops.length ? `<div class="card"><h2>آخر التقارير</h2><div class="list">${shops.map(([m, h]) => `<a href="/admin/c/${m}"><span style="flex:1"><b>${nm(m)}</b> <small dir="ltr">${esc(h.v)}</small><br>${(h.items || []).map((i) => `${badge[i.s] || ""} ${esc(HCHK[i.c] || i.c)}${i.n ? ` (${i.n})` : ""}`).join(" · ")}</span><small>${ago(h.rcv)}</small></a>`).join("")}</div></div>` : ""}`, "");
+}
+
 async function homePage(env, st) {
   const miss = setupMissing(env, st);
   if (!st) return apage("الرئيسية", `<div class="card"><h1>لم يتصل بعد</h1><ul>${miss.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`, "");
@@ -1852,10 +1885,11 @@ async function homePage(env, st) {
   const vers = {}; for (const c of cs) { const p = pres[c.Machine]; if (p && p.v) vers[p.v] = (vers[p.v] || 0) + 1; }
   const vtop = Object.entries(vers).sort((a, b) => (verGt(a[0], b[0]) ? -1 : 1)).slice(0, 5), vmax = Math.max(1, ...vtop.map((x) => x[1]));
   const cur = relVer(st.lines?.release);
+  const hopen = Object.values(await healthAll(env)).filter((h) => (h.items || []).some((i) => i.s !== "fixed")).length;
   return apage("الرئيسية", `${miss.length ? `<div class="err">ناقص: ${miss.map(esc).join(" · ")}</div>` : ""}
 <div class="kpis"><div class="kpi"><i>👥</i><b>${cs.length}</b><span>العملاء</span></div><div class="kpi a"><i>🟢</i><b>${live}</b><span>نشطون آخر 36 ساعة</span></div>
 <div class="kpi b"><i>🤝</i><b>${pending}</b><span>مناديب بانتظار الموافقة</span></div><div class="kpi c"><i>📝</i><b>${leads}</b><span>طلبات جديدة من الموقع</span></div></div>
-<div class="tiles"><a class="tile" href="/admin/new"><i>🔑</i>رخصة جديدة</a><a class="tile" href="/admin/updates"><i>⬆️</i>رفع تحديث</a><a class="tile" href="/admin/site"><i>🌐</i>الموقع (${regs})</a><a class="tile" href="/admin/trials"><i>🧪</i>التجارب (${trials})</a></div>
+<div class="tiles"><a class="tile" href="/admin/new"><i>🔑</i>رخصة جديدة</a><a class="tile" href="/admin/updates"><i>⬆️</i>رفع تحديث</a><a class="tile" href="/admin/site"><i>🌐</i>الموقع (${regs})</a><a class="tile" href="/admin/trials"><i>🧪</i>التجارب (${trials})</a><a class="tile" href="/admin/health"><i>🩺</i>الفحص الذاتي${hopen ? ` (${hopen})` : ""}</a></div>
 <div class="card hero"><h2>⬆️ الإصدار المنشور: <span dir="ltr">${esc(cur || "—")}</span></h2>${vtop.length ? `<div class="bars">${vtop.map(([v, n]) => `<div class="bar"><span>${esc(v)}</span><div><i style="width:${Math.round(n / vmax * 100)}%"></i></div><span>${n}</span></div>`).join("")}</div>` : '<p class="muted">لم تصل إصدارات العملاء بعد.</p>'}</div>
 ${soon.length ? `<div class="card"><h2>⏳ رخص تنتهي خلال 30 يومًا</h2><div class="list">${soon.map((c) => `<a href="/admin/c/${c.Machine}"><span>${esc(c.Name)}</span><small>${esc(c.Expires)}</small></a>`).join("")}</div></div>` : ""}
 <div class="card"><h2>🕘 آخر العمليات</h2><div class="list">${recent.map((c) => `<a href="/admin/c/${c.Machine}"><span class="av">${esc(String(c.Name || "?").trim()[0] || "?")}</span><span style="flex:1">${esc(c.Name)}<br><small>${esc((c.Log || [""])[0].split(" — ").slice(1).join(" — "))}</small></span><small>${esc(c.Updated)}</small></a>`).join("") || '<p class="muted">لا يوجد بعد</p>'}</div></div>
@@ -2176,6 +2210,13 @@ async function adminRoutes(req, env, url) {
   if (path === "/admin/manifest.webmanifest") return new Response(JSON.stringify({ name: "Trio — لوحة التحكم", short_name: "Trio", start_url: "/admin", display: "standalone", dir: "rtl", lang: "ar",
     background_color: "#EEF3F8", theme_color: "#062A4F", icons: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }, { src: "/icon-512.png", sizes: "512x512", type: "image/png" }] }), { headers: { "Content-Type": "application/manifest+json" } });
   // Trio License on the computer: pull / push the register (Secret KEY)
+  if (path === "/admin/sync/health") { // 1.29 Trio License on the computer: the shops' self-check reports
+    if (req.method !== "POST") return err("POST", 405);
+    let b; try { b = await req.json(); } catch (e) { return err("bad"); }
+    if (!env.KEY || b.k !== env.KEY) return err("KEY خطأ", 403);
+    const hs = await healthAll(env);
+    return json({ reports: hs, groups: healthGroups(hs) });
+  }
   if (path === "/admin/sync/pull" || path === "/admin/sync/push") {
     if (req.method !== "POST") return err("POST", 405);
     let b; try { b = await req.json(); } catch (e) { return err("bad"); }
@@ -2258,6 +2299,7 @@ async function adminRoutes(req, env, url) {
   }
   if (path === "/admin" || !st) return homePage(env, st);
   if (path === "/admin/clients") return clientsPage(env, st, url.searchParams.get("q"));
+  if (path === "/admin/health") return healthPage(env, st);
   if (path.startsWith("/admin/c/")) return clientPage(env, st, path.slice(9), sid);
   if (path === "/admin/new") return newPage(sid, tok);
   if (path === "/admin/orders") return ordersPage(env, st, tok);
@@ -2295,6 +2337,7 @@ export default {
       await env.ACC.put("m:" + d.m, JSON.stringify(rec));
       return new Response("ok");
     }
+    if (req.method === "POST" && url.pathname === "/health") return healthPut(req, env); // 1.29 the program's self-check
     if (req.method === "POST" && url.pathname === "/trial") return trialSync(req, env);
     if (url.pathname === "/list" && env.KEY && q.get("k") === env.KEY) return json(await all(env, "m:"));
     if (url.pathname === "/sales" && env.KEY && q.get("k") === env.KEY) return json(await all(env, "o:"));
