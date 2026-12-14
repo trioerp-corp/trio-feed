@@ -6,10 +6,11 @@ from . import credit_page  # noqa: E402,I001 — 1.25 credit customers + deliver
 from . import transfers_page  # noqa: E402,I001
 from . import branches, connect, delivery_page, find, guide, imports, manage, menu_page, pharmacy, profit, restore, setup, shop, start, tables_page, upgrade, variants, views
 
-from . import kits, rms  # noqa: E402,I001 — 1.28 kits + import from Microsoft RMS
+from . import kits, rms, selfcheck_page  # noqa: E402,I001 — 1.28 kits + import from Microsoft RMS; 1.29 self-check
 
 urlpatterns = [
     path("", views.home, name="home"),
+    path("ui/selfcheck/", selfcheck_page.page, name="selfcheck"),
     path("ui/shop/kits/", kits.page, name="shop_kits"),
     path("ui/shop/kits/<int:pk>/", kits.page, name="shop_kit"),
     path("ui/import/rms/", rms.page, name="import_rms"),

@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}الفحص الذاتي{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>الفحص الذاتي</h1>
+<p class="muted" style="margin:0">يفحص البرنامج نفسه مرة كل يوم وبعد كل تحديث، ويصلح تلقائيًا ما يمكن إصلاحه بأمان، ويُبلغ Trio بالباقي. لا تُرسل أي بيانات تخص منشأتك (أسماء أو مبالغ أو أصناف) — نوع المشكلة وعددها فقط.</p></div>
+<form method="post">{% csrf_token %}<button>🩺 افحص الآن</button></form></div>
+{% if st.at %}<p class="muted">آخر فحص: {{ st.at|slice:":16"|cut:"T" }} — الإصدار {{ st.v }}{% if st.sent %} — آخر إرسال لـ Trio: {{ st.sent|slice:":16" }}{% endif %}</p>{% else %}<div class="card"><p class="muted" style="margin:0">لم يُجرَ فحص بعد — اضغط «افحص الآن».</p></div>{% endif %}
+{% if code %}<div class="card" style="margin-bottom:14px;border-top:5px solid #B45F06"><b>لم يصل التقرير إلى Trio بعد (لا يوجد إنترنت).</b> أرسل هذا الكود إلى Trio على واتساب:<br><code style="font-size:18px;direction:ltr;display:inline-block;margin-top:6px">{{ code }}</code></div>{% endif %}
+{% if rows %}<div class="table-wrap"><table><thead><tr><th>الفحص</th><th>النتيجة</th><th>التفاصيل</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.name }}</td><td>{{ r.icon }} {{ r.label }}{% if r.fixed %}<br><small class="muted">{{ r.fixed }}</small>{% endif %}</td>
+<td>{% if r.local %}<details><summary>عرض</summary><pre style="white-space:pre-wrap;font-size:12px;max-height:300px;overflow:auto">{{ r.local }}</pre></details>{% elif r.s != 'ok' %}<small class="muted" dir="ltr">{{ r.m }}</small>{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>{% endif %}
+{% endblock %}

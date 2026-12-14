@@ -69,7 +69,17 @@ def company(request):
             is_pharmacy = act.get("key") == "pharmacy"
     except Exception:  # noqa: BLE001
         pass
-    ctx = {**br, **upd, "act_items": act_items, "is_pharmacy": is_pharmacy, "app_version": VERSION, "newer_version": newer_v, "business_label": business_label, "company": c, "training": getattr(settings, "TRAINING", False), "pending_requests": pending, "is_owner": owner, "mods": mods}
+    sc = {}
+    if owner and c is not None and c.setup_done:  # 1.29: the self-check found something the program could not fix
+        try:
+            from . import selfcheck
+
+            st = selfcheck.state()
+            if st.get("worst", 0) >= 2 and not st.get("seen", True):
+                sc = {"selfcheck_alert": st}
+        except Exception:  # noqa: BLE001
+            sc = {}
+    ctx = {**br, **upd, **sc, "act_items": act_items, "is_pharmacy": is_pharmacy, "app_version": VERSION, "newer_version": newer_v, "business_label": business_label, "company": c, "training": getattr(settings, "TRAINING", False), "pending_requests": pending, "is_owner": owner, "mods": mods}
     from gaming.services import MIN_CHOICES, ROUND_CHOICES
 
     ctx.update(g_round_choices=ROUND_CHOICES, g_min_choices=MIN_CHOICES)

@@ -985,6 +985,22 @@ class Run:
         self.steps.append(f"kits+coupon: kit {name} sold with coupon {code}")
         self.close_shift()
 
+    def selfcheck(self):
+        """1.29: the program's own self-check after a day of work — anything it flags (ledger, stock, database) is either a false
+        alarm of the check or a real fault of the program: both are findings."""
+        code = ("import json;from core import selfcheck as S;print('SC'+json.dumps([r for r in S.run(fix=False)['results'] "
+                "if r['s']!='ok' and r['c'] not in ('backup','files','disk','errors')],ensure_ascii=False))")
+        r = subprocess.run([self.srv.py, "manage.py", "shell", "-c", code], cwd=self.srv.app, env=self.srv.env, capture_output=True, text=True,
+                           encoding="utf-8", timeout=300)
+        line = next((ln for ln in r.stdout.splitlines() if ln.startswith("SC")), None)
+        if line is None:
+            self.I.add("selfcheck", "الفحص الذاتي", "الفحص الذاتي لم يعمل: " + (r.stderr or r.stdout)[-300:], self.n, None, "medium")
+            return
+        found = json.loads(line[2:])
+        for f in found:
+            self.I.add("selfcheck", "الفحص الذاتي", f"{f['c']}: {f['m']} — {f.get('local', '')[:300]}", self.n, None, "high")
+        self.steps.append(f"selfcheck: {len(found)} findings")
+
     def stocktake(self):
         p, r = self.page, self.rnd
         picks = self.stock_items(1)
@@ -1272,6 +1288,7 @@ class Run:
             self.step("مرتجع مشتريات / هالك", self.returns)
             self.step("التقارير (تقفيل اليوم، الأرباح، قيمة المخزون)", self.reports)
             self.step("الحسابات متوازنة", self.books)
+            self.step("الفحص الذاتي للبرنامج", self.selfcheck)
             # the made-up values (prices 100000 / -5 / empty, removed services, the day closed …) go in LAST:
             # earlier they changed the catalog the till / tables / clinic / purchase steps then used (false findings)
             self.step("النماذج", self.forms)

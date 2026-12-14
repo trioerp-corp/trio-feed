@@ -40,6 +40,7 @@
 <div class="gg-side-back" onclick="ggSide(false)"></div>
 <main class="page">
 {% else %}<main class="page">{% endif %}
+{% if selfcheck_alert and not hide_nav %}<div class="updbar"><span>🩺 <b>الفحص الذاتي وجد مشكلة لم يستطع إصلاحها</b> — أُبلغت Trio بها. <a href="{% url 'selfcheck' %}">التفاصيل</a></span></div>{% endif %}
 {% if upd_applied and not hide_nav %}<div class="updbar ok"><span>🎉 <b>تم تحديث البرنامج لأحدث إصدار {{ upd_applied.v }}</b>{% if upd_applied.notes %} — الجديد: {{ upd_applied.notes|linebreaksbr }}{% endif %}</span>
 <form method="post" action="{% url 'update_seen' %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="light">تمام</button></form></div>{% endif %}
 {% if upd_ready and not hide_nav %}<div class="updbar"><span>⬇ <b>تحديث جديد جاهز ({{ upd_ready.v }})</b> — {% if upd_failed %}لم تكتمل المحاولة السابقة وعاد البرنامج كما كان؛ حاول مرة أخرى أو تواصل مع Trio.{% else %}سيُثبَّت تلقائيًا الساعة 2 ليلًا، أو ثبّته الآن.{% endif %}{% if upd_ready.notes %}<br><small>{{ upd_ready.notes }}</small>{% endif %}</span>

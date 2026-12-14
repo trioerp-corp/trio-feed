@@ -212,7 +212,8 @@ def build(request, ctx):
           link("📱 الموبايل والتقارير", _url("connect") if cash else None, "", ("/ui/shop/connect",)),
           link("الطلبات", _url("shop_requests"), "📨", ("/ui/shop/requests",), badge=ctx.get("pending_requests") or None),
           link("دليل الاستخدام", _url("guide"), "📘", ("/ui/guide",)),
-          link("التحديثات", _url("upgrade") if ctx.get("app_version") else None, "🔄", ("/ui/shop/upgrade",)))
+          link("التحديثات", _url("upgrade") if ctx.get("app_version") else None, "🔄", ("/ui/shop/upgrade",)),
+          link("الفحص الذاتي", _url("selfcheck") if owner else None, "🩺", ("/ui/selfcheck",)))
     if u.is_superuser:
         group("🔧", "المطور",
               link("الحسابات (قيود)", _url("entry_list"), "🔧", ("/ui/entries",)),
