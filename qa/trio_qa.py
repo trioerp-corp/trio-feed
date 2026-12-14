@@ -963,8 +963,10 @@ class Run:
         if not p.is_visible("#cpnB"):
             self.I.add("coupon", "الكاشير", "زر «🎟 كوبون» لا يظهر رغم وجود كوبون", self.n, p, "high")
             return
-        p.once("dialog", lambda d: d.accept(code.lower()))
+        # the page-wide dialog handler answers prompts with the password: the coupon box is answered directly instead
+        p.evaluate("c=>{window.__p=window.prompt;window.prompt=()=>c}", code.lower())
         p.click("#cpnB")
+        p.evaluate("()=>{window.prompt=window.__p}")
         p.wait_for_timeout(600)
         if "🎟" not in p.inner_text("#discRow"):
             self.I.add("coupon", "الكاشير", "الكوبون لم يظهر خصمه على الفاتورة", self.n, p, "high")
