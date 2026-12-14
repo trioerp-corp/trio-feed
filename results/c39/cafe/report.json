@@ -1,0 +1,348 @@
+{
+ "runs": [
+  {
+   "run": 1,
+   "activity": "كافيه",
+   "business": "cafe",
+   "phone": false,
+   "secs": 89,
+   "steps": [
+    "wizard: samples on",
+    "✔ أول تشغيل (معالج التجربة) (3.7s)",
+    "pages in the menu: 31",
+    "✔ كل الصفحات (3.3s)",
+    "✔ إضافة منتجات بيد المالك (1.0s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.5s)",
+    "till: cash refund above the drawer refused — refunded by card",
+    "till: return refused with a wrong password, approved with the owner's",
+    "till: forged return refused by the server",
+    "till: blind close, float 0.00 cash sales 755.00 expected 755.0 (server 755) counted 250",
+    "✔ الكاشير والبيع (39.8s)",
+    "✔ الترابيزات (14.8s)",
+    "purchase: 1 lines, 300.00, split",
+    "✔ فاتورة مشتريات (1.4s)",
+    "dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.",
+    "stocktake: 12 → 10",
+    "✔ الجرد والتسوية (0.8s)",
+    "returns: preturn 1 × 9",
+    "✔ مرتجع مشتريات / هالك (0.4s)",
+    "day close: 643.0 (7 orders)",
+    "✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.3s)",
+    "orders in the books: 7",
+    "✔ الحسابات متوازنة (0.0s)",
+    "selfcheck: 0 findings",
+    "✔ الفحص الذاتي للبرنامج (0.6s)",
+    "✔ النماذج (11.9s)"
+   ],
+   "slowest": [
+    [
+     "setup",
+     1.5725834369659424
+    ],
+    [
+     "/ (أول تشغيل)",
+     0.8575804233551025
+    ],
+    [
+     "فاتورة مشتريات",
+     0.25064778327941895
+    ],
+    [
+     "/ui/shop/settings/",
+     0.13797926902770996
+    ],
+    [
+     "/ui/shop/branches/",
+     0.13115501403808594
+    ]
+   ]
+  },
+  {
+   "run": 2,
+   "activity": "مطعم مشويات",
+   "business": "cafe",
+   "phone": false,
+   "secs": 78,
+   "steps": [
+    "wizard: samples on",
+    "✔ أول تشغيل (معالج التجربة) (2.8s)",
+    "pages in the menu: 31",
+    "✔ كل الصفحات (2.9s)",
+    "✔ إضافة منتجات بيد المالك (1.0s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.6s)",
+    "till: return refused with a wrong password, approved with the owner's",
+    "till: forged return refused by the server",
+    "till: blind close, float 0.00 cash sales 181.00 expected 381.0 (server 381) counted 1000",
+    "✔ الكاشير والبيع (30.3s)",
+    "✔ الترابيزات (13.5s)",
+    "purchase: 2 lines, 252.00, credit",
+    "✔ فاتورة مشتريات (0.6s)",
+    "dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.",
+    "stocktake: 3 → 10",
+    "✔ الجرد والتسوية (0.5s)",
+    "returns: preturn 1 × 14",
+    "✔ مرتجع مشتريات / هالك (0.4s)",
+    "day close: 881.0 (4 orders)",
+    "✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.3s)",
+    "orders in the books: 4",
+    "✔ الحسابات متوازنة (0.0s)",
+    "selfcheck: 0 findings",
+    "✔ الفحص الذاتي للبرنامج (0.6s)",
+    "✔ النماذج (15.1s)"
+   ],
+   "slowest": [
+    [
+     "setup",
+     1.338451862335205
+    ],
+    [
+     "/ (أول تشغيل)",
+     0.4294283390045166
+    ],
+    [
+     "الرئيسية (بعد الشعار)",
+     0.13473963737487793
+    ],
+    [
+     "/ui/shop/branches/",
+     0.130173921585083
+    ],
+    [
+     "الكاشير (ترابيزات)",
+     0.11167788505554199
+    ]
+   ]
+  },
+  {
+   "run": 3,
+   "activity": "كافيه",
+   "business": "cafe",
+   "phone": true,
+   "secs": 79,
+   "steps": [
+    "wizard: samples off",
+    "✔ أول تشغيل (معالج التجربة) (2.9s)",
+    "pages in the menu: 31",
+    "✔ كل الصفحات (3.5s)",
+    "✔ إضافة منتجات بيد المالك (0.9s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.4s)",
+    "till: return refused with a wrong password, approved with the owner's",
+    "till: forged return refused by the server",
+    "till: blind close, float 200.00 cash sales 99.00 expected 299.0 (server 299) counted 1000",
+    "✔ الكاشير والبيع (33.4s)",
+    "✔ الترابيزات (14.8s)",
+    "purchase: 1 lines, 12.00, credit",
+    "✔ فاتورة مشتريات (0.5s)",
+    "dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.",
+    "stocktake: 3 → 5",
+    "✔ الجرد والتسوية (0.5s)",
+    "returns: expired 1 × 7",
+    "✔ مرتجع مشتريات / هالك (0.4s)",
+    "day close: 632.0 (4 orders)",
+    "✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.3s)",
+    "orders in the books: 4",
+    "✔ الحسابات متوازنة (0.0s)",
+    "selfcheck: 0 findings",
+    "✔ الفحص الذاتي للبرنامج (0.6s)",
+    "✔ النماذج (11.1s)"
+   ],
+   "slowest": [
+    [
+     "setup",
+     1.3105599880218506
+    ],
+    [
+     "/ui/shop/connect/",
+     0.6731753349304199
+    ],
+    [
+     "/ (أول تشغيل)",
+     0.45581674575805664
+    ],
+    [
+     "/ui/shop/branches/",
+     0.12628531455993652
+    ],
+    [
+     "/ui/shop/close/",
+     0.11667728424072266
+    ]
+   ]
+  },
+  {
+   "run": 4,
+   "activity": "كافيه",
+   "business": "cafe",
+   "phone": false,
+   "secs": 93,
+   "steps": [
+    "wizard: samples on",
+    "✔ أول تشغيل (معالج التجربة) (2.9s)",
+    "pages in the menu: 31",
+    "✔ كل الصفحات (3.5s)",
+    "✔ إضافة منتجات بيد المالك (1.0s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.5s)",
+    "till: return refused with a wrong password, approved with the owner's",
+    "till: forged return refused by the server",
+    "till: blind close, float 0.00 cash sales 398.00 expected 898.0 (server 898) counted 0",
+    "✔ الكاشير والبيع (40.1s)",
+    "✔ الترابيزات (15.1s)",
+    "purchase: 1 lines, 125.00, split",
+    "✔ فاتورة مشتريات (0.6s)",
+    "dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.",
+    "stocktake: 1 → 4",
+    "✔ الجرد والتسوية (0.5s)",
+    "returns: expired 1 × 9",
+    "✔ مرتجع مشتريات / هالك (0.4s)",
+    "day close: 558.0 (6 orders)",
+    "✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.3s)",
+    "orders in the books: 6",
+    "✔ الحسابات متوازنة (0.0s)",
+    "selfcheck: 0 findings",
+    "✔ الفحص الذاتي للبرنامج (0.6s)",
+    "✔ النماذج (18.8s)"
+   ],
+   "slowest": [
+    [
+     "/ui/shop/connect/",
+     2.149229049682617
+    ],
+    [
+     "setup",
+     1.3875694274902344
+    ],
+    [
+     "/ (أول تشغيل)",
+     0.4583151340484619
+    ],
+    [
+     "/ui/shop/branches/",
+     0.1284952163696289
+    ],
+    [
+     "فاتورة مشتريات",
+     0.11024665832519531
+    ]
+   ]
+  },
+  {
+   "run": 5,
+   "activity": "كافيه",
+   "business": "cafe",
+   "phone": false,
+   "secs": 90,
+   "steps": [
+    "wizard: samples on",
+    "✔ أول تشغيل (معالج التجربة) (2.8s)",
+    "pages in the menu: 31",
+    "✔ كل الصفحات (3.5s)",
+    "✔ إضافة منتجات بيد المالك (1.0s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.5s)",
+    "till: return refused with a wrong password, approved with the owner's",
+    "till: forged return refused by the server",
+    "till: blind close, float 0.00 cash sales 396.00 expected 896.0 (server 896) counted 250",
+    "✔ الكاشير والبيع (44.9s)",
+    "✔ الترابيزات (13.8s)",
+    "purchase: 2 lines, 312.00, credit",
+    "✔ فاتورة مشتريات (0.6s)",
+    "dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.",
+    "stocktake: 3 → 2",
+    "✔ الجرد والتسوية (0.5s)",
+    "returns: preturn 1 × 9",
+    "✔ مرتجع مشتريات / هالك (0.4s)",
+    "day close: 717.0 (8 orders)",
+    "✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.3s)",
+    "orders in the books: 8",
+    "✔ الحسابات متوازنة (0.0s)",
+    "selfcheck: 0 findings",
+    "✔ الفحص الذاتي للبرنامج (0.6s)",
+    "✔ النماذج (12.0s)"
+   ],
+   "slowest": [
+    [
+     "setup",
+     1.3458688259124756
+    ],
+    [
+     "/ui/shop/connect/",
+     0.4770481586456299
+    ],
+    [
+     "/ (أول تشغيل)",
+     0.42734694480895996
+    ],
+    [
+     "/ui/selfcheck/",
+     0.16269707679748535
+    ],
+    [
+     "/ui/shop/close/",
+     0.12299036979675293
+    ]
+   ]
+  },
+  {
+   "run": 6,
+   "activity": "مطعم مشويات",
+   "business": "cafe",
+   "phone": true,
+   "secs": 97,
+   "steps": [
+    "wizard: samples on",
+    "✔ أول تشغيل (معالج التجربة) (2.9s)",
+    "pages in the menu: 31",
+    "✔ كل الصفحات (3.6s)",
+    "✔ إضافة منتجات بيد المالك (0.9s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.4s)",
+    "till: return refused with a wrong password, approved with the owner's",
+    "till: forged return refused by the server",
+    "till: blind close, float 0.00 cash sales 750.00 expected 1250.0 (server 1250) counted 100",
+    "✔ الكاشير والبيع (43.3s)",
+    "✔ الترابيزات (15.0s)",
+    "purchase: 2 lines, 54.00, credit",
+    "✔ فاتورة مشتريات (0.7s)",
+    "dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.",
+    "stocktake: 12 → 19",
+    "✔ الجرد والتسوية (0.6s)",
+    "returns: preturn 1 × 20",
+    "✔ مرتجع مشتريات / هالك (0.6s)",
+    "day close: 2550.0 (8 orders)",
+    "✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.3s)",
+    "orders in the books: 8",
+    "✔ الحسابات متوازنة (0.0s)",
+    "selfcheck: 0 findings",
+    "✔ الفحص الذاتي للبرنامج (0.6s)",
+    "✔ النماذج (18.3s)"
+   ],
+   "slowest": [
+    [
+     "setup",
+     1.3671047687530518
+    ],
+    [
+     "/ui/shop/connect/",
+     0.6399447917938232
+    ],
+    [
+     "/ (أول تشغيل)",
+     0.45151615142822266
+    ],
+    [
+     "/ui/start/",
+     0.17241263389587402
+    ],
+    [
+     "فاتورة مشتريات",
+     0.13814568519592285
+    ]
+   ]
+  }
+ ],
+ "issues": []
+}
