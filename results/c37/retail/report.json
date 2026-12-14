@@ -1,0 +1,376 @@
+{
+ "runs": [
+  {
+   "run": 1,
+   "activity": "صيدلية",
+   "business": "retail",
+   "phone": false,
+   "secs": 97,
+   "steps": [
+    "wizard: samples on",
+    "✔ أول تشغيل (معالج التجربة) (3.3s)",
+    "pages in the menu: 33",
+    "✔ كل الصفحات (2.8s)",
+    "✔ إضافة منتجات بيد المالك (1.0s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.5s)",
+    "till: every item is out of stock — a purchase invoice first",
+    "purchase: 3 lines, 737.50, credit",
+    "till: return refused with a wrong password, approved with the owner's",
+    "till: forged return refused by the server",
+    "till: blind close, float 0.00 cash sales 380.00 expected 380.0 (server 380) counted 100",
+    "✔ الكاشير والبيع (41.9s)",
+    "purchase: 2 lines, 127.00, credit",
+    "✔ فاتورة مشتريات (0.5s)",
+    "dialog: اكتب كود الكوبون",
+    "kits+coupon: kit تجميعة QA 1-898 sold with coupon QA138",
+    "till: blind close, float 0.00 cash sales 150.00 expected 150.0 (server 150) counted 100",
+    "✔ التجميعات وكوبون الخصم (21.8s)",
+    "dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.",
+    "stocktake: 0 → 7",
+    "✔ الجرد والتسوية (0.5s)",
+    "returns: expired 1 × 10",
+    "✔ مرتجع مشتريات / هالك (0.3s)",
+    "day close: 880.0 (7 orders)",
+    "✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.3s)",
+    "orders in the books: 7",
+    "✔ الحسابات متوازنة (0.0s)",
+    "✔ النماذج (15.4s)"
+   ],
+   "slowest": [
+    [
+     "setup",
+     1.2412645816802979
+    ],
+    [
+     "/ (أول تشغيل)",
+     0.8722715377807617
+    ],
+    [
+     "/ui/shop/pharmacy/",
+     0.14438223838806152
+    ],
+    [
+     "/ui/shop/settings/",
+     0.10806536674499512
+    ],
+    [
+     "الجرد",
+     0.1066582202911377
+    ]
+   ]
+  },
+  {
+   "run": 2,
+   "activity": "محل موبايلات واكسسوارات",
+   "business": "retail",
+   "phone": false,
+   "secs": 74,
+   "steps": [
+    "wizard: samples on",
+    "✔ أول تشغيل (معالج التجربة) (2.5s)",
+    "pages in the menu: 32",
+    "✔ كل الصفحات (3.4s)",
+    "✔ إضافة منتجات بيد المالك (1.0s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.4s)",
+    "till: return refused with a wrong password, approved with the owner's",
+    "till: forged return refused by the server",
+    "till: blind close, float 0.00 cash sales 11141.00 expected 11141.0 (server 11141) counted 100",
+    "✔ الكاشير والبيع (45.1s)",
+    "purchase: 3 lines, 30.50, cash",
+    "✔ فاتورة مشتريات (0.5s)",
+    "kits: fewer than two stock items in stock — skipped",
+    "✔ التجميعات وكوبون الخصم (0.0s)",
+    "dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.",
+    "stocktake: -2 → 5",
+    "✔ الجرد والتسوية (0.4s)",
+    "returns: expired 1 × 6",
+    "✔ مرتجع مشتريات / هالك (0.3s)",
+    "day close: 11669.0 (8 orders)",
+    "✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.3s)",
+    "orders in the books: 8",
+    "✔ الحسابات متوازنة (0.0s)",
+    "✔ النماذج (13.1s)"
+   ],
+   "slowest": [
+    [
+     "setup",
+     1.1019213199615479
+    ],
+    [
+     "/ui/shop/connect/",
+     0.7385461330413818
+    ],
+    [
+     "/ (أول تشغيل)",
+     0.3652522563934326
+    ],
+    [
+     "/ui/shop/units/",
+     0.18288826942443848
+    ],
+    [
+     "/ui/shop/close/",
+     0.1232144832611084
+    ]
+   ]
+  },
+  {
+   "run": 3,
+   "activity": "محل موبايلات واكسسوارات",
+   "business": "retail",
+   "phone": true,
+   "secs": 64,
+   "steps": [
+    "wizard: samples off",
+    "✔ أول تشغيل (معالج التجربة) (2.6s)",
+    "pages in the menu: 32",
+    "✔ كل الصفحات (3.4s)",
+    "✔ إضافة منتجات بيد المالك (0.9s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.4s)",
+    "till: return refused with a wrong password, approved with the owner's",
+    "till: forged return refused by the server",
+    "till: blind close, float 200.00 cash sales 3066.00 expected 3266.0 (server 3266) counted 250",
+    "✔ الكاشير والبيع (36.6s)",
+    "purchase: 3 lines, 339.50, owner",
+    "✔ فاتورة مشتريات (0.5s)",
+    "kits: fewer than two stock items in stock — skipped",
+    "✔ التجميعات وكوبون الخصم (0.0s)",
+    "dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.",
+    "stocktake: -1 → 0",
+    "✔ الجرد والتسوية (0.4s)",
+    "returns: preturn 1 × 4",
+    "✔ مرتجع مشتريات / هالك (0.3s)",
+    "day close: 3066.0 (5 orders)",
+    "✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.2s)",
+    "orders in the books: 5",
+    "✔ الحسابات متوازنة (0.0s)",
+    "✔ النماذج (11.5s)"
+   ],
+   "slowest": [
+    [
+     "setup",
+     1.1018555164337158
+    ],
+    [
+     "/ui/shop/connect/",
+     0.5833501815795898
+    ],
+    [
+     "/ (أول تشغيل)",
+     0.37004756927490234
+    ],
+    [
+     "/ui/shop/dues/",
+     0.2038581371307373
+    ],
+    [
+     "/ui/shop/close/",
+     0.11333441734313965
+    ]
+   ]
+  },
+  {
+   "run": 4,
+   "activity": "محل موبايلات واكسسوارات",
+   "business": "retail",
+   "phone": false,
+   "secs": 89,
+   "steps": [
+    "wizard: samples on",
+    "✔ أول تشغيل (معالج التجربة) (2.5s)",
+    "pages in the menu: 32",
+    "✔ كل الصفحات (2.9s)",
+    "✔ إضافة منتجات بيد المالك (1.0s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.4s)",
+    "till: device number 202554516586130 entered",
+    "till: return refused with a wrong password, approved with the owner's",
+    "till: device number 493552847196312 entered",
+    "till: forged return refused by the server",
+    "till: blind close, float 0.00 cash sales 14238.00 expected 14738.0 (server 14738) counted 250",
+    "✔ الكاشير والبيع (39.5s)",
+    "purchase: 4 lines, 239.00, owner",
+    "✔ فاتورة مشتريات (0.6s)",
+    "dialog: اكتب كود الكوبون",
+    "kits+coupon: kit تجميعة QA 4-441 sold with coupon QA460",
+    "till: blind close, float 0.00 cash sales 150.00 expected 150.0 (server 150) counted 1000",
+    "✔ التجميعات وكوبون الخصم (21.7s)",
+    "dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.",
+    "stocktake: 0 → 1",
+    "✔ الجرد والتسوية (0.5s)",
+    "returns: preturn 1 × 11",
+    "✔ مرتجع مشتريات / هالك (0.3s)",
+    "day close: 5987.0 (7 orders)",
+    "✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.3s)",
+    "orders in the books: 7",
+    "✔ الحسابات متوازنة (0.0s)",
+    "✔ النماذج (12.3s)"
+   ],
+   "slowest": [
+    [
+     "setup",
+     1.1084916591644287
+    ],
+    [
+     "/ui/shop/connect/",
+     0.4461045265197754
+    ],
+    [
+     "/ (أول تشغيل)",
+     0.2918713092803955
+    ],
+    [
+     "/ui/shop/partners/",
+     0.13828611373901367
+    ],
+    [
+     "/ui/shop/close/",
+     0.09212589263916016
+    ]
+   ]
+  },
+  {
+   "run": 5,
+   "activity": "محل قطع غيار سيارات",
+   "business": "retail",
+   "phone": false,
+   "secs": 96,
+   "steps": [
+    "wizard: samples on",
+    "✔ أول تشغيل (معالج التجربة) (2.5s)",
+    "pages in the menu: 32",
+    "✔ كل الصفحات (3.1s)",
+    "✔ إضافة منتجات بيد المالك (1.0s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.4s)",
+    "till: return refused with a wrong password, approved with the owner's",
+    "till: forged return refused by the server",
+    "till: blind close, float 0.00 cash sales 9733.00 expected 9733.0 (server 9733) counted 250",
+    "✔ الكاشير والبيع (39.0s)",
+    "purchase: 4 lines, 104.50, split",
+    "✔ فاتورة مشتريات (7.3s)",
+    "dialog: اكتب كود الكوبون",
+    "kits+coupon: kit تجميعة QA 5-444 sold with coupon QA530",
+    "till: blind close, float 500.00 cash sales 150.00 expected 650.0 (server 650) counted 250",
+    "✔ التجميعات وكوبون الخصم (25.7s)",
+    "dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.",
+    "stocktake: -3 → 0",
+    "✔ الجرد والتسوية (0.5s)",
+    "returns: expired 1 × 4",
+    "✔ مرتجع مشتريات / هالك (0.3s)",
+    "day close: 9883.0 (7 orders)",
+    "✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.3s)",
+    "orders in the books: 7",
+    "✔ الحسابات متوازنة (0.0s)",
+    "✔ النماذج (8.3s)"
+   ],
+   "slowest": [
+    [
+     "setup",
+     1.121445894241333
+    ],
+    [
+     "/ui/shop/connect/",
+     0.42185354232788086
+    ],
+    [
+     "/ (أول تشغيل)",
+     0.3066380023956299
+    ],
+    [
+     "/ui/shop/close/",
+     0.10932517051696777
+    ],
+    [
+     "الكاشير",
+     0.10164761543273926
+    ]
+   ]
+  },
+  {
+   "run": 6,
+   "activity": "محل ملابس حريمي",
+   "business": "retail",
+   "phone": true,
+   "secs": 73,
+   "steps": [
+    "wizard: samples on",
+    "✔ أول تشغيل (معالج التجربة) (2.5s)",
+    "pages in the menu: 36",
+    "✔ كل الصفحات (3.4s)",
+    "✔ إضافة منتجات بيد المالك (1.3s)",
+    "logo: uploaded and shown in the top bar",
+    "✔ تجهيز المحل: الشعار (0.3s)",
+    "till: return refused with a wrong password, approved with the owner's",
+    "till: forged return refused by the server",
+    "till: blind close, float 0.00 cash sales 2149.00 expected 2149.0 (server 2149) counted 1000",
+    "✔ الكاشير والبيع (47.9s)",
+    "purchase: 2 lines, 52.50, split",
+    "✔ فاتورة مشتريات (0.6s)",
+    "kits: fewer than two stock items in stock — skipped",
+    "✔ التجميعات وكوبون الخصم (0.0s)",
+    "dialog: تسوية صنف واحد؟ سيُسجَّل العجز خسائر مخزون.",
+    "stocktake: 0 → 3",
+    "✔ الجرد والتسوية (0.4s)",
+    "returns: preturn 1 × 38",
+    "✔ مرتجع مشتريات / هالك (0.3s)",
+    "day close: 1461.0 (5 orders)",
+    "✔ التقارير (تقفيل اليوم، الأرباح، قيمة المخزون) (0.2s)",
+    "orders in the books: 5",
+    "✔ الحسابات متوازنة (0.0s)",
+    "✔ النماذج (9.6s)"
+   ],
+   "slowest": [
+    [
+     "setup",
+     1.212688684463501
+    ],
+    [
+     "/ui/shop/connect/",
+     0.5456585884094238
+    ],
+    [
+     "/ (أول تشغيل)",
+     0.349334716796875
+    ],
+    [
+     "/ui/online/items/",
+     0.1125178337097168
+    ],
+    [
+     "/ui/shop/items/",
+     0.11068058013916016
+    ]
+   ]
+  }
+ ],
+ "issues": [
+  {
+   "kind": "coupon",
+   "where": "الكاشير",
+   "msg": "الكوبون لم يظهر خصمه على الفاتورة",
+   "sev": "high",
+   "runs": [
+    1,
+    4,
+    5
+   ],
+   "shot": "shots/issue-1.jpg"
+  },
+  {
+   "kind": "coupon",
+   "where": "الكاشير",
+   "msg": "فاتورة الكوبون لم تصل إلى البرنامج",
+   "sev": "high",
+   "runs": [
+    1,
+    4,
+    5
+   ],
+   "shot": "shots/issue-2.jpg"
+  }
+ ]
+}
