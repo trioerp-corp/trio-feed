@@ -50,7 +50,7 @@ PAGES = [
          faq=[("هل يمكن البيع بالشريط؟", "نعم، تُعرَّف وحدات الصنف (علبة، شريط…) وسعر كل وحدة، ويُحسب المخزن تلقائيًا."),
               ("هل يتابع تواريخ الصلاحية؟", "نعم، يُسجَّل تاريخ الصلاحية، ويُخرَج منتهي الصلاحية كهالك بقيد محاسبي."),
               ("هل يمكن نقل الأصناف من برنامج آخر؟", "نعم، بالاستيراد من Excel، ومن Microsoft RMS مباشرة.")]),
-    dict(slug="clothing-store-software", kw="برنامج متاجر الملابس", title="برنامج متاجر الملابس — مقاسات وألوان ومتجر أونلاين | برنامج تريو Trio ERP",
+    dict(slug="clothing-store-software", kw="برنامج متاجر الملابس", title="برنامج محلات الملابس — مقاسات وألوان ومتجر أونلاين | برنامج تريو Trio ERP", sdesc="برنامج تريو لمحلات الملابس: مقاسات وألوان وباركود لكل مقاس، واستبدال واسترجاع، وربط المتجر الأونلاين وشركات الشحن.",
          h1="برنامج مبيعات ومخازن لمتاجر الملابس",
          intro="Trio لمتاجر الملابس: كل موديل بمقاساته وألوانه، والاستبدال والاسترجاع، وربط متجرك الأونلاين وشركات الشحن في برنامج واحد.",
          feats=[("المقاسات والألوان", "جدول مقاسات وألوان لكل موديل، برصيد وباركود مستقل لكل مقاس ولون."),
@@ -60,7 +60,7 @@ PAGES = [
          faq=[("هل يمكن عرض قطع أونلاين غير المعروضة في المتجر؟", "نعم، يحدد المالك لكل صنف أو مقاس: يظهر في نقطة البيع، أو يُعرض أونلاين، أو الاثنان."),
               ("هل يدعم الباركود لكل مقاس؟", "نعم، لكل مقاس ولون باركود ورصيد خاص به."),
               ("ما الباقة التي فيها الربط الأونلاين؟", "ربط المتجر الأونلاين وشركات الشحن ضمن باقة الأونلاين.")]),
-    dict(slug="mobile-shop-software", kw="برنامج الموبايلات والإلكترونيات", title="برنامج الموبايلات والإلكترونيات — IMEI وسيريال وضمان | برنامج تريو Trio ERP",
+    dict(slug="mobile-shop-software", kw="برنامج الموبايلات والإلكترونيات", title="برنامج محلات الموبايلات والإلكترونيات — IMEI وتقسيط | برنامج تريو Trio ERP", sdesc="برنامج تريو لمحلات الموبايلات: تسجيل IMEI والسيريال وطباعته على الإيصال، والتقسيط، وعروض «موبايل + جراب + شاحن».",
          h1="برنامج مبيعات ومخازن للموبايلات والإلكترونيات",
          intro="Trio لمتاجر الموبايلات والأجهزة: تسجيل IMEI أو السيريال لكل جهاز وطباعته على الإيصال، والتقسيط، والعروض المجمّعة.",
          feats=[("IMEI والسيريال", "لا يُباع جهاز دون تسجيل الـ IMEI أو السيريال، ويُطبع على الإيصال، ويُكشف المكرر."),
@@ -70,7 +70,7 @@ PAGES = [
          faq=[("هل يمنع بيع جهاز دون IMEI؟", "نعم، في أنشطة الأجهزة يطلب الكاشير الـ IMEI أو السيريال لكل جهاز قبل إتمام البيع."),
               ("هل يدعم التقسيط؟", "نعم، تُقسَّم الفاتورة على دفعات بمواعيدها، وتظهر المستحقات في حساب العميل."),
               ("هل يمكن عمل عرض لأكثر من منتج بسعر واحد؟", "نعم، بالتجميعات: صنف واحد بسعر واحد يخصم مكوناته من المخزن.")]),
-    dict(slug="supermarket-pos", kw="برنامج سوبر ماركت", title="برنامج سوبر ماركت — باركود وميزان وعروض | برنامج تريو Trio ERP",
+    dict(slug="supermarket-pos", kw="برنامج سوبر ماركت", title="برنامج سوبر ماركت ومحلات البقالة — باركود وميزان | برنامج تريو Trio ERP", sdesc="برنامج تريو للسوبر ماركت ومحلات البقالة: بيع بالباركود، وملصقات الميزان، وعروض وكوبونات، وأكثر من كاشير يعمل دون إنترنت.",
          h1="برنامج كاشير ومخازن للسوبر ماركت",
          intro="Trio للسوبر ماركت والبقالة: بيع سريع بالباركود، وقراءة ملصقات الميزان، وعروض وكوبونات، وأكثر من كاشير يعمل دون إنترنت.",
          feats=[("الباركود والميزان", "طباعة ملصقات الباركود، وقراءة باركود الميزان بالوزن أو بالسعر."),
@@ -136,9 +136,9 @@ def page(p):
     wa = f"https://wa.me/{WA}?text=" + html.escape(f"أريد الاستفسار عن Trio ({p['kw']})")
     return f"""<!doctype html><html lang="ar" dir="rtl"><head><script>if(location.hostname==="trioerp.pages.dev")location.replace("{SITE}"+location.pathname+location.search+location.hash)</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(p['title'])}</title><meta name="description" content="{esc(p['intro'][:158])}">
+<title>{esc(p['title'])}</title><meta name="description" content="{esc(p.get('sdesc') or p['intro'][:158])}">
 <link rel="canonical" href="{url}"><meta name="robots" content="index,follow">
-<meta property="og:type" content="website"><meta property="og:title" content="{esc(p['title'])}"><meta property="og:description" content="{esc(p['intro'][:200])}">
+<meta property="og:type" content="website"><meta property="og:title" content="{esc(p['title'])}"><meta property="og:description" content="{esc(p.get('sdesc') or p['intro'][:200])}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/promo.jpg"><meta property="og:locale" content="ar_EG"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
