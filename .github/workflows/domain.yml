@@ -1,0 +1,28 @@
+name: Connect the domain
+# Run by hand: puts the site (Cloudflare Pages «trioerp») on the domain and its www, and the Worker «trio» on api.<domain>.
+on:
+  workflow_dispatch:
+    inputs:
+      domain: { description: "the domain, e.g. triocorp.net", required: true }
+jobs:
+  connect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CF: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      ACCT: 66ab03975f031d18baf0aeb4ccde2a11
+      D: ${{ github.event.inputs.domain }}
+    steps:
+      - name: Connect
+        run: |
+          api() { curl -s -X "$1" "https://api.cloudflare.com/client/v4$2" -H "Authorization: Bearer $CF" -H "Content-Type: application/json" ${3:+--data "$3"}; }
+          short() { python3 -c "import json,sys;d=json.load(sys.stdin);print('ok' if d.get('success') else 'FAILED', json.dumps(d.get('errors'),ensure_ascii=False)[:300], json.dumps(d.get('result'),ensure_ascii=False)[:400] if d.get('success') else '')"; }
+          echo "== token"; api GET /user/tokens/verify | short
+          echo "== zone"; Z=$(api GET "/zones?name=$D" ); echo "$Z" | short; ZID=$(echo "$Z" | python3 -c "import json,sys;r=json.load(sys.stdin).get('result') or [];print(r[0]['id'] if r else '')"); echo "zone id: ${ZID:-none}"
+          echo "== pages $D"; api POST "/accounts/$ACCT/pages/projects/trioerp/domains" "{\"name\":\"$D\"}" | short
+          echo "== pages www.$D"; api POST "/accounts/$ACCT/pages/projects/trioerp/domains" "{\"name\":\"www.$D\"}" | short
+          if [ -n "$ZID" ]; then
+            echo "== worker api.$D"; api PUT "/accounts/$ACCT/workers/domains" "{\"hostname\":\"api.$D\",\"service\":\"trio\",\"environment\":\"production\",\"zone_id\":\"$ZID\"}" | short
+          fi
+          sleep 20
+          echo "== pages domains now"; api GET "/accounts/$ACCT/pages/projects/trioerp/domains" | python3 -c "import json,sys;d=json.load(sys.stdin);[print(x.get('name'),x.get('status'),(x.get('verification_data') or {}).get('status'),(x.get('validation_data') or {}).get('status'),(x.get('verification_data') or {}).get('error_message','')) for x in d.get('result') or []] if d.get('success') else print('FAILED',d.get('errors'))"
