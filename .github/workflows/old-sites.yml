@@ -1,0 +1,31 @@
+name: Old site copies
+# Run by hand. list: shows the Cloudflare Pages projects. forward: replaces the named old projects with a permanent (301)
+# forward of every page to the same page on the new domain, so search engines move them there.
+on:
+  workflow_dispatch:
+    inputs:
+      projects: { description: "old project names, space separated (empty = only list)", required: false, default: "" }
+      to: { description: "new address", required: false, default: "https://triocorp.net" }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: 66ab03975f031d18baf0aeb4ccde2a11
+    steps:
+      - name: List
+        run: |
+          curl -s "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects?per_page=50" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            | python3 -c "import json,sys;d=json.load(sys.stdin);print('FAILED',d.get('errors')) if not d.get('success') else [print(p['name'],p.get('subdomain'),p.get('domains'),(p.get('latest_deployment') or {}).get('created_on','')[:10]) for p in d['result']]"
+      - name: Forward
+        if: github.event.inputs.projects != ''
+        run: |
+          mkdir fwd && cd fwd
+          printf '/* %s/:splat 301\n' "${{ github.event.inputs.to }}" > _redirects
+          printf '<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="%s/"><meta http-equiv="refresh" content="0;url=%s/"><a href="%s/">Trio</a>\n' "${{ github.event.inputs.to }}" "${{ github.event.inputs.to }}" "${{ github.event.inputs.to }}" > index.html
+          printf 'User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n' "${{ github.event.inputs.to }}" > robots.txt
+          for p in ${{ github.event.inputs.projects }}; do
+            if [ "$p" = "trioerp" ]; then echo "refusing to touch the live project"; exit 1; fi
+            echo "== $p"; npx --yes wrangler@3.114.0 pages deploy . --project-name="$p" --branch=main --commit-dirty=true 2>&1 | tail -3
+          done
