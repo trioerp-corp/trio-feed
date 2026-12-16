@@ -1,0 +1,16 @@
+name: Forward the old site
+# Run by hand: the old Cloudflare Pages project «acc-erp» (acc-erp.pages.dev) answers every address with a permanent (301)
+# redirect to the same address on triocorp.net — Google drops the old result and gives its place to the new site.
+on: { workflow_dispatch: {} }
+jobs:
+  forward:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
+    steps:
+      - name: Deploy the forward
+        run: |
+          mkdir -p fwd && cd fwd
+          printf '/* https://triocorp.net/:splat 301\n' > _redirects
+          printf '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=https://triocorp.net/"><link rel="canonical" href="https://triocorp.net/"><title>Trio</title><a href="https://triocorp.net/">triocorp.net</a>\n' > index.html
+          npx --yes wrangler@3.114.0 pages deploy . --project-name=acc-erp --branch=main --commit-dirty=true
