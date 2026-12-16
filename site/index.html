@@ -494,10 +494,13 @@ footer .num{color:var(--band-ink)}
       location.href = d.url;
     } catch (e) { err(e.message + " — أو أرسل الطلب عبر واتساب"); b.disabled = false; b.textContent = "💳 ادفع بالبطاقة الآن"; }
   });
+  // the thank-you page after sending the order (WhatsApp opens in its own tab or app)
+  $("wa").addEventListener("click", () => { try { sessionStorage.setItem("trio_wa", $("wa").href); } catch (e) {} setTimeout(() => { location.href = "/thanks/?via=wa"; }, 600); });
   // back from Paymob: ?order=ACC-XXXXXX&st=paid
   (function () {
     const q = new URLSearchParams(location.search), id = q.get("order");
     if (!id || !/^ACC-[A-Z0-9]{6}$/.test(id)) return;
+    location.replace("/thanks/" + location.search); return;
     const st = q.get("st"), box = $("paidBox");
     box.hidden = false;
     if (st === "failed") box.innerHTML = `<b>❌ لم يكتمل الدفع</b><br>لم يُخصم منك شيء. حاول مرة أخرى أو أرسل الطلب عبر واتساب.`;
