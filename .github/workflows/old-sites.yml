@@ -16,7 +16,7 @@ jobs:
     steps:
       - name: List
         run: |
-          curl -s "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects?per_page=50" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+          curl -s "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
             | python3 -c "import json,sys;d=json.load(sys.stdin);print('FAILED',d.get('errors')) if not d.get('success') else [print(p['name'],p.get('subdomain'),p.get('domains'),(p.get('latest_deployment') or {}).get('created_on','')[:10]) for p in d['result']]"
       - name: Forward
         if: github.event.inputs.projects != ''
