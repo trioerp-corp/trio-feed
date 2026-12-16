@@ -1,0 +1,8 @@
+/*.png
+  Cache-Control: public, max-age=604800
+/*.jpg
+  Cache-Control: public, max-age=604800
+/guides/*
+  Cache-Control: public, max-age=604800
+/assets/*
+  Cache-Control: public, max-age=86400
