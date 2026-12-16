@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head>
+<head><script>if(location.hostname==="trioerp.pages.dev")location.replace("https://triocorp.net"+location.pathname+location.search+location.hash)</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>حسابي — Trio</title>
@@ -63,7 +63,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 16px 30p
 <style id="langs-css">.langs{display:inline-flex;border-radius:999px;overflow:hidden;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35);flex:none}.langs a{padding:7px 11px;font-weight:700;font-size:13px;text-decoration:none;color:inherit;line-height:1}.langs a.on{background:rgba(255,255,255,.22)}.langs.dark{box-shadow:inset 0 0 0 1.5px currentColor}.langs.dark a.on{background:rgba(0,0,0,.08)}@media (max-width:420px){nav.top #acctLink{display:none}.langs a{padding:7px 8px}}</style></head>
 <body>
 <div class="band"><div class="in">
- <nav><a class="logo" href="../"><img src="../logo.png" alt=""><span>Trio</span></a><div class="r"><a href="../">الصفحة الرئيسية</a><a href="../#order">اطلب البرنامج</a><span class="langs" aria-label="Language"><a href="https://trioerp.pages.dev/" hreflang="ar" lang="ar" class=on>ع</a><a href="https://trioerp.pages.dev/en/" hreflang="en" lang="en">EN</a><a href="https://trioerp.pages.dev/fr/" hreflang="fr" lang="fr">FR</a></span></div></nav>
+ <nav><a class="logo" href="../"><img src="../logo.png" alt=""><span>Trio</span></a><div class="r"><a href="../">الصفحة الرئيسية</a><a href="../#order">اطلب البرنامج</a><span class="langs" aria-label="Language"><a href="https://triocorp.net/" hreflang="ar" lang="ar" class=on>ع</a><a href="https://triocorp.net/en/" hreflang="en" lang="en">EN</a><a href="https://triocorp.net/fr/" hreflang="fr" lang="fr">FR</a></span></div></nav>
  <h1 id="title">حسابك على Trio</h1>
  <p id="sub">سجّل الدخول لمتابعة طلباتك وتحميل البرنامج، أو أنشئ حسابًا جديدًا في دقيقة.</p>
 </div></div>
@@ -308,7 +308,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 16px 30p
       $("rep").classList.remove("hide"); $("title").textContent = "حساب المندوب"; $("sub").textContent = u.name + (u.city ? " · " + u.city : "");
       if (u.status === "pending") { $("repPending").classList.remove("hide"); return; }
       if (u.status !== "approved" || !d.rep) { $("repStop").classList.remove("hide"); return; }
-      var r = d.rep, link = "https://trioerp.pages.dev/?ref=" + r.code;
+      var r = d.rep, link = "https://triocorp.net/?ref=" + r.code;
       $("repOn").classList.remove("hide");
       $("kC").textContent = r.customers.length; $("kL").textContent = r.leads.length; $("kD").textContent = money(r.due); $("kP").textContent = money(r.paid);
       $("rate").textContent = r.rate + "% من قيمة كل اشتراك تبيعه — الباقات تبدأ من " + money(3500) + " (أوفلاين) و" + money(5000) + " (أونلاين)"; $("myLink").textContent = link;

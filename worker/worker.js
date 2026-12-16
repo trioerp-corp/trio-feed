@@ -1,7 +1,7 @@
 // Trio's online address (Cloudflare Worker): الحضور + الدفع بالفيزا (Paymob) + الرخص أوتوماتيك
 // KV binding: ACC — Secrets: KEY, phone app: ADMIN_KEY, ADMIN_CERT, GH_TOKEN; and for card payments: SALES_KEY, SALES_CERT, PAYMOB_SECRET, PAYMOB_PUBLIC, PAYMOB_INTEGRATION, PAYMOB_HMAC
 // and for the AI (activity set-up + «؟ اسأل»): ANTHROPIC_KEY — Variable (optional): ASK_LIMIT (questions per device per day, 30)
-// Variable (optional): SITE = the sales page address (https://trioerp.pages.dev)
+// Variable (optional): SITE = the sales page address (https://triocorp.net)
 // «تابع محلك من الهاتف»: D1 binding DB (recommended; KV works with fewer updates) — ملخص اليوم: Secret TG_TOKEN (Trio's bot,
 // then Trio License «الموبايل والتقارير» ← «اربط البوت») and for mail (Brevo): Secret BREVO_KEY + Variable MAIL_FROM
 const PUB = "tM+bQlw/40oF17B+DvmHJ1TxQd1oIs0oMTOJ3LxDs4c=";   // Trio's public key: checks the licence a copy already has (upgrades / renewals)
@@ -712,7 +712,7 @@ main{max-width:720px;margin:0 auto;padding:6px 14px 30px}h2{margin:22px 0 8px;fo
 <header><h1>${esc(d.name)}</h1>${d.address || d.phone ? `<p>${[d.address ? esc(d.address) : "", d.phone ? `<span dir="ltr">${esc(d.phone)}</span>` : ""].filter(Boolean).join(" · ")}</p>` : ""}${table ? `<span class="tb">🍽 ${esc(table)}</span>` : ""}</header>
 ${d.cats.length > 1 ? `<nav>${tabs}</nav>` : ""}<main>${secs || "<p class=note>جارٍ تجهيز المنيو…</p>"}
 ${d.note ? `<p class="note">${esc(d.note)}</p>` : ""}${d.vat ? `<p class="note">الأسعار لا تشمل ضريبة القيمة المضافة</p>` : ""}</main>
-<footer>يُحدَّث المنيو تلقائيًا من برنامج المطعم · <a href="https://trioerp.pages.dev/" rel="noopener">Trio</a></footer>
+<footer>يُحدَّث المنيو تلقائيًا من برنامج المطعم · <a href="https://triocorp.net/" rel="noopener">Trio</a></footer>
 ${canOrder ? `<div class="bar" id="bar"><span id="barT"></span><button type="button" id="barB">مراجعة الطلب</button></div><div class="sh" id="sh"><div id="shB"></div></div>
 <script>const D=${JSON.stringify({ cats: d.cats, add: d.add || [], cur: d.cur || "ج" }).replace(/</g, "\\u003c")},T=${JSON.stringify(t)},U="/menu/${id}/order";
 const $=i=>document.getElementById(i),F=n=>Number(n||0).toLocaleString("ar-EG",{maximumFractionDigits:2}),H=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
@@ -929,7 +929,7 @@ input,textarea{width:100%;font:inherit;border:1.5px solid #DCE5EF;border-radius:
 .sum{background:#E3F0F6;border-radius:12px;padding:10px 12px;font-size:15px;margin:10px 0}.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
 footer{text-align:center;font-size:12px;color:#7F8EA3;padding:10px 16px 30px}footer a{color:#17698F}</style></head><body>
 <header><h1>${esc(d.name)}</h1><p>احجز موعدك أونلاين${d.address ? " · " + esc(d.address) : ""}${d.phone ? ` · <span dir="ltr">${esc(d.phone)}</span>` : ""}</p></header>`;
-  const foot = `<footer>الحجز عبر برنامج العيادة · <a href="https://trioerp.pages.dev/" rel="noopener">Trio</a></footer></body></html>`;
+  const foot = `<footer>الحجز عبر برنامج العيادة · <a href="https://triocorp.net/" rel="noopener">Trio</a></footer></body></html>`;
   if (d.off || !(d.docs || []).length) return head + `<main><div class="card ok"><b>الحجز أونلاين غير متاح الآن</b><span>${d.phone ? `للحجز اتصل على <span dir="ltr">${esc(d.phone)}</span>` : "تواصل مع العيادة للحجز"}</span></div></main>` + foot;
   const D = { docs: d.docs, svcs: d.svcs || [], open: d.open || {}, busy: d.busy || {}, held, days: d.days || 14 };
   return head + `<main>${d.note ? `<p class="muted" style="text-align:center">${esc(d.note)}</p>` : ""}
@@ -2035,7 +2035,7 @@ async function repPage(env, id, tok, msg = "", errText = "") {
   const S = await repStats(d, r);
   const full = (await d.prepare("SELECT id, name, phone, shop, created FROM su WHERE kind='customer' AND ref = ? ORDER BY created DESC").bind(r.id).all()).results || [];
   const f = (a, inner, btn, cls = "") => `<form method="post" action="/admin/rep/${r.id}"><input type="hidden" name="csrf" value="${tok}"><input type="hidden" name="a" value="${a}">${inner}<button class="btn ${cls}">${btn}</button></form>`;
-  const link = "https://trioerp.pages.dev/?ref=" + (r.code || "");
+  const link = "https://triocorp.net/?ref=" + (r.code || "");
   return apage(r.name, `${msg ? `<div class="msg">${esc(msg)}</div>` : ""}${errText ? `<div class="err">${esc(errText)}</div>` : ""}
 <div class="card hero"><h1 style="margin:0 0 6px">${esc(r.name)}</h1><p class="muted" style="margin:0">${esc(r.phone)} · ${esc(r.city || "")} · منذ ${esc(String(r.created).slice(0, 10))}</p>
 ${r.code ? `<p style="margin:10px 0 0;direction:ltr;text-align:right;font-weight:700">${esc(link)}</p>` : ""}</div>
@@ -2405,7 +2405,7 @@ export default {
         o = (await settle(env, { amount_cents: q.get("amount_cents"), currency: q.get("currency"), success: q.get("success"), pending: q.get("pending"),
           is_voided: q.get("is_voided"), is_refunded: q.get("is_refunded"), id: q.get("id"), order: { id: gv("order.id"), merchant_order_id: o.id + "_" } })) || o;
       }
-      const site = (env.SITE || "https://trioerp.pages.dev").replace(/\/$/, "");
+      const site = (env.SITE || "https://triocorp.net").replace(/\/$/, "");
       if (o.src === "app") {
         const go = o.back ? o.back + "?id=" + o.id : "";
         if (o.status === "failed") return page("❌ لم يكتمل الدفع", "لم يُخصم منك شيء. ارجع إلى البرنامج وحاول مرة أخرى.", go);

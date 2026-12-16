@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://trioerp.pages.dev/sitemap.xml
+Sitemap: https://triocorp.net/sitemap.xml

@@ -9,7 +9,7 @@ account_id = "66ab03975f031d18baf0aeb4ccde2a11"
 
 [vars]
 MAIL_FROM = "trioerp.corp@gmail.com"
-SITE = "https://trioerp.pages.dev"
+SITE = "https://triocorp.net"
 
 [[kv_namespaces]]
 binding = "ACC"
