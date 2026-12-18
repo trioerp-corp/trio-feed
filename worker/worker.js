@@ -2035,7 +2035,7 @@ async function repPage(env, id, tok, msg = "", errText = "") {
   const S = await repStats(d, r);
   const full = (await d.prepare("SELECT id, name, phone, shop, created FROM su WHERE kind='customer' AND ref = ? ORDER BY created DESC").bind(r.id).all()).results || [];
   const f = (a, inner, btn, cls = "") => `<form method="post" action="/admin/rep/${r.id}"><input type="hidden" name="csrf" value="${tok}"><input type="hidden" name="a" value="${a}">${inner}<button class="btn ${cls}">${btn}</button></form>`;
-  const link = "https://triocorp.net/?ref=" + (r.code || "");
+  const link = "https://triocorp.net/business/?ref=" + (r.code || "");  // reps sell Trio Business: land on its page
   return apage(r.name, `${msg ? `<div class="msg">${esc(msg)}</div>` : ""}${errText ? `<div class="err">${esc(errText)}</div>` : ""}
 <div class="card hero"><h1 style="margin:0 0 6px">${esc(r.name)}</h1><p class="muted" style="margin:0">${esc(r.phone)} · ${esc(r.city || "")} · منذ ${esc(String(r.created).slice(0, 10))}</p>
 ${r.code ? `<p style="margin:10px 0 0;direction:ltr;text-align:right;font-weight:700">${esc(link)}</p>` : ""}</div>
