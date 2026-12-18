@@ -54,7 +54,7 @@ def page(a):
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(a['title'])} | برنامج تريو Trio Business</title>
 <meta name="description" content="{e(a['desc'])}"><link rel="canonical" href="{url}"><meta property="og:type" content="article"><meta property="og:title" content="{e(a['title'])}">
 <meta property="og:description" content="{e(a['desc'])}"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/promo.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="/logo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap">
 <style>{CSS} article p{{margin:0 0 12px}} article h2{{font-size:23px;margin:30px 0 10px}} .meta{{color:#c9d7e7;font-size:15px}}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script></head><body>
@@ -71,7 +71,7 @@ def index():
     cards = "".join(f'<a class="card" href="/blog/{a["slug"]}/" style="text-decoration:none"><h3>{e(a["title"])}</h3><p>{e(a["desc"])}</p></a>' for a in ARTICLES)
     return f"""<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>مقالات Trio — دليل اختيار وإدارة برامج الكاشير والمخازن | برنامج تريو</title><meta name="description" content="مقالات عملية لأصحاب المنشآت: اختيار برنامج الكاشير، وقفل الورديات، والانتقال من الأنظمة القديمة.">
-<link rel="canonical" href="{SITE}/blog/"><link rel="icon" type="image/png" href="/logo.png"><style>{CSS}</style></head><body>
+<link rel="canonical" href="{SITE}/blog/"><style>{CSS}</style></head><body>
 <header><div class="in"><nav><a class="logo" href="/"><img src="/img/i-160bdf9b.webp" alt="Trio" width="38" height="38">Trio</a><a class="btn gold" href="/business/#order">اطلب الآن</a></nav>
 <div class="hero"><h1>مقالات Trio</h1><p>دليل عملي لإدارة منشأتك وبرنامجها.</p></div></div></header><main class="in"><div class="grid" style="margin-top:30px">{cards}</div></main>
 <footer class="in">© Trio — <a href="/">الرئيسية</a></footer></body></html>

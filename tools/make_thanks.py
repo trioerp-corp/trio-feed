@@ -65,7 +65,7 @@ def page(lg, x):
           .replace("@ASK@", j(e(x["ask"]))).replace("@PAIDMSG@", j(x["paidmsg"])).replace("@DL@", DL).replace("@WA@", WA))
     steps = "".join(f"<li>{e(s)}</li>" for s in x["steps"])
     return f"""<!doctype html><html lang="{lg}" dir="{x['dir']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>{e(x['t'])}</title><link rel="icon" type="image/png" href="/logo.png">
+<meta name="robots" content="noindex"><title>{e(x['t'])}</title><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap">
 <style>{css} ol{{padding-inline-start:22px}} ol li{{margin-bottom:8px}} .id{{font-size:22px;letter-spacing:1px;direction:ltr;display:inline-block}}</style></head><body>

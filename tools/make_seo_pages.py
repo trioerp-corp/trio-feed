@@ -140,7 +140,7 @@ def page(p):
 <link rel="canonical" href="{url}"><meta name="robots" content="index,follow">
 <meta property="og:type" content="website"><meta property="og:title" content="{esc(p['title'])}"><meta property="og:description" content="{esc(p.get('sdesc') or p['intro'][:200])}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/promo.jpg"><meta property="og:locale" content="ar_EG"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="/logo.png">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap">
 <style>{CSS}</style><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script></head><body>

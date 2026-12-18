@@ -207,7 +207,7 @@ def head(lg, x, title, desc, path, ld):
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{E(title)}</title><meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{url}">{alt}<link rel="alternate" hreflang="x-default" href="{SITE}{path}">
 <meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/promo.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" href="/logo.png">
+<meta property="og:image" content="{SITE}/promo.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap">
 <style>{css}{EXTRA}</style><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script></head><body>"""
@@ -237,9 +237,11 @@ def foot(x):
 
 def home(lg, x):
     h = x["home"]
-    org = {"@context": "https://schema.org", "@type": "Organization", "@id": f"{SITE}/#org", "name": "Trio", "url": f"{SITE}/", "logo": f"{SITE}/logo.png",
+    org = {"@context": "https://schema.org", "@type": "Organization", "@id": f"{SITE}/#org", "name": "Trio", "url": f"{SITE}/", "logo": f"{SITE}/icon-512.png",
            "alternateName": ["تريو", "شركة تريو", "Trio Corp"], "sameAs": SAME, "description": h["desc"],
            "contactPoint": {"@type": "ContactPoint", "telephone": "+20-122-882-7915", "contactType": "sales", "availableLanguage": ["ar", "en", "fr"]}}
+    org = [org, {"@context": "https://schema.org", "@type": "WebSite", "@id": f"{SITE}/#website", "name": "Trio", "alternateName": ["تريو", "Trio Corp", "triocorp.net"],
+                 "url": f"{SITE}/", "inLanguage": lg, "publisher": {"@id": f"{SITE}/#org"}}]
     cards = "".join(f'<div class="card prod"><h3>{E(n)}{badge(x, k)}</h3><p>{E(d)}</p><a class="btn brand" href="{u}">{E(x["more"])}</a></div>' for n, k, d, u in h["cards"])
     why = "".join(f'<div class="card"><h3>{E(t)}</h3><p>{E(d)}</p></div>' for t, d in h["why"])
     pre = "" if lg == "ar" else "/" + lg
