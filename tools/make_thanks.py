@@ -11,7 +11,7 @@ from make_seo_pages import CSS, ROOT  # noqa: E402
 DL = "https://github.com/trioerp-corp/trio-feed/releases/latest/download/Trio-Setup.exe"
 WA = "201228827915"
 T = {
-    "ar": dict(dir="rtl", home="/", t="شكرًا لطلبك — Trio", h="شكرًا لطلبك 🎉",
+    "ar": dict(dir="rtl", home="/business/", t="شكرًا لطلبك — Trio", h="شكرًا لطلبك 🎉",
                p="أُرسل طلبك عبر واتساب. سيتواصل معك فريق Trio لتأكيد التفاصيل وموعد التثبيت.",
                again="لم يُفتح واتساب؟ أرسل الطلب مرة أخرى", next="ماذا يحدث بعد ذلك؟",
                steps=["نراجع طلبك ونتواصل معك لتأكيد الباقة وعدد الأجهزة.", "نثبّت البرنامج على أجهزتك ونجهّزه على نشاطك، مع تدريب على الاستخدام.",
@@ -21,7 +21,7 @@ T = {
                fail="❌ لم يكتمل الدفع — لم يُخصم منك شيء. حاول مرة أخرى أو أرسل الطلب عبر واتساب.",
                oid="رقم طلبك", psteps=["نزّل البرنامج على كمبيوتر المنشأة وشغّله.", "في أول شاشة اختر «اشتريت البرنامج عبر الإنترنت؟» واكتب رقم الطلب."],
                dl="⬇ نزّل البرنامج", ask="راسلنا على واتساب", paidmsg="دفعت عبر الإنترنت — رقم الطلب "),
-    "en": dict(dir="ltr", home="/en/", t="Thank you for your order — Trio", h="Thank you for your order 🎉",
+    "en": dict(dir="ltr", home="/en/business/", t="Thank you for your order — Trio", h="Thank you for your order 🎉",
                p="Your order was sent on WhatsApp. The Trio team will contact you to confirm the details and the installation time.",
                again="WhatsApp didn't open? Send the order again", next="What happens next?",
                steps=["We review your order and contact you to confirm the plan and the number of computers.",
@@ -33,7 +33,7 @@ T = {
                oid="Your order number", psteps=["Download the program on the business computer and run it.",
                                                 "On the first screen choose «Bought online?» and type the order number."],
                dl="⬇ Download the program", ask="Message us on WhatsApp", paidmsg="I paid online — order "),
-    "fr": dict(dir="ltr", home="/fr/", t="Merci pour votre commande — Trio", h="Merci pour votre commande 🎉",
+    "fr": dict(dir="ltr", home="/fr/business/", t="Merci pour votre commande — Trio", h="Merci pour votre commande 🎉",
                p="Votre commande a été envoyée sur WhatsApp. L'équipe Trio vous contactera pour confirmer les détails et la date d'installation.",
                again="WhatsApp ne s'est pas ouvert ? Renvoyez la commande", next="Et ensuite ?",
                steps=["Nous étudions votre commande et vous contactons pour confirmer la formule et le nombre d'ordinateurs.",
@@ -81,7 +81,7 @@ def page(lg, x):
 
 def hook(lg):
     pre = "" if lg == "ar" else "/" + lg
-    hp = ROOT / (pre.strip("/") + "/index.html" if pre else "index.html")
+    hp = ROOT / ((pre.strip("/") + "/") if pre else "") / "business" / "index.html"  # the product page (the root is the company)
     s = hp.read_text(encoding="utf-8")
     if "trio_wa" in s:
         return

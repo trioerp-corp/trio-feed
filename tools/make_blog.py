@@ -51,17 +51,17 @@ def page(a):
     secs = "".join(f"<h2>{e(h)}</h2>" + "".join(f"<p>{e(p)}</p>" for p in ps) for h, ps in a["body"])
     more = "".join(f'<a href="/blog/{o["slug"]}/">{e(o["title"])}</a>' for o in ARTICLES if o is not a)
     return f"""<!doctype html><html lang="ar" dir="rtl"><head><script>if(location.hostname==="trioerp.pages.dev")location.replace("{SITE}"+location.pathname)</script>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(a['title'])} | برنامج تريو Trio ERP</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(a['title'])} | برنامج تريو Trio Business</title>
 <meta name="description" content="{e(a['desc'])}"><link rel="canonical" href="{url}"><meta property="og:type" content="article"><meta property="og:title" content="{e(a['title'])}">
 <meta property="og:description" content="{e(a['desc'])}"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/promo.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/logo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap">
 <style>{CSS} article p{{margin:0 0 12px}} article h2{{font-size:23px;margin:30px 0 10px}} .meta{{color:#c9d7e7;font-size:15px}}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script></head><body>
-<header><div class="in"><nav><a class="logo" href="/"><img src="/img/i-160bdf9b.webp" alt="Trio" width="38" height="38">Trio</a><a class="btn gold" href="/#order">اطلب الآن</a></nav>
+<header><div class="in"><nav><a class="logo" href="/"><img src="/img/i-160bdf9b.webp" alt="Trio" width="38" height="38">Trio</a><a class="btn gold" href="/business/#order">اطلب الآن</a></nav>
 <div class="hero" style="padding-bottom:34px"><p class="meta"><a href="/blog/">مقالات Trio</a> · {a['date']}</p><h1>{e(a['title'])}</h1><p>{e(a['desc'])}</p></div></div></header>
 <main class="in"><article>{secs}</article>
-<div class="cta"><h2>جرّب Trio بنفسك</h2><p>برنامج كاشير ومخازن وحسابات يعمل دون إنترنت — جرّبه في المتصفح الآن.</p><a class="btn gold" href="/demo/">جرّب الآن</a><a class="btn line" href="/#plans">الباقات</a></div>
+<div class="cta"><h2>جرّب Trio بنفسك</h2><p>برنامج كاشير ومخازن وحسابات يعمل دون إنترنت — جرّبه في المتصفح الآن.</p><a class="btn gold" href="/demo/">جرّب الآن</a><a class="btn line" href="/business/#plans">الباقات</a></div>
 <h2>مقالات أخرى</h2><div class="more">{more}</div></main><footer class="in">© Trio — <a href="/">الرئيسية</a> · <a href="/blog/">المقالات</a></footer></body></html>
 """
 
@@ -72,7 +72,7 @@ def index():
     return f"""<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>مقالات Trio — دليل اختيار وإدارة برامج الكاشير والمخازن | برنامج تريو</title><meta name="description" content="مقالات عملية لأصحاب المنشآت: اختيار برنامج الكاشير، وقفل الورديات، والانتقال من الأنظمة القديمة.">
 <link rel="canonical" href="{SITE}/blog/"><link rel="icon" type="image/png" href="/logo.png"><style>{CSS}</style></head><body>
-<header><div class="in"><nav><a class="logo" href="/"><img src="/img/i-160bdf9b.webp" alt="Trio" width="38" height="38">Trio</a><a class="btn gold" href="/#order">اطلب الآن</a></nav>
+<header><div class="in"><nav><a class="logo" href="/"><img src="/img/i-160bdf9b.webp" alt="Trio" width="38" height="38">Trio</a><a class="btn gold" href="/business/#order">اطلب الآن</a></nav>
 <div class="hero"><h1>مقالات Trio</h1><p>دليل عملي لإدارة منشأتك وبرنامجها.</p></div></div></header><main class="in"><div class="grid" style="margin-top:30px">{cards}</div></main>
 <footer class="in">© Trio — <a href="/">الرئيسية</a></footer></body></html>
 """
