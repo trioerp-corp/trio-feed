@@ -17,7 +17,7 @@ E = html.escape
 
 T = {
     "ar": dict(
-        dir="rtl", nav=["الرئيسية", "Trio Business", "Trio ERP", "الخدمات المالية والتحليل"], soon="قريبًا", now="متاح الآن", more="اعرف أكثر",
+        dir="rtl", signin="تسجيل الدخول", me="حسابي", new="إنشاء حساب", nav=["الرئيسية", "Trio Business", "Trio ERP", "الخدمات المالية والتحليل"], soon="قريبًا", now="متاح الآن", more="اعرف أكثر",
         ask="تواصل على واتساب", foot="© Trio — حلول برمجية ومالية للمنشآت والشركات",
         home=dict(
             title="Trio — حلول برمجية ومالية للمنشآت والشركات | برنامج تريو",
@@ -74,7 +74,7 @@ T = {
             req="اطلب الخدمة", reqmsg="أريد الاستفسار عن خدمة: "),
     ),
     "en": dict(
-        dir="ltr", nav=["Home", "Trio Business", "Trio ERP", "Financial services & analytics"], soon="Coming soon", now="Available now", more="Learn more",
+        dir="ltr", signin="Sign in", me="My account", new="Create account", nav=["Home", "Trio Business", "Trio ERP", "Financial services & analytics"], soon="Coming soon", now="Available now", more="Learn more",
         ask="Contact us on WhatsApp", foot="© Trio — software and financial solutions for businesses",
         home=dict(
             title="Trio — software and financial solutions for businesses",
@@ -131,7 +131,7 @@ T = {
             req="Request this service", reqmsg="I want to ask about: "),
     ),
     "fr": dict(
-        dir="ltr", nav=["Accueil", "Trio Business", "Trio ERP", "Services financiers et analyse"], soon="Bientôt", now="Disponible", more="En savoir plus",
+        dir="ltr", signin="Se connecter", me="Mon compte", new="Créer un compte", nav=["Accueil", "Trio Business", "Trio ERP", "Services financiers et analyse"], soon="Bientôt", now="Disponible", more="En savoir plus",
         ask="Contactez-nous sur WhatsApp", foot="© Trio — solutions logicielles et financières pour les entreprises",
         home=dict(
             title="Trio — solutions logicielles et financières pour les entreprises",
@@ -195,7 +195,8 @@ EXTRA = """.top{display:flex;align-items:center;justify-content:space-between;ga
 .badge{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;margin-inline-start:8px;vertical-align:middle}
 .b-now{background:#dff5ef;color:#0f7a5c}.b-soon{background:#fff1d6;color:#8a5a00}
 .prod{display:flex;flex-direction:column}.prod p{flex:1}.prod .btn{align-self:flex-start;margin-top:14px}
-ul.tick{list-style:none;padding:0;margin:8px 0 0}ul.tick li{padding-inline-start:24px;position:relative;margin-bottom:6px;color:#3d536c}
+.links a.acc{border:1.5px solid rgba(255,255,255,.35);margin-inline-start:4px}.links a.acc.new{background:#3cc2b5;color:#04213f;border-color:#3cc2b5;font-weight:700}
+.links a.acc.new:hover{background:#5fd6ca;color:#04213f}ul.tick{list-style:none;padding:0;margin:8px 0 0}ul.tick li{padding-inline-start:24px;position:relative;margin-bottom:6px;color:#3d536c}
 footer{padding:26px 18px 34px;text-align:center}ul.tick li:before{content:"✔";position:absolute;inset-inline-start:0;color:#17698f;font-weight:700}"""
 
 
@@ -210,7 +211,7 @@ def head(lg, x, title, desc, path, ld):
 <meta property="og:image" content="{SITE}/promo.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap">
-<style>{css}{EXTRA}</style><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script></head><body>"""
+<style>{css}{EXTRA}</style><script src="/assets/acct.js" defer></script><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script></head><body>"""
 
 
 def nav(lg, x, on, path):
@@ -219,8 +220,11 @@ def nav(lg, x, on, path):
     keys = ["home", "business", "erp", "services"]
     links = "".join(f'<a href="{h}"{" class=on" if k == on else ""}>{E(t)}</a>' for h, k, t in zip(hrefs, keys, x["nav"]))
     lng = "".join(f'<a href="{"" if l == "ar" else "/" + l}{path}"{" class=on" if l == lg else ""} hreflang="{l}">{n}</a>' for l, n in (("ar", "ع"), ("en", "EN"), ("fr", "FR")))
+    q = "" if lg == "ar" else f"lang={lg}"
+    acct = (f'<a id="acctLink" class="acc" data-me="{E(x["me"])}" href="/account/{"?" + q if q else ""}" title="{E(x["signin"])}"><span aria-hidden="true">👤</span><span class="al-t"> {E(x["signin"])}</span></a>'
+            f'<a class="acc new" href="/account/?new=1{"&" + q if q else ""}">{E(x["new"])}</a>')
     return f"""<header><div class="in"><div class="top"><a class="logo" href="{pre}/" style="display:flex;align-items:center;gap:10px;font:800 22px Alexandria,sans-serif;text-decoration:none">
-<img src="/img/i-160bdf9b.webp" alt="Trio" width="38" height="38">Trio</a><nav class="links">{links}<span class="links lng">{lng}</span></nav></div>"""
+<img src="/img/i-160bdf9b.webp" alt="Trio" width="38" height="38">Trio</a><nav class="links">{links}<span class="links lng">{lng}</span>{acct}</nav></div>"""
 
 
 def wa(text):
