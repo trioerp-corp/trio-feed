@@ -8,7 +8,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from make_company_pages import SITE, T, foot, head, nav, wa  # noqa: E402
 from make_seo_pages import ROOT  # noqa: E402
 
-BUNDLE_V = "1"  # bump when trio_basic.zip changes (cache busting)
+BUNDLE_V = "2"  # bump when trio_basic.zip changes (cache busting)
 
 CSS = """
 .tool{background:#fff;border:1px solid #dce5ef;border-radius:18px;padding:22px;margin:26px 0;box-shadow:0 8px 30px rgba(4,32,63,.06)}
@@ -19,7 +19,7 @@ CSS = """
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}.muted{color:#56677d;font-size:14px}
 .status{margin-top:12px;font-size:15px;color:#17698f;min-height:22px}.status.err{color:#b42318}
 .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:14px 0}.kp div{border:1px solid #dce5ef;border-radius:12px;padding:10px 12px;background:#fff}
-.kp b{display:block;font-size:22px;direction:ltr;unicode-bidi:plaintext;text-align:right}.kp span{font-size:13px;color:#56677d}
+.kp b{display:block;font-size:22px;direction:ltr;unicode-bidi:plaintext;text-align:left}[dir=rtl] .kp b{text-align:right}.kp span{font-size:13px;color:#56677d}
 table.r{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 18px}table.r th,table.r td{border-bottom:1px solid #e6edf4;padding:7px 8px;text-align:right;vertical-align:top}
 table.r thead th{background:#f4f7fb;font-weight:700}table.r td.n{direction:ltr;text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
 .v-good{color:#0f7a5c;font-weight:700}.v-ok{color:#8a5a00;font-weight:700}.v-weak{color:#b42318;font-weight:700}
@@ -35,14 +35,17 @@ select.mp{font:inherit;font-size:13px;padding:4px;border-radius:8px;border:1px s
 @media print{header,footer,.tabs,.drop,.row,.up,.noprint{display:none!important}.tool{border:0;box-shadow:none;padding:0}}
 """
 
+STR = {'ar': {'ready': 'جاهز ✔ — اختر ملفك', 'loading': 'جاري تجهيز أداة التحليل على جهازك… (أول مرة فقط، حوالي 20 ميجا)', 'bad_type': 'الملف لازم يكون Excel (xlsx) أو CSV', 'too_big': 'الملف أكبر من 40 ميجا — قسّمه أو تواصل معنا', 'running': 'جاري التحليل على جهازك…', 'done': 'تم التحليل في {s} ثانية — الملف لم يغادر جهازك', 'failed': 'تعذر تحليل الملف: ', 'net_sales': 'صافي المبيعات', 'growth': 'نمو ', 'net_profit': 'صافي الربح', 'margin': 'هامش ', 'current_ratio': 'نسبة التداول', 'cr_hint': 'الأصول المتداولة ÷ الالتزامات المتداولة', 'roe': 'العائد على حقوق الملكية', 'data_warn': 'تنبيه على البيانات:', 'calc': 'محسوب', 'vs': 'مقابل', 'diff': 'الفرق', 'warn_hint': 'غالبًا فيه حساب اتربط ببند غلط أو ناقص — راجع جدول ربط الحسابات تحت.', 'summary': 'الخلاصة', 'ratios': 'النسب المالية', 'verdict': 'الحكم', 'trend': 'الاتجاه', 'good': '● جيد', 'ok': '◐ مقبول', 'weak': '▲ ضعيف', 'no_int': 'لا توجد فوائد', 'days': ' يوم', 'be': 'نقطة التعادل', 'be_sales': 'مبيعات التعادل السنوية', 'monthly_': 'شهريًا ', 'mos': 'هامش الأمان', 'mos_hint': 'كم يمكن أن تقل المبيعات قبل الخسارة', 'cmr': 'نسبة هامش المساهمة', 'ol': 'الرافعة التشغيلية', 'ol_hint': 'زيادة 1٪ في المبيعات ترفع الربح بهذه النسبة', 'be_note': 'افتراض: تكلفة المبيعات متغيرة بالكامل ونصف مصروفات البيع متغير والباقي ثابت.', 'adv_fin': 'التحليل المالي المتقدم', 'adv_fin_d': 'قائمة التدفقات النقدية، مؤشرات التعثر وجودة الأرباح (Altman وPiotroski وBeneish)، توقعات 3–5 سنوات بثلاث سيناريوهات، محاكاة 10,000 سيناريو للمخاطر، وتقييم المنشأة — يقدمه فريق Trio في تقرير PDF وExcel.', 'is_': 'قائمة الدخل', 'bs_': 'قائمة المركز المالي', 'as_read': 'كما فُهمت من الملف', 'item': 'البند', 'mapping': 'ربط الحسابات بالبنود', 'map_weak': '{n} حساب يحتاج مراجعة (معروض أولًا). صحّح أي ربط ثم اضغط «أعد التحليل».', 'map_ok': 'كل الحسابات اتربطت بثقة.', 'acc_in_file': 'الحساب في الملف', 'line': 'البند', 'conf': 'الثقة', 'unmapped': '— غير مربوط —', 'show_all': 'عرض كل الحسابات', 'remap': 'أعد التحليل بالتصحيحات', 'total_sales': 'إجمالي المبيعات', 'invoices': 'عدد الفواتير', 'aov': 'متوسط الفاتورة ', 'daily': 'متوسط المبيعات اليومية', 'per_inv': ' صنف في الفاتورة', 'customers': 'العملاء المسجلون', 'walkin': 'بيع بدون عميل مسجل ', 'gm': 'هامش الربح الإجمالي', 'gm_hint': 'من عمود التكلفة', 'cols': 'تم التعرف على الأعمدة: ', 'valid': ' سطر صالح من ', 'clean_steps': 'خطوات تنظيف البيانات', 'monthly': 'المبيعات الشهرية', 'partial_note': 'النقطة المفرغة = شهر غير مكتمل في البيانات.', 'partial': ' (شهر غير مكتمل)', 'month': 'الشهر', 'sales': 'المبيعات', 'inv': 'الفواتير', 'mom': 'عن الشهر السابق', 'yoy': 'عن نفس الشهر العام الماضي', 'by_day': 'متوسط المبيعات حسب اليوم', 'by_hour': 'توزيع الفواتير على ساعات اليوم', 'top_item': 'أعلى الأصناف مبيعًا', 'top_category': 'المجموعات', 'top_branch': 'الفروع', 'abc': 'تصنيف الأصناف ABC/XYZ', 'cls': 'الفئة ', 'items_': ' صنف', 'of_sales': ' من المبيعات', 'share': 'النصيب', 'tip': 'التوصية', 'adv_data': 'تحليل البيانات المتقدم', 'adv_data_d': 'توقع المبيعات والكميات لكل صنف بدقة مختبرة، شرائح العملاء (RFM) ونسب رجوعهم، الأصناف التي تُشترى معًا، والأيام غير العادية — يقدمه فريق Trio في تقرير كامل.', 'ask_adv': 'اطلب التحليل المتقدم', 'want': 'أريد ', 'print_': 'حفظ التقرير PDF / طباعة', 'chart_label': 'المبيعات الشهرية', 'roles': {'date': 'التاريخ', 'invoice': 'الفاتورة', 'customer': 'العميل', 'item': 'الصنف', 'category': 'المجموعة', 'qty': 'الكمية', 'price': 'السعر', 'amount': 'القيمة', 'cost': 'التكلفة', 'branch': 'الفرع'}, 'pct': '٪'}, 'en': {'ready': 'Ready ✔ — choose your file', 'loading': 'Preparing the analysis tool on your device… (first time only, about 20 MB)', 'bad_type': 'The file must be Excel (xlsx) or CSV', 'too_big': 'The file is over 40 MB — split it or contact us', 'running': 'Analysing on your device…', 'done': 'Analysed in {s} s — the file never left your device', 'failed': 'Could not analyse the file: ', 'net_sales': 'Net sales', 'growth': 'growth ', 'net_profit': 'Net profit', 'margin': 'margin ', 'current_ratio': 'Current ratio', 'cr_hint': 'Current assets ÷ current liabilities', 'roe': 'Return on equity', 'data_warn': 'Data warning:', 'calc': 'computed', 'vs': 'vs', 'diff': 'difference', 'warn_hint': 'An account is probably mapped to the wrong line or missing — check the mapping table below.', 'summary': 'Summary', 'ratios': 'Financial ratios', 'verdict': 'Verdict', 'trend': 'Trend', 'good': '● Good', 'ok': '◐ Fair', 'weak': '▲ Weak', 'no_int': 'no interest', 'days': ' days', 'be': 'Break-even', 'be_sales': 'Annual break-even sales', 'monthly_': 'monthly ', 'mos': 'Margin of safety', 'mos_hint': 'how far sales can fall before a loss', 'cmr': 'Contribution margin ratio', 'ol': 'Operating leverage', 'ol_hint': 'a 1% rise in sales lifts profit by this many %', 'be_note': 'Assumption: cost of sales fully variable, half of selling expenses variable, the rest fixed.', 'adv_fin': 'Advanced financial analysis', 'adv_fin_d': 'Cash-flow statement, distress and earnings-quality scores (Altman, Piotroski, Beneish), 3–5 year forecasts in three scenarios, a 10,000-scenario risk simulation and a valuation — prepared by the Trio team as a PDF and Excel report.', 'is_': 'Income statement', 'bs_': 'Balance sheet', 'as_read': 'as read from the file', 'item': 'Line', 'mapping': 'Account mapping', 'map_weak': '{n} account(s) need a look (shown first). Correct any mapping, then press “Re-run”.', 'map_ok': 'All accounts were mapped with confidence.', 'acc_in_file': 'Account in the file', 'line': 'Line', 'conf': 'Confidence', 'unmapped': '— not mapped —', 'show_all': 'Show all accounts', 'remap': 'Re-run with corrections', 'total_sales': 'Total sales', 'invoices': 'Invoices', 'aov': 'average invoice ', 'daily': 'Average daily sales', 'per_inv': ' items per invoice', 'customers': 'Registered customers', 'walkin': 'sales without a registered customer ', 'gm': 'Gross margin', 'gm_hint': 'from the cost column', 'cols': 'Columns recognised: ', 'valid': ' valid lines of ', 'clean_steps': 'Data cleaning steps', 'monthly': 'Monthly sales', 'partial_note': 'Hollow point = incomplete month in the data.', 'partial': ' (incomplete month)', 'month': 'Month', 'sales': 'Sales', 'inv': 'Invoices', 'mom': 'vs previous month', 'yoy': 'vs same month last year', 'by_day': 'Average sales by weekday', 'by_hour': 'Invoices by hour of day', 'top_item': 'Top-selling items', 'top_category': 'Categories', 'top_branch': 'Branches', 'abc': 'ABC/XYZ item classification', 'cls': 'Class ', 'items_': ' items', 'of_sales': ' of sales', 'share': 'Share', 'tip': 'Recommendation', 'adv_data': 'Advanced data analysis', 'adv_data_d': 'Tested sales and quantity forecasts per item, customer segments (RFM) and retention, items bought together and unusual days — a full report by the Trio team.', 'ask_adv': 'Request the advanced analysis', 'want': 'I would like: ', 'print_': 'Save report as PDF / print', 'chart_label': 'Monthly sales', 'roles': {'date': 'date', 'invoice': 'invoice', 'customer': 'customer', 'item': 'item', 'category': 'category', 'qty': 'quantity', 'price': 'price', 'amount': 'amount', 'cost': 'cost', 'branch': 'branch'}, 'pct': '%'}, 'fr': {'ready': 'Prêt ✔ — choisissez votre fichier', 'loading': 'Préparation de l’outil sur votre appareil… (la première fois seulement, environ 20 Mo)', 'bad_type': 'Le fichier doit être Excel (xlsx) ou CSV', 'too_big': 'Le fichier dépasse 40 Mo — découpez-le ou contactez-nous', 'running': 'Analyse sur votre appareil…', 'done': 'Analysé en {s} s — le fichier n’a pas quitté votre appareil', 'failed': 'Analyse impossible : ', 'net_sales': 'Ventes nettes', 'growth': 'croissance ', 'net_profit': 'Résultat net', 'margin': 'marge ', 'current_ratio': 'Liquidité générale', 'cr_hint': 'Actif courant ÷ passif courant', 'roe': 'Rentabilité des capitaux propres', 'data_warn': 'Alerte sur les données :', 'calc': 'calculé', 'vs': 'contre', 'diff': 'écart', 'warn_hint': 'Un compte est sans doute mal affecté ou manquant — voir la table de correspondance ci-dessous.', 'summary': 'Synthèse', 'ratios': 'Ratios financiers', 'verdict': 'Avis', 'trend': 'Tendance', 'good': '● Bon', 'ok': '◐ Correct', 'weak': '▲ Faible', 'no_int': 'pas d’intérêts', 'days': ' jours', 'be': 'Point mort', 'be_sales': 'Chiffre d’affaires du point mort', 'monthly_': 'par mois ', 'mos': 'Marge de sécurité', 'mos_hint': 'baisse possible des ventes avant perte', 'cmr': 'Taux de marge sur coûts variables', 'ol': 'Levier opérationnel', 'ol_hint': '+1 % de ventes augmente le résultat de ce nombre de %', 'be_note': 'Hypothèse : coût des ventes entièrement variable, la moitié des frais commerciaux variable, le reste fixe.', 'adv_fin': 'Analyse financière avancée', 'adv_fin_d': 'Tableau des flux de trésorerie, scores de défaillance et de qualité des résultats (Altman, Piotroski, Beneish), prévisions à 3–5 ans en trois scénarios, simulation de 10 000 scénarios de risque et valorisation — rapport PDF et Excel par l’équipe Trio.', 'is_': 'Compte de résultat', 'bs_': 'Bilan', 'as_read': 'tel que lu dans le fichier', 'item': 'Poste', 'mapping': 'Correspondance des comptes', 'map_weak': '{n} compte(s) à vérifier (affichés en premier). Corrigez puis cliquez « Relancer ».', 'map_ok': 'Tous les comptes ont été affectés avec confiance.', 'acc_in_file': 'Compte du fichier', 'line': 'Poste', 'conf': 'Confiance', 'unmapped': '— non affecté —', 'show_all': 'Afficher tous les comptes', 'remap': 'Relancer avec les corrections', 'total_sales': 'Ventes totales', 'invoices': 'Factures', 'aov': 'panier moyen ', 'daily': 'Ventes moyennes par jour', 'per_inv': ' articles par facture', 'customers': 'Clients enregistrés', 'walkin': 'ventes sans client enregistré ', 'gm': 'Marge brute', 'gm_hint': 'd’après la colonne coût', 'cols': 'Colonnes reconnues : ', 'valid': ' lignes valides sur ', 'clean_steps': 'Étapes de nettoyage', 'monthly': 'Ventes mensuelles', 'partial_note': 'Point creux = mois incomplet dans les données.', 'partial': ' (mois incomplet)', 'month': 'Mois', 'sales': 'Ventes', 'inv': 'Factures', 'mom': 'vs mois précédent', 'yoy': 'vs même mois l’an dernier', 'by_day': 'Ventes moyennes par jour de semaine', 'by_hour': 'Factures par heure', 'top_item': 'Meilleures ventes', 'top_category': 'Catégories', 'top_branch': 'Points de vente', 'abc': 'Classement ABC/XYZ des articles', 'cls': 'Classe ', 'items_': ' articles', 'of_sales': ' des ventes', 'share': 'Part', 'tip': 'Recommandation', 'adv_data': 'Analyse de données avancée', 'adv_data_d': 'Prévisions testées des ventes et des quantités par article, segments clients (RFM) et fidélité, articles achetés ensemble et jours inhabituels — rapport complet par l’équipe Trio.', 'ask_adv': 'Demander l’analyse avancée', 'want': 'Je souhaite : ', 'print_': 'Enregistrer en PDF / imprimer', 'chart_label': 'Ventes mensuelles', 'roles': {'date': 'date', 'invoice': 'facture', 'customer': 'client', 'item': 'article', 'category': 'catégorie', 'qty': 'quantité', 'price': 'prix', 'amount': 'montant', 'cost': 'coût', 'branch': 'point de vente'}, 'pct': ' %'}}
+
 JS = r"""
 (function(){
+const S=__S__, LANG="__LANG__";
 const $=id=>document.getElementById(id);
 const ESC=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const N=(v,d=0)=>v==null||v==="inf"||v==="-inf"||isNaN(v)?"—":Number(v).toLocaleString("en-US",{maximumFractionDigits:d,minimumFractionDigits:d});
-const P=(v,d=1)=>v==null||isNaN(v)?"—":(v*100).toLocaleString("en-US",{maximumFractionDigits:d,minimumFractionDigits:d})+"٪";
-const U={"%":v=>P(v),"x":v=>v==="inf"?"لا توجد فوائد":N(v,2),"d":v=>v==null?"—":N(v)+" يوم","n":v=>N(v)};
-const VERD={good:["● جيد","v-good"],ok:["◐ مقبول","v-ok"],weak:["▲ ضعيف","v-weak"],na:["—",""],info:["",""]};
+const P=(v,d=1)=>v==null||isNaN(v)?"—":(v*100).toLocaleString("en-US",{maximumFractionDigits:d,minimumFractionDigits:d})+S.pct;
+const U={"%":v=>P(v),"x":v=>v==="inf"?S.no_int:N(v,2),"d":v=>v==null?"—":N(v)+S.days,"n":v=>N(v)};
+const VERD={good:[S.good,"v-good"],ok:[S.ok,"v-ok"],weak:[S.weak,"v-weak"],na:["—",""],info:["",""]};
 let tool="fin", worker=null, ready=null, lastFile=null, lastName="", mapping={};
 
 function gate(){
@@ -54,10 +57,10 @@ function boot(){
   if(ready) return ready;
   worker=new Worker("/tools/worker.js?v=__V__");
   ready=new Promise((res,rej)=>{
-    worker.onmessage=e=>{const m=e.data; if(m.type==="ready"){status("جاهز ✔ — اختر ملفك");res();} else if(m.type==="progress"){status(m.text);} else if(m.type==="error"&&!m.id){status(m.text,true);rej(m.text);} else if(m.id&&pend[m.id]){pend[m.id](m);delete pend[m.id];}};
+    worker.onmessage=e=>{const m=e.data; if(m.type==="ready"){status(S.ready);res();} else if(m.type==="progress"){status(m.text);} else if(m.type==="error"&&!m.id){status(m.text,true);rej(m.text);} else if(m.id&&pend[m.id]){pend[m.id](m);delete pend[m.id];}};
   });
-  status("جاري تجهيز أداة التحليل على جهازك… (أول مرة فقط، حوالي 20 ميجا)");
-  worker.postMessage({type:"init",bundle:"/tools/trio_basic.zip?v=__V__"});
+  status(S.loading);
+  worker.postMessage({type:"init",bundle:"/tools/trio_basic.zip?v=__V__",lang:LANG});
   return ready;
 }
 const pend={}; let seq=0;
@@ -65,7 +68,7 @@ function run(cmd,payload){return new Promise((res,rej)=>{const id=++seq; pend[id
 function status(t,err){const s=$("status"); s.textContent=t; s.classList.toggle("err",!!err);}
 
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{tool=b.dataset.t; document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));
-  $("hint-fin").classList.toggle("hide",tool!=="fin"); $("hint-sales").classList.toggle("hide",tool!=="sales"); $("out").innerHTML=""; mapping={}; if(ready) status("جاهز ✔ — اختر ملفك");});
+  $("hint-fin").classList.toggle("hide",tool!=="fin"); $("hint-sales").classList.toggle("hide",tool!=="sales"); $("out").innerHTML=""; mapping={}; if(ready) status(S.ready);});
 const drop=$("drop"), inp=$("file");
 drop.onclick=()=>inp.click();
 ["dragover","dragenter"].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.add("hover");}));
@@ -75,50 +78,50 @@ inp.onchange=()=>{if(inp.files[0]) take(inp.files[0]);};
 document.querySelectorAll("[data-sample]").forEach(a=>a.onclick=async e=>{e.preventDefault(); const r=await fetch(a.dataset.sample); const b=await r.blob(); take(new File([b],a.dataset.name));});
 
 async function take(f){
-  if(!/\.(xlsx|xlsm|csv)$/i.test(f.name)){status("الملف لازم يكون Excel (xlsx) أو CSV",true);return;}
-  if(f.size>40*1024*1024){status("الملف أكبر من 40 ميجا — قسّمه أو تواصل معنا",true);return;}
+  if(!/\.(xlsx|xlsm|csv)$/i.test(f.name)){status(S.bad_type,true);return;}
+  if(f.size>40*1024*1024){status(S.too_big,true);return;}
   lastFile=new Uint8Array(await f.arrayBuffer()); lastName=f.name; mapping={}; analyse();
 }
 async function analyse(){
-  try{ await boot(); status("جاري التحليل على جهازك…"); $("out").innerHTML="";
+  try{ await boot(); status(S.running); $("out").innerHTML="";
     const t0=performance.now();
-    const r=await run(tool,{bytes:lastFile,name:lastName,mapping:JSON.stringify(mapping)});
-    status(`تم التحليل في ${((performance.now()-t0)/1000).toFixed(1)} ثانية — الملف لم يغادر جهازك`);
+    const r=await run(tool,{bytes:lastFile,name:lastName,mapping:JSON.stringify(mapping),lang:LANG});
+    status(S.done.replace("{s}",((performance.now()-t0)/1000).toFixed(1)));
     tool==="fin"?renderFin(r):renderSales(r);
-  }catch(e){status("تعذر تحليل الملف: "+e,true);}
+  }catch(e){status(S.failed+e,true);}
 }
 
 /* ---------- financial ---------- */
 function renderFin(r){
   const ps=r.periods, last=ps[ps.length-1], t=r.totals[last], R={}; r.ratios.forEach(x=>R[x.key]=x);
   const g=R.revenue_growth.values[ps.length-1];
-  let h=`<div class="kp"><div><span>صافي المبيعات</span><b>${N(t.revenue_net)}</b><span>${g==null?"":"نمو "+P(g)}</span></div>
-  <div><span>صافي الربح</span><b>${N(t.net_income)}</b><span>هامش ${P(R.net_margin.values[ps.length-1])}</span></div>
-  <div><span>نسبة التداول</span><b>${N(R.current_ratio.values[ps.length-1],2)}</b><span>الأصول المتداولة ÷ الالتزامات المتداولة</span></div>
-  <div><span>العائد على حقوق الملكية</span><b>${P(R.roe.values[ps.length-1])}</b><span>${ESC(last)}</span></div></div>`;
+  let h=`<div class="kp"><div><span>${S.net_sales}</span><b>${N(t.revenue_net)}</b><span>${g==null?"":S.growth+P(g)}</span></div>
+  <div><span>${S.net_profit}</span><b>${N(t.net_income)}</b><span>${S.margin}${P(R.net_margin.values[ps.length-1])}</span></div>
+  <div><span>${S.current_ratio}</span><b>${N(R.current_ratio.values[ps.length-1],2)}</b><span>${S.cr_hint}</span></div>
+  <div><span>${S.roe}</span><b>${P(R.roe.values[ps.length-1])}</b><span>${ESC(last)}</span></div></div>`;
   const bad=r.checks.filter(c=>!c.ok);
-  if(bad.length) h+=`<div class="warn"><b>تنبيه على البيانات:</b><br>${bad.map(c=>`${ESC(c.period)}: ${ESC(c.check)} — محسوب ${N(c.ours)} مقابل ${N(c.given)}، الفرق ${N(c.diff)}`).join("<br>")}<br><small>غالبًا فيه حساب اتربط ببند غلط أو ناقص — راجع جدول ربط الحسابات تحت.</small></div>`;
+  if(bad.length) h+=`<div class="warn"><b>${S.data_warn}</b><br>${bad.map(c=>`${ESC(c.period)}: ${ESC(c.check)} — ${S.calc} ${N(c.ours)} ${S.vs} ${N(c.given)}، ${S.diff} ${N(c.diff)}`).join("<br>")}<br><small>${S.warn_hint}</small></div>`;
   if(r.notes.length) h+=`<div class="warn">${r.notes.map(ESC).join("<br>")}</div>`;
-  h+=`<h3 class="s">الخلاصة</h3><ul class="nt">${r.commentary.map(c=>`<li><i class="${(VERD[c.level]||VERD.info)[1]}">${c.level==="good"?"●":c.level==="ok"?"◐":c.level==="weak"?"▲":"•"}</i><b>${ESC(c.area)}:</b> ${ESC(c.text)}</li>`).join("")}</ul>`;
+  h+=`<h3 class="s">${S.summary}</h3><ul class="nt">${r.commentary.map(c=>`<li><i class="${(VERD[c.level]||VERD.info)[1]}">${c.level==="good"?"●":c.level==="ok"?"◐":c.level==="weak"?"▲":"•"}</i><b>${ESC(c.area)}:</b> ${ESC(c.text)}</li>`).join("")}</ul>`;
   const groups=[...new Set(r.ratios.map(x=>x.group))];
-  h+=`<h3 class="s">النسب المالية</h3>`;
-  groups.forEach(gr=>{h+=`<table class="r"><thead><tr><th>${ESC(gr)}</th>${ps.map(p=>`<th>${ESC(p)}</th>`).join("")}<th>الحكم</th><th>الاتجاه</th></tr></thead><tbody>`+
+  h+=`<h3 class="s">${S.ratios}</h3>`;
+  groups.forEach(gr=>{h+=`<table class="r"><thead><tr><th>${ESC(gr)}</th>${ps.map(p=>`<th>${ESC(p)}</th>`).join("")}<th>${S.verdict}</th><th>${S.trend}</th></tr></thead><tbody>`+
     r.ratios.filter(x=>x.group===gr).map(x=>`<tr title="${ESC(x.formula)}"><td>${ESC(x.name)}<br><small class="muted">${ESC(x.formula)}</small></td>${x.values.map(v=>`<td class="n">${U[x.unit](v)}</td>`).join("")}<td class="${VERD[x.verdict][1]}">${VERD[x.verdict][0]}</td><td>${ESC(x.trend)}</td></tr>`).join("")+`</tbody></table>`;});
   const be=r.breakeven;
-  h+=`<h3 class="s">نقطة التعادل (${ESC(be.period)})</h3><div class="kp"><div><span>مبيعات التعادل السنوية</span><b>${N(be.breakeven_sales)}</b><span>شهريًا ${N(be.breakeven_monthly)}</span></div>
-  <div><span>هامش الأمان</span><b>${P(be.margin_of_safety)}</b><span>كم يمكن أن تقل المبيعات قبل الخسارة</span></div><div><span>نسبة هامش المساهمة</span><b>${P(be.contribution_margin_ratio)}</b><span></span></div>
-  <div><span>الرافعة التشغيلية</span><b>${N(be.operating_leverage,2)}</b><span>زيادة 1٪ في المبيعات ترفع الربح بهذه النسبة</span></div></div>
-  <p class="muted">افتراض: تكلفة المبيعات متغيرة بالكامل ونصف مصروفات البيع متغير والباقي ثابت.</p>`;
-  h+=up("التحليل المالي المتقدم","قائمة التدفقات النقدية، مؤشرات التعثر وجودة الأرباح (Altman وPiotroski وBeneish)، توقعات 3–5 سنوات بثلاث سيناريوهات، محاكاة 10,000 سيناريو للمخاطر، وتقييم المنشأة — يقدمه فريق Trio في تقرير PDF وExcel.");
+  h+=`<h3 class="s">${S.be} (${ESC(be.period)})</h3><div class="kp"><div><span>${S.be_sales}</span><b>${N(be.breakeven_sales)}</b><span>${S.monthly_}${N(be.breakeven_monthly)}</span></div>
+  <div><span>${S.mos}</span><b>${P(be.margin_of_safety)}</b><span>${S.mos_hint}</span></div><div><span>${S.cmr}</span><b>${P(be.contribution_margin_ratio)}</b><span></span></div>
+  <div><span>${S.ol}</span><b>${N(be.operating_leverage,2)}</b><span>${S.ol_hint}</span></div></div>
+  <p class="muted">${S.be_note}</p>`;
+  h+=up(S.adv_fin,S.adv_fin_d);
   ["is","bs"].forEach(st=>{const rows=r.statements[st]; if(!rows.length) return;
-    h+=`<h3 class="s">${st==="is"?"قائمة الدخل":"قائمة المركز المالي"} كما فُهمت من الملف</h3><table class="r"><thead><tr><th>البند</th>${ps.map(p=>`<th>${ESC(p)}</th>`).join("")}</tr></thead><tbody>${rows.map(x=>`<tr><td>${ESC(x.label)}</td>${x.values.map(v=>`<td class="n">${N(v)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;});
+    h+=`<h3 class="s">${st==="is"?S.is_:S.bs_} ${S.as_read}</h3><table class="r"><thead><tr><th>${S.item}</th>${ps.map(p=>`<th>${ESC(p)}</th>`).join("")}</tr></thead><tbody>${rows.map(x=>`<tr><td>${ESC(x.label)}</td>${x.values.map(v=>`<td class="n">${N(v)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;});
   const opts=r.line_options;
   const rows=r.mapping.filter(m=>!m.total);
   const weak=rows.filter(m=>!m.line||m.conf<0.9);
-  h+=`<h3 class="s">ربط الحسابات بالبنود</h3><p class="muted">${weak.length?`${weak.length} حساب يحتاج مراجعة (معروض أولًا). صحّح أي ربط ثم اضغط «أعد التحليل».`:"كل الحسابات اتربطت بثقة."}</p>
-  <table class="r"><thead><tr><th>الحساب في الملف</th><th>البند</th><th>الثقة</th></tr></thead><tbody>`+
-  weak.concat(rows.filter(m=>m.line&&m.conf>=0.9)).map((m,i)=>`<tr class="${i>=weak.length?"mrow-ok hide":""}"><td>${ESC(m.source)}</td><td><select class="mp" data-src="${ESC(m.source)}"><option value="">— غير مربوط —</option>${opts.map(o=>`<option value="${o.key}" ${o.key===m.line?"selected":""}>${ESC(o.label)}</option>`).join("")}</select></td><td>${m.line?Math.round(m.conf*100)+"٪":"—"}</td></tr>`).join("")+
-  `</tbody></table><div class="row noprint"><button class="btn line" id="showAll" type="button" style="color:#04203f;border-color:#9fb6cc">عرض كل الحسابات</button><button class="btn brand" id="remap" type="button">أعد التحليل بالتصحيحات</button></div>`;
+  h+=`<h3 class="s">${S.mapping}</h3><p class="muted">${weak.length?S.map_weak.replace("{n}",weak.length):S.map_ok}</p>
+  <table class="r"><thead><tr><th>${S.acc_in_file}</th><th>${S.line}</th><th>${S.conf}</th></tr></thead><tbody>`+
+  weak.concat(rows.filter(m=>m.line&&m.conf>=0.9)).map((m,i)=>`<tr class="${i>=weak.length?"mrow-ok hide":""}"><td>${ESC(m.source)}</td><td><select class="mp" data-src="${ESC(m.source)}"><option value="">${S.unmapped}</option>${opts.map(o=>`<option value="${o.key}" ${o.key===m.line?"selected":""}>${ESC(o.label)}</option>`).join("")}</select></td><td>${m.line?Math.round(m.conf*100)+S.pct:"—"}</td></tr>`).join("")+
+  `</tbody></table><div class="row noprint"><button class="btn line" id="showAll" type="button" style="color:#04203f;border-color:#9fb6cc">${S.show_all}</button><button class="btn brand" id="remap" type="button">${S.remap}</button></div>`;
   h+=printBtn(); $("out").innerHTML=h;
   $("showAll").onclick=()=>document.querySelectorAll(".mrow-ok").forEach(x=>x.classList.toggle("hide"));
   $("remap").onclick=()=>{document.querySelectorAll("select.mp").forEach(s=>{const orig=r.mapping.find(m=>m.source===s.dataset.src); if(s.value&&(!orig||orig.line!==s.value)) mapping[s.dataset.src]=s.value;}); analyse();};
@@ -137,35 +140,35 @@ function lineChart(pts){ // pts: [{label,value,partial}]
   const path=pts.map((p,i)=>(i?"L":"M")+xs[i].toFixed(1)+","+y(p.value||0).toFixed(1)).join("");
   const dots=pts.map((p,i)=>`<circle cx="${xs[i]}" cy="${y(p.value||0)}" r="4" fill="${p.partial?"#fff":"#257de0"}" stroke="#257de0" stroke-width="2"/>`).join("");
   const hits=pts.map((p,i)=>`<rect data-i="${i}" x="${xs[i]-(W-L-R)/Math.max(pts.length,1)/2}" y="${T}" width="${(W-L-R)/Math.max(pts.length,1)}" height="${H-T-B}" fill="transparent"/>`).join("");
-  return `<div class="chart" data-pts='${ESC(JSON.stringify(pts))}'><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="المبيعات الشهرية">${ticks}${xl}<path d="${path}" fill="none" stroke="#257de0" stroke-width="2"/>${dots}<line class="cx" y1="${T}" y2="${H-B}" stroke="#9aa5b1" stroke-dasharray="3 3" visibility="hidden"/>${hits}</svg><div class="tip"></div></div>`;}
+  return `<div class="chart" data-pts='${ESC(JSON.stringify(pts))}'><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${S.chart_label}">${ticks}${xl}<path d="${path}" fill="none" stroke="#257de0" stroke-width="2"/>${dots}<line class="cx" y1="${T}" y2="${H-B}" stroke="#9aa5b1" stroke-dasharray="3 3" visibility="hidden"/>${hits}</svg><div class="tip"></div></div>`;}
 function wireCharts(){document.querySelectorAll(".chart").forEach(c=>{const pts=JSON.parse(c.dataset.pts), tip=c.querySelector(".tip"), svg=c.querySelector("svg"), cx=c.querySelector(".cx");
   c.querySelectorAll("rect[data-i]").forEach(r=>{r.onmouseenter=()=>{const i=+r.dataset.i,p=pts[i], x=+r.getAttribute("x")+ +r.getAttribute("width")/2;
     cx.setAttribute("x1",x);cx.setAttribute("x2",x);cx.setAttribute("visibility","visible");
     const k=svg.getBoundingClientRect().width/760; tip.style.left=(x*k)+"px"; tip.style.top="30px"; tip.style.display="block";
-    tip.textContent=`${p.label}: ${N(p.value)}${p.partial?" (شهر غير مكتمل)":""}`;};
+    tip.textContent=`${p.label}: ${N(p.value)}${p.partial?S.partial:""}`;};
     r.onmouseleave=()=>{tip.style.display="none";cx.setAttribute("visibility","hidden");};});});}
 function renderSales(r){
   const s=r.summary;
-  let h=`<div class="kp"><div><span>إجمالي المبيعات</span><b>${N(s.revenue)}</b><span>${ESC(s.first)} → ${ESC(s.last)}</span></div>
-  <div><span>عدد الفواتير</span><b>${N(s.invoices)}</b><span>متوسط الفاتورة ${N(s.aov)}</span></div>
-  <div><span>متوسط المبيعات اليومية</span><b>${N(s.daily_revenue)}</b><span>${N(s.items_per_invoice,1)} صنف في الفاتورة</span></div>
-  <div><span>العملاء المسجلون</span><b>${s.customers==null?"—":N(s.customers)}</b><span>${s.walk_in_share==null?"":"بيع بدون عميل مسجل "+P(s.walk_in_share)}</span></div>
-  ${s.gross_margin==null?"":`<div><span>هامش الربح الإجمالي</span><b>${P(s.gross_margin)}</b><span>من عمود التكلفة</span></div>`}</div>`;
-  h+=`<p class="muted">تم التعرف على الأعمدة: ${Object.entries(r.roles).map(([k,v])=>`${ESC(v)} ← ${({date:"التاريخ",invoice:"الفاتورة",customer:"العميل",item:"الصنف",category:"المجموعة",qty:"الكمية",price:"السعر",amount:"القيمة",cost:"التكلفة",branch:"الفرع"})[k]||k}`).join("، ")} · ${N(r.rows_out)} سطر صالح من ${N(r.rows_in)}</p>`;
-  if(r.log.length) h+=`<details><summary class="muted">خطوات تنظيف البيانات (${r.log.length})</summary><table class="r">${r.log.map(x=>`<tr><td>${ESC(x.step)}</td><td class="n">${N(x.rows)}</td></tr>`).join("")}</table></details>`;
-  h+=`<h3 class="s">المبيعات الشهرية</h3>`+lineChart(r.monthly.map(m=>({label:m.month,value:m.revenue,partial:m.partial})));
-  if(r.monthly.some(m=>m.partial)) h+=`<p class="muted">النقطة المفرغة = شهر غير مكتمل في البيانات.</p>`;
-  h+=`<table class="r"><thead><tr><th>الشهر</th><th>المبيعات</th><th>الفواتير</th><th>متوسط الفاتورة</th><th>عن الشهر السابق</th><th>عن نفس الشهر العام الماضي</th></tr></thead><tbody>${r.monthly.slice(-12).map(m=>`<tr><td>${ESC(m.month)}</td><td class="n">${N(m.revenue)}</td><td class="n">${N(m.invoices)}</td><td class="n">${N(m.aov)}</td><td class="n">${P(m.mom)}</td><td class="n">${P(m.yoy)}</td></tr>`).join("")}</tbody></table>`;
-  h+=`<h3 class="s">متوسط المبيعات حسب اليوم</h3>`+bars(r.weekday,v=>N(v));
-  if(r.hour.length) h+=`<h3 class="s">توزيع الفواتير على ساعات اليوم</h3>`+bars(r.hour,v=>P(v,0));
-  [["top_item","أعلى الأصناف مبيعًا"],["top_category","المجموعات"],["top_branch","الفروع"]].forEach(([k,t])=>{if(r[k]&&r[k].length) h+=`<h3 class="s">${t}</h3>`+bars(r[k].map(x=>({label:x.label,value:x.revenue})),v=>N(v));});
-  if(r.abc){h+=`<h3 class="s">تصنيف الأصناف ABC/XYZ</h3><div class="kp">${r.abc_counts.map(c=>`<div><span>الفئة ${c.cls}</span><b>${N(c.items)} صنف</b><span>${P(c.share)} من المبيعات</span></div>`).join("")}</div>
-    <table class="r"><thead><tr><th>الصنف</th><th>المبيعات</th><th>النصيب</th><th>ABC</th><th>XYZ</th><th>التوصية</th></tr></thead><tbody>${r.abc.map(x=>`<tr><td>${ESC(x.item)}</td><td class="n">${N(x.revenue)}</td><td class="n">${P(x.share)}</td><td>${x.abc}</td><td>${x.xyz||""}</td><td><small>${ESC(x.tip||"")}</small></td></tr>`).join("")}</tbody></table>`;}
-  h+=up("تحليل البيانات المتقدم","توقع المبيعات والكميات لكل صنف بدقة مختبرة، شرائح العملاء (RFM) ونسب رجوعهم، الأصناف التي تُشترى معًا، والأيام غير العادية — يقدمه فريق Trio في تقرير كامل.");
+  let h=`<div class="kp"><div><span>${S.total_sales}</span><b>${N(s.revenue)}</b><span>${ESC(s.first)} → ${ESC(s.last)}</span></div>
+  <div><span>${S.invoices}</span><b>${N(s.invoices)}</b><span>${S.aov}${N(s.aov)}</span></div>
+  <div><span>${S.daily}</span><b>${N(s.daily_revenue)}</b><span>${N(s.items_per_invoice,1)}${S.per_inv}</span></div>
+  <div><span>${S.customers}</span><b>${s.customers==null?"—":N(s.customers)}</b><span>${s.walk_in_share==null?"":S.walkin+P(s.walk_in_share)}</span></div>
+  ${s.gross_margin==null?"":`<div><span>${S.gm}</span><b>${P(s.gross_margin)}</b><span>${S.gm_hint}</span></div>`}</div>`;
+  h+=`<p class="muted">${S.cols}${Object.entries(r.roles).map(([k,v])=>`${ESC(v)} ← ${S.roles[k]||k}`).join(LANG==="ar"?"، ":", ")} · ${N(r.rows_out)}${S.valid}${N(r.rows_in)}</p>`;
+  if(r.log.length) h+=`<details><summary class="muted">${S.clean_steps} (${r.log.length})</summary><table class="r">${r.log.map(x=>`<tr><td>${ESC(x.step)}</td><td class="n">${N(x.rows)}</td></tr>`).join("")}</table></details>`;
+  h+=`<h3 class="s">${S.monthly}</h3>`+lineChart(r.monthly.map(m=>({label:m.month,value:m.revenue,partial:m.partial})));
+  if(r.monthly.some(m=>m.partial)) h+=`<p class="muted">${S.partial_note}</p>`;
+  h+=`<table class="r"><thead><tr><th>${S.month}</th><th>${S.sales}</th><th>${S.inv}</th><th>${S.aov}</th><th>${S.mom}</th><th>${S.yoy}</th></tr></thead><tbody>${r.monthly.slice(-12).map(m=>`<tr><td>${ESC(m.month)}</td><td class="n">${N(m.revenue)}</td><td class="n">${N(m.invoices)}</td><td class="n">${N(m.aov)}</td><td class="n">${P(m.mom)}</td><td class="n">${P(m.yoy)}</td></tr>`).join("")}</tbody></table>`;
+  h+=`<h3 class="s">${S.by_day}</h3>`+bars(r.weekday,v=>N(v));
+  if(r.hour.length) h+=`<h3 class="s">${S.by_hour}</h3>`+bars(r.hour,v=>P(v,0));
+  [["top_item",S.top_item],["top_category",S.top_category],["top_branch",S.top_branch]].forEach(([k,t])=>{if(r[k]&&r[k].length) h+=`<h3 class="s">${t}</h3>`+bars(r[k].map(x=>({label:x.label,value:x.revenue})),v=>N(v));});
+  if(r.abc){h+=`<h3 class="s">${S.abc}</h3><div class="kp">${r.abc_counts.map(c=>`<div><span>${S.cls}${c.cls}</span><b>${N(c.items)}${S.items_}</b><span>${P(c.share)}${S.of_sales}</span></div>`).join("")}</div>
+    <table class="r"><thead><tr><th>${S.roles.item}</th><th>${S.sales}</th><th>${S.share}</th><th>ABC</th><th>XYZ</th><th>${S.tip}</th></tr></thead><tbody>${r.abc.map(x=>`<tr><td>${ESC(x.item)}</td><td class="n">${N(x.revenue)}</td><td class="n">${P(x.share)}</td><td>${x.abc}</td><td>${x.xyz||""}</td><td><small>${ESC(x.tip||"")}</small></td></tr>`).join("")}</tbody></table>`;}
+  h+=up(S.adv_data,S.adv_data_d);
   h+=printBtn(); $("out").innerHTML=h; wireCharts(); wirePrint();
 }
-function up(t,d){return `<div class="up noprint"><h3>${t}</h3><p>${d}</p><a class="btn gold" href="https://wa.me/__WA__?text=${encodeURIComponent("أريد "+t)}" rel="noopener">اطلب التحليل المتقدم</a></div>`;}
-function printBtn(){return `<div class="row noprint"><button class="btn brand" id="pr" type="button">حفظ التقرير PDF / طباعة</button></div>`;}
+function up(t,d){return `<div class="up noprint"><h3>${t}</h3><p>${d}</p><a class="btn gold" href="https://wa.me/__WA__?text=${encodeURIComponent(S.want+t)}" rel="noopener">${S.ask_adv}</a></div>`;}
+function printBtn(){return `<div class="row noprint"><button class="btn brand" id="pr" type="button">${S.print_}</button></div>`;}
 function wirePrint(){const b=$("pr"); if(b) b.onclick=()=>window.print();}
 document.addEventListener("DOMContentLoaded",gate);
 })();
@@ -193,47 +196,79 @@ onmessage = async (e) => {
     const path = "/work/in" + ext;
     py.FS.writeFile(path, m.bytes);
     const W = py.pyimport("trio_web");
-    const json = m.type === "fin" ? W.analyze_fin(path, m.mapping || "{}") : W.analyze_sales(path);
+    const json = m.type === "fin" ? W.analyze_fin(path, m.mapping || "{}", m.lang || "ar") : W.analyze_sales(path, m.lang || "ar");
     postMessage({ type: "result", id: m.id, json });
   } catch (err) {
     let t = String(err && err.message || err);
     const last = t.trim().split("\n").filter(Boolean).pop() || t;
-    postMessage({ type: "error", id: m.id, text: last.replace(/^\w+Error: /, "") });
+    postMessage({ type: "error", id: m.id, text: last.replace(/^[\w.]*(Error|ToolError): /, "") });
   }
 };
 """
 
 
-def page():
-    x = T["ar"]
-    title = "أداة التحليل المالي وتحليل المبيعات أونلاين | Trio"
-    desc = "ارفع ميزان المراجعة أو القوائم المالية أو ملف المبيعات واحصل على تحليل فوري: النسب المالية بحكم واتجاه، نقطة التعادل، المبيعات الشهرية، أعلى الأصناف وتصنيف ABC — والتحليل يتم على جهازك."
-    ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": "Trio — أداة التحليل", "url": f"{SITE}/tools/", "applicationCategory": "BusinessApplication",
-          "operatingSystem": "Web", "publisher": {"@id": f"{SITE}/#org"}, "description": desc}
-    h = head("ar", x, title, desc, "/tools/", ld).replace("</head>", f"<style>{CSS}</style></head>")
-    h = h.replace('<link rel="alternate" hreflang="en" href="https://triocorp.net/en/tools/"><link rel="alternate" hreflang="fr" href="https://triocorp.net/fr/tools/">', "")
-    body = nav("ar", x, "services", "/").replace('href="/en/"', 'href="/en/services/"').replace('href="/fr/"', 'href="/fr/services/"')
-    body += """<div class="hero"><h1>أداة التحليل أونلاين</h1><p>ارفع ملفك واحصل على تحليل فوري — <b>التحليل يتم على جهازك، والملف لا يُرفع لأي سيرفر.</b></p></div></div></header>
+PAGE = {
+    "ar": dict(title="أداة التحليل المالي وتحليل المبيعات أونلاين | Trio",
+               desc="ارفع ميزان المراجعة أو القوائم المالية أو ملف المبيعات واحصل على تحليل فوري: النسب المالية بحكم واتجاه، نقطة التعادل، المبيعات الشهرية، أعلى الأصناف وتصنيف ABC — والتحليل يتم على جهازك.",
+               h1="أداة التحليل أونلاين", lead="ارفع ملفك واحصل على تحليل فوري — <b>التحليل يتم على جهازك، والملف لا يُرفع لأي سيرفر.</b>",
+               gate="سجّل دخولك لاستخدام الأداة", free="الأداة مجانية خلال فترة الإطلاق لأصحاب الحسابات.", signin="تسجيل الدخول", signup="إنشاء حساب مجاني",
+               t_fin="التحليل المالي", t_sales="تحليل المبيعات",
+               h_fin="ارفع <b>ميزان المراجعة</b> (اسم الحساب + مدين ودائن، أو رصيد) أو <b>القوائم المالية</b> (البنود في صفوف والسنوات في أعمدة). سنتين في نفس الملف تعطي تحليلًا أدق (الاتجاه والمتوسطات).",
+               h_sales="ارفع ملف المبيعات من أي برنامج: تاريخ + قيمة (أو كمية وسعر)، ويفضل رقم الفاتورة والصنف والعميل. الأعمدة تُعرف تلقائيًا بالعربي أو الإنجليزي.",
+               sample="جرّب بملف نموذجي", s_fin="قوائم مالية نموذجية.xlsx", s_sales="مبيعات نموذجية.xlsx", drop="اسحب الملف هنا أو اضغط للاختيار", drop2="Excel (xlsx) أو CSV — حتى 40 ميجا",
+               app="Trio — أداة التحليل"),
+    "en": dict(title="Online financial and sales analysis tool | Trio",
+               desc="Upload a trial balance, financial statements or a sales file and get an instant analysis: ratios with verdicts and trends, break-even, monthly sales, top items and ABC — all computed on your device.",
+               h1="Online analysis tool", lead="Upload your file and get an instant analysis — <b>it runs on your device; the file is never uploaded to a server.</b>",
+               gate="Sign in to use the tool", free="The tool is free for account holders during the launch period.", signin="Sign in", signup="Create a free account",
+               t_fin="Financial analysis", t_sales="Sales analysis",
+               h_fin="Upload a <b>trial balance</b> (account name + debit and credit, or a balance) or <b>financial statements</b> (lines in rows, years in columns). Two years in one file give a better analysis (trends and averages). Arabic or English account names.",
+               h_sales="Upload a sales export from any program: date + amount (or quantity and price); invoice number, item and customer help. Columns are recognised automatically in English or Arabic.",
+               sample="Try a sample file", s_fin="sample-statements.xlsx", s_sales="sample-sales.xlsx", drop="Drop the file here or click to choose", drop2="Excel (xlsx) or CSV — up to 40 MB",
+               app="Trio — analysis tool"),
+    "fr": dict(title="Outil d’analyse financière et des ventes en ligne | Trio",
+               desc="Téléversez une balance, des états financiers ou un fichier de ventes et obtenez une analyse immédiate : ratios avec avis et tendance, point mort, ventes mensuelles, meilleurs articles et ABC — calculés sur votre appareil.",
+               h1="Outil d’analyse en ligne", lead="Déposez votre fichier et obtenez une analyse immédiate — <b>tout se fait sur votre appareil ; le fichier n’est jamais envoyé.</b>",
+               gate="Connectez-vous pour utiliser l’outil", free="L’outil est gratuit pour les titulaires d’un compte pendant le lancement.", signin="Se connecter", signup="Créer un compte gratuit",
+               t_fin="Analyse financière", t_sales="Analyse des ventes",
+               h_fin="Déposez une <b>balance</b> (intitulé + débit et crédit, ou solde) ou des <b>états financiers</b> (postes en lignes, années en colonnes). Deux exercices dans le même fichier donnent une meilleure analyse. Intitulés en français, anglais ou arabe.",
+               h_sales="Déposez un export des ventes de n’importe quel logiciel : date + montant (ou quantité et prix) ; numéro de facture, article et client sont utiles. Colonnes reconnues automatiquement.",
+               sample="Essayer avec un fichier exemple", s_fin="exemple-etats.xlsx", s_sales="exemple-ventes.xlsx", drop="Déposez le fichier ici ou cliquez pour choisir", drop2="Excel (xlsx) ou CSV — jusqu’à 40 Mo",
+               app="Trio — outil d’analyse"),
+}
+
+
+def page(lg="ar"):
+    x, t = T[lg], PAGE[lg]
+    pre = "" if lg == "ar" else "/" + lg
+    q = "" if lg == "ar" else f"&lang={lg}"
+    ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": t["app"], "url": f"{SITE}{pre}/tools/", "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web", "publisher": {"@id": f"{SITE}/#org"}, "description": t["desc"], "inLanguage": lg}
+    h = head(lg, x, t["title"], t["desc"], "/tools/", ld).replace("</head>", f"<style>{CSS}</style></head>")
+    body = nav(lg, x, "services", "/tools/")
+    body += f"""<div class="hero"><h1>{t['h1']}</h1><p>{t['lead']}</p></div></div></header>
 <main class="in"><div class="tool">
-<div id="gate" class="hide" style="text-align:center;padding:16px 0"><h2 style="margin-top:0">سجّل دخولك لاستخدام الأداة</h2>
-<p class="muted">الأداة مجانية خلال فترة الإطلاق لأصحاب الحسابات.</p>
-<div class="row" style="justify-content:center"><a class="btn brand" href="/account/?next=/tools/">تسجيل الدخول</a><a class="btn gold" href="/account/?new=1&next=/tools/">إنشاء حساب مجاني</a></div></div>
+<div id="gate" class="hide" style="text-align:center;padding:16px 0"><h2 style="margin-top:0">{t['gate']}</h2>
+<p class="muted">{t['free']}</p>
+<div class="row" style="justify-content:center"><a class="btn brand" href="/account/?next={pre}/tools/{q}">{t['signin']}</a><a class="btn gold" href="/account/?new=1&next={pre}/tools/{q}">{t['signup']}</a></div></div>
 <div id="app" class="hide">
-<div class="tabs"><button class="on" data-t="fin" type="button">التحليل المالي</button><button data-t="sales" type="button">تحليل المبيعات</button></div>
-<div id="hint-fin" class="muted">ارفع <b>ميزان المراجعة</b> (اسم الحساب + مدين ودائن، أو رصيد) أو <b>القوائم المالية</b> (البنود في صفوف والسنوات في أعمدة). سنتين في نفس الملف تعطي تحليلًا أدق (الاتجاه والمتوسطات).
- <a href="#" data-sample="/tools/samples/fin-sample.xlsx" data-name="قوائم مالية نموذجية.xlsx">جرّب بملف نموذجي</a></div>
-<div id="hint-sales" class="muted hide">ارفع ملف المبيعات من أي برنامج: تاريخ + قيمة (أو كمية وسعر)، ويفضل رقم الفاتورة والصنف والعميل. الأعمدة تُعرف تلقائيًا بالعربي أو الإنجليزي.
- <a href="#" data-sample="/tools/samples/sales-sample.xlsx" data-name="مبيعات نموذجية.xlsx">جرّب بملف نموذجي</a></div>
-<div class="drop" id="drop" style="margin-top:12px"><b>اسحب الملف هنا أو اضغط للاختيار</b><small>Excel (xlsx) أو CSV — حتى 40 ميجا</small><input type="file" id="file" accept=".xlsx,.xlsm,.csv" hidden></div>
+<div class="tabs"><button class="on" data-t="fin" type="button">{t['t_fin']}</button><button data-t="sales" type="button">{t['t_sales']}</button></div>
+<div id="hint-fin" class="muted">{t['h_fin']}
+ <a href="#" data-sample="/tools/samples/fin-sample.xlsx" data-name="{t['s_fin']}">{t['sample']}</a></div>
+<div id="hint-sales" class="muted hide">{t['h_sales']}
+ <a href="#" data-sample="/tools/samples/sales-sample.xlsx" data-name="{t['s_sales']}">{t['sample']}</a></div>
+<div class="drop" id="drop" style="margin-top:12px"><b>{t['drop']}</b><small>{t['drop2']}</small><input type="file" id="file" accept=".xlsx,.xlsm,.csv" hidden></div>
 <div class="status" id="status"></div>
 <div id="out"></div></div></div></main>"""
-    body += f"<script>{JS.replace('__V__', BUNDLE_V).replace('__WA__', '201228827915')}</script>"
+    import json as _j
+    body += "<script>" + JS.replace("__V__", BUNDLE_V).replace("__WA__", "201228827915").replace("__S__", _j.dumps(STR[lg], ensure_ascii=False)).replace("__LANG__", lg) + "</script>"
     return h + body + foot(x)
 
 
 if __name__ == "__main__":
-    d = ROOT / "tools"
-    d.mkdir(exist_ok=True)
-    (d / "index.html").write_text(page(), encoding="utf-8")
-    (d / "worker.js").write_text(WORKER, encoding="utf-8")
+    for lg in ("ar", "en", "fr"):
+        d = ROOT / ("tools" if lg == "ar" else f"{lg}/tools")
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(page(lg), encoding="utf-8")
+    (ROOT / "tools" / "worker.js").write_text(WORKER, encoding="utf-8")
     print("ok")

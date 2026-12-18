@@ -20,11 +20,11 @@ onmessage = async (e) => {
     const path = "/work/in" + ext;
     py.FS.writeFile(path, m.bytes);
     const W = py.pyimport("trio_web");
-    const json = m.type === "fin" ? W.analyze_fin(path, m.mapping || "{}") : W.analyze_sales(path);
+    const json = m.type === "fin" ? W.analyze_fin(path, m.mapping || "{}", m.lang || "ar") : W.analyze_sales(path, m.lang || "ar");
     postMessage({ type: "result", id: m.id, json });
   } catch (err) {
     let t = String(err && err.message || err);
     const last = t.trim().split("\n").filter(Boolean).pop() || t;
-    postMessage({ type: "error", id: m.id, text: last.replace(/^\w+Error: /, "") });
+    postMessage({ type: "error", id: m.id, text: last.replace(/^[\w.]*(Error|ToolError): /, "") });
   }
 };

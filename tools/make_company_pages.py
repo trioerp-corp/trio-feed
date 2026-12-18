@@ -121,9 +121,9 @@ T = {
                     "KPI dashboards: sales, costs, inventory and collection.",
                     "Sales, customer and product trends, and demand forecasting."]),
                 ("Online analysis tool", "now", [
-                    "Upload a trial balance, financial statements or a sales file and get an instant analysis: ratios with verdicts, break-even, monthly sales, top items and ABC (Arabic interface).",
+                    "Upload a trial balance, financial statements or a sales file and get an instant analysis: ratios with verdicts, break-even, monthly sales, top items and ABC .",
                     "The analysis runs on your device — the file is never uploaded.",
-                    "For bigger needs: Trio's advanced analysis model, run by our team for your business."], "/tools/"),
+                    "For bigger needs: Trio's advanced analysis model, run by our team for your business."], "/en/tools/"),
                 ("Trio Sports — player performance analysis (football)", "soon", [
                     "Player and team analysis from four sources together: GPS trackers, match video, match and training statistics, and coach ratings.",
                     "Physical load, speeds, distances and fatigue indicators, technical performance per position, and player comparison.",
@@ -179,9 +179,9 @@ T = {
                     "Tableaux de bord des indicateurs : ventes, coûts, stock et recouvrement.",
                     "Tendances des ventes, clients et produits, et prévision de la demande."]),
                 ("Outil d'analyse en ligne", "now", [
-                    "Téléversez une balance, des états financiers ou un fichier de ventes et obtenez une analyse immédiate : ratios, point mort, ventes mensuelles, meilleurs articles et ABC (interface en arabe).",
+                    "Téléversez une balance, des états financiers ou un fichier de ventes et obtenez une analyse immédiate : ratios, point mort, ventes mensuelles, meilleurs articles et ABC .",
                     "L’analyse se fait sur votre appareil — le fichier n’est jamais envoyé.",
-                    "Pour les besoins plus importants : le modèle d'analyse avancé de Trio, mené par notre équipe."], "/tools/"),
+                    "Pour les besoins plus importants : le modèle d'analyse avancé de Trio, mené par notre équipe."], "/fr/tools/"),
                 ("Trio Sports — analyse de la performance des joueurs (football)", "soon", [
                     "Analyse du joueur et de l'équipe à partir de quatre sources : traceurs GPS, vidéo des matchs, statistiques des matchs et entraînements, et évaluations de l'entraîneur.",
                     "Charge physique, vitesses, distances et indicateurs de fatigue, performance technique par poste et comparaison des joueurs.",
@@ -288,7 +288,7 @@ def sitemap():
     p = ROOT / "sitemap.xml"
     s = p.read_text(encoding="utf-8")
     today = dt.date.today().isoformat()
-    paths = [f"{pre}{q}" for pre in ("", "/en", "/fr") for q in ("/", "/business/", "/erp/", "/services/")] + ["/tools/"]
+    paths = [f"{pre}{q}" for pre in ("", "/en", "/fr") for q in ("/", "/business/", "/erp/", "/services/")] + ["/tools/", "/en/tools/", "/fr/tools/"]
     for q in paths:
         s = re.sub(r"\s*<url><loc>" + re.escape(SITE + q) + r"</loc>.*?</url>", "", s, flags=re.S)
     add = "".join(f"<url><loc>{SITE}{q}</loc><lastmod>{today}</lastmod><priority>{'1.0' if q in ('/', '/business/') else '0.8'}</priority></url>\n" for q in paths)
