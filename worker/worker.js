@@ -1838,6 +1838,156 @@ async function trialAct(env, f) {
   await d.prepare("UPDATE trials SET extra = ? WHERE m = ?").bind(x, r.m).run();
   return x ? `${r.name || r.m}: صارت تجربته ${TRIAL_DAYS + x} يومًا ✔ — تصله خلال ساعة` : `${r.name || r.m}: أُلغيت الأيام الإضافية`;
 }
+// ---------------------------------------------------------------- 1.30 analysis jobs: the pro model runs on GitHub Actions (private trio-core)
+// The site sends a file → it waits here (KV) → the trio-core workflow is started (GH_DISPATCH secret: a fine-grained token with
+// Actions read/write on trio-core only) → the runner proves who it is with GitHub's own OIDC token (no shared secret),
+// takes the file, posts the PDF / Excel back → the customer downloads them from his account. Entitlement: anp:<uid> set by Trio.
+const AN_MAX = 10 * 1024 * 1024, AN_KEEP = 30 * 86400, AN_KINDS = { fin: "تحليل مالي متقدم", sales: "تحليل مبيعات متقدم" };
+function anB64(u8) { let s = ""; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); }
+const anRepo = (env) => env.JOBS_REPO || "trioerp-corp/trio-core";
+async function anPlan(env, u) {
+  const p = JSON.parse((await env.ACC.get("anp:" + u.id)) || "null");
+  if (!p) return { pro: false };
+  const left = p.quota ? Math.max(p.quota - (p.used || 0), 0) : null;
+  const pro = (!p.until || p.until >= today()) && (left === null || left > 0);
+  return { pro, until: p.until || "", left, quota: p.quota || 0, used: p.used || 0 };
+}
+async function anDispatch(env, id) {
+  if (!env.GH_DISPATCH) return "no-token";
+  const r = await fetch(`https://api.github.com/repos/${anRepo(env)}/actions/workflows/jobs.yml/dispatches`, { method: "POST",
+    headers: { Authorization: "Bearer " + env.GH_DISPATCH, Accept: "application/vnd.github+json", "User-Agent": "trio-worker", "X-GitHub-Api-Version": "2022-11-28" },
+    body: JSON.stringify({ ref: env.JOBS_REF || "main", inputs: { job: id } }) });
+  return r.status === 204 ? "ok" : "http " + r.status;
+}
+async function anOidc(req, env) {
+  const m = /^Bearer\s+([\w-]+)\.([\w-]+)\.([\w-]+)$/.exec(req.headers.get("Authorization") || "");
+  if (!m) return null;
+  let head, pay;
+  try { head = JSON.parse(new TextDecoder().decode(unb64(m[1]))); pay = JSON.parse(new TextDecoder().decode(unb64(m[2]))); } catch (e) { return null; }
+  if (pay.iss !== "https://token.actions.githubusercontent.com" || pay.aud !== "trio-worker" || pay.repository !== anRepo(env)) return null;
+  if (!String(pay.job_workflow_ref || pay.workflow_ref || "").includes("/.github/workflows/jobs.yml@") || !(pay.exp * 1000 > Date.now())) return null;
+  let jwks = await env.ACC.get("gh:jwks");
+  if (!jwks) { jwks = await (await fetch("https://token.actions.githubusercontent.com/.well-known/jwks")).text(); await env.ACC.put("gh:jwks", jwks, { expirationTtl: 86400 }); }
+  const k = (JSON.parse(jwks).keys || []).find((x) => x.kid === head.kid);
+  if (!k) { await env.ACC.delete("gh:jwks"); return null; }
+  const key = await crypto.subtle.importKey("jwk", k, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+  return (await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, unb64(m[3]), enc.encode(m[1] + "." + m[2]))) ? pay : null;
+}
+const anGet = async (env, id) => JSON.parse((await env.ACC.get("aj:" + id)) || "null");
+const anPut = (env, j) => env.ACC.put("aj:" + j.id, JSON.stringify(j), { expirationTtl: AN_KEEP });
+const anPub = (j) => ({ id: j.id, kind: j.kind, kind_ar: AN_KINDS[j.kind], name: j.name, status: j.status, created: j.created, done: j.done || "", error: j.error || "", files: Object.keys(j.files || {}) });
+async function anRoutes(req, env, url) {
+  const path = url.pathname.slice(3); // after /an
+  // ---- the runner (GitHub Actions, trio-core/jobs.yml)
+  if (path.startsWith("/run")) {
+    const who = await anOidc(req, env);
+    if (!who) return err("غير مصرح", 401);
+    if (path === "/run/next" && req.method === "GET") {
+      const l = await env.ACC.list({ prefix: "ajq:" });
+      return json({ jobs: l.keys.map((k) => k.name.slice(4)).slice(0, 10) });
+    }
+    const m = /^\/run\/([A-Za-z0-9]{12})(\/result)?$/.exec(path);
+    if (!m) return err("مسار غير معروف", 404);
+    const j = await anGet(env, m[1]);
+    if (!j) return err("المهمة غير موجودة", 404);
+    if (!m[2] && req.method === "GET") {
+      const file = await env.ACC.get("ajf:" + j.id, { type: "arrayBuffer" });
+      if (!file) return err("الملف انتهت صلاحيته", 410);
+      j.status = "running"; j.started = iso(); j.run = String(who.run_id || ""); await anPut(env, j);
+      return json({ id: j.id, kind: j.kind, name: j.name, lang: j.lang, opts: j.opts || {}, data: anB64(new Uint8Array(file)) });
+    }
+    if (m[2] && req.method === "POST") {
+      let b; try { b = await req.json(); } catch (e) { return err("طلب ناقص"); }
+      j.files = {};
+      for (const k of ["pdf", "xlsx"]) if (b[k]) { await env.ACC.put(`ajr:${j.id}:${k}`, unb64(b[k]), { expirationTtl: AN_KEEP }); j.files[k] = true; }
+      j.status = b.status === "done" ? "done" : "failed"; j.error = cleanTxt(b.error, 300); j.done = iso(); j.summary = b.summary || {};
+      await anPut(env, j); await env.ACC.delete("ajq:" + j.id); await env.ACC.delete("ajf:" + j.id);
+      if (j.status === "done" && j.uid) { try { const u = await (await sdb(env)).prepare("SELECT email, name FROM su WHERE id = ?").bind(j.uid).first();
+        if (u && u.email) await mail(env, [u.email], "Trio: تقريرك جاهز — " + (AN_KINDS[j.kind] || ""), `أهلًا ${u.name || ""}،\nتقرير «${j.name}» جاهز للتحميل من حسابك على الموقع:\n${(env.SITE || "https://triocorp.net").replace(/\/$/, "")}/tools/`, "Trio"); } catch (e) {} }
+      return json({ ok: true });
+    }
+    return err("طريقة غير مسموحة", 405);
+  }
+  // ---- the customer (site account)
+  const u = await siteUser(req, env);
+  if (!u) return err("سجّل الدخول أولًا", 401);
+  if (path === "/me" && req.method === "GET") return json({ ok: true, plan: await anPlan(env, u) });
+  if (path === "/jobs" && req.method === "GET") {
+    const l = await env.ACC.list({ prefix: "aju:" + u.id + ":" });
+    const ids = l.keys.map((k) => k.name.split(":")[3]).reverse().slice(0, 30);
+    const jobs = (await Promise.all(ids.map((id) => anGet(env, id)))).filter(Boolean).map(anPub);
+    return json({ ok: true, jobs, plan: await anPlan(env, u) });
+  }
+  if (path === "/jobs" && req.method === "POST") {
+    const plan = await anPlan(env, u);
+    if (!plan.pro) return err("التحليل المتقدم متاح للمشتركين — تواصل مع Trio للاشتراك", 403);
+    if ((await bump(env, "rl:an:" + u.id + ":" + today(), 90000)) > 20) return err("وصلت للحد اليومي (20 تقرير) — حاول بكره", 429);
+    let b; try { b = await req.json(); } catch (e) { return err("طلب ناقص"); }
+    if (!AN_KINDS[b.kind]) return err("نوع التحليل غير معروف");
+    const name = cleanTxt(b.name, 120) || "file";
+    if (!/\.(xlsx|xlsm|csv)$/i.test(name)) return err("الملف لازم يكون Excel (xlsx) أو CSV");
+    let data; try { data = unb64(String(b.data || "")); } catch (e) { return err("الملف تالف"); }
+    if (!data.length || data.length > AN_MAX) return err("حجم الملف لازم يكون أقل من 10 ميجا");
+    const id = sid6();
+    const opts = {};
+    if (b.kind === "fin") { const w = Number(b.wacc); if (w > 0.02 && w < 0.8) opts.wacc = w; const g = Number(b.growth); if (g > -0.05 && g < 0.2) opts.g = g; }
+    const j = { id, uid: u.id, who: u.name, phone: u.phone, kind: b.kind, name, lang: ["ar", "en", "fr"].includes(b.lang) ? b.lang : "ar", opts, status: "queued", created: iso() };
+    await env.ACC.put("ajf:" + id, data, { expirationTtl: 7 * 86400 });
+    await anPut(env, j);
+    await env.ACC.put("ajq:" + id, "1", { expirationTtl: 7 * 86400 });
+    await env.ACC.put(`aju:${u.id}:${String(Date.now()).padStart(15, "0")}:${id}`, "1", { expirationTtl: AN_KEEP });
+    const p = JSON.parse((await env.ACC.get("anp:" + u.id)) || "{}"); p.used = (p.used || 0) + 1; await env.ACC.put("anp:" + u.id, JSON.stringify(p));
+    j.dispatch = await anDispatch(env, id); await anPut(env, j);
+    return json({ ok: true, job: anPub(j), queued: j.dispatch !== "ok" });
+  }
+  const m = /^\/jobs\/([A-Za-z0-9]{12})\/(pdf|xlsx)$/.exec(path);
+  if (m && req.method === "GET") {
+    const j = await anGet(env, m[1]);
+    if (!j || j.uid !== u.id) return err("غير موجود", 404);
+    const f = await env.ACC.get(`ajr:${j.id}:${m[2]}`, { type: "arrayBuffer" });
+    if (!f) return err("الملف غير متاح", 404);
+    const base = (j.name || "report").replace(/\.[^.]+$/, "");
+    return new Response(f, { headers: { ...cors, "Content-Type": m[2] === "pdf" ? "application/pdf" : "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "Content-Disposition": `attachment; filename*=UTF-8''${encodeURIComponent("Trio - " + base + "." + m[2])}` } });
+  }
+  return err("مسار غير معروف", 404);
+}
+async function anAdminPage(env, tok, msg = "", errText = "") {
+  const l = await env.ACC.list({ prefix: "aj:", limit: 100 });
+  const jobs = (await Promise.all(l.keys.map((k) => anGet(env, k.name.slice(3))))).filter(Boolean).sort((a, b) => (b.created || "").localeCompare(a.created || ""));
+  const pl = await env.ACC.list({ prefix: "anp:" });
+  const d = await sdb(env);
+  const plans = [];
+  for (const k of pl.keys) { const p = JSON.parse((await env.ACC.get(k.name)) || "{}"); const u = await d.prepare("SELECT name, phone FROM su WHERE id = ?").bind(k.name.slice(4)).first(); plans.push({ uid: k.name.slice(4), ...p, name: u ? u.name : "?", phone: u ? u.phone : "" }); }
+  const st = { queued: "في الانتظار", running: "جاري", done: "جاهز ✔", failed: "فشل" };
+  const fh = (a, extra, label) => `<form method="post" action="/admin/an" style="display:inline"><input type="hidden" name="csrf" value="${tok}"><input type="hidden" name="a" value="${a}">${extra}<button class="btn sm">${label}</button></form>`;
+  return apage("التحليل المتقدم", `${msg ? `<div class="msg">${esc(msg)}</div>` : ""}${errText ? `<div class="err">${esc(errText)}</div>` : ""}<h1>📊 التحليل المتقدم</h1>
+${env.GH_DISPATCH ? "" : '<div class="err">لم يُضبط GH_DISPATCH بعد: الطلبات تنتظر حتى تشغّل workflow «jobs» يدويًا من GitHub (trio-core ← Actions ← Run workflow).</div>'}
+<div class="card"><h2>منح اشتراك</h2><form method="post" action="/admin/an"><input type="hidden" name="csrf" value="${tok}"><input type="hidden" name="a" value="grant">
+<label>رقم هاتف العميل (حسابه على الموقع)<input name="phone" required inputmode="tel"></label><label>حتى تاريخ<input name="until" type="date"></label>
+<label>عدد التقارير (0 = بلا حد)<input name="quota" type="number" min="0" value="0"></label><button class="btn">حفظ</button></form></div>
+<div class="card list"><h2>المشتركون</h2>${plans.map((p) => `<div class="it"><span style="flex:1"><b>${esc(p.name)}</b> <small dir="ltr">${esc(p.phone)}</small><br><small>حتى ${esc(p.until || "—")} · استخدم ${p.used || 0}${p.quota ? " من " + p.quota : ""}</small></span>${fh("revoke", `<input type="hidden" name="uid" value="${esc(p.uid)}">`, "إلغاء")}</div>`).join("") || '<p class="muted">لا يوجد مشتركون بعد.</p>'}</div>
+<div class="card list"><h2>آخر الطلبات</h2>${jobs.map((j) => `<div class="it"><span style="flex:1"><b>${esc(j.who || "")}</b> — ${esc(AN_KINDS[j.kind] || j.kind)}<br><small>${esc(j.name)} · ${esc((j.created || "").slice(0, 16).replace("T", " "))} · ${st[j.status] || j.status}${j.error ? " · " + esc(j.error) : ""}${j.dispatch && j.dispatch !== "ok" ? " · تشغيل: " + esc(j.dispatch) : ""}</small></span>${j.status === "queued" || j.status === "failed" ? fh("retry", `<input type="hidden" name="id" value="${esc(j.id)}">`, "إعادة التشغيل") : ""}</div>`).join("") || '<p class="muted">لا توجد طلبات بعد.</p>'}</div>`, "");
+}
+async function anAdminAct(env, f) {
+  if (f.a === "grant") {
+    const ph = digits(f.phone).slice(-11);
+    const u = await (await sdb(env)).prepare("SELECT id, name FROM su WHERE phone = ? AND kind = 'customer'").bind(ph).first();
+    if (!u) throw new Error("لا يوجد حساب عميل بهذا الرقم على الموقع — اطلب منه إنشاء حساب أولًا");
+    const old = JSON.parse((await env.ACC.get("anp:" + u.id)) || "{}");
+    await env.ACC.put("anp:" + u.id, JSON.stringify({ until: /^\d{4}-\d{2}-\d{2}$/.test(f.until || "") ? f.until : "", quota: Math.max(parseInt(f.quota || "0", 10) || 0, 0), used: old.used || 0, at: iso() }));
+    return `${u.name}: تم تفعيل التحليل المتقدم ✔`;
+  }
+  if (f.a === "revoke") { await env.ACC.delete("anp:" + String(f.uid || "")); return "أُلغي الاشتراك"; }
+  if (f.a === "retry") {
+    const j = await anGet(env, String(f.id || ""));
+    if (!j) throw new Error("الطلب غير موجود");
+    if (!(await env.ACC.get("ajf:" + j.id))) throw new Error("ملف الطلب انتهت صلاحيته — اطلب من العميل رفعه مرة أخرى");
+    j.status = "queued"; j.error = ""; await env.ACC.put("ajq:" + j.id, "1", { expirationTtl: 7 * 86400 }); j.dispatch = await anDispatch(env, j.id); await anPut(env, j);
+    return j.dispatch === "ok" ? "أُعيد التشغيل ✔" : "في الانتظار — " + j.dispatch;
+  }
+  throw new Error("إجراء غير معروف");
+}
 // ---------------------------------------------------------------- 1.29 self-check reports from the shops
 const HCHK = { files: "ملفات البرنامج", db: "قاعدة البيانات", migrations: "تحديثات قاعدة البيانات", ledger: "توازن القيود", stock: "أرصدة المخزن",
   backup: "النسخ الاحتياطي", disk: "مساحة الجهاز", errors: "أخطاء التشغيل", selfcheck: "الفحص نفسه" };
@@ -1889,7 +2039,7 @@ async function homePage(env, st) {
   return apage("الرئيسية", `${miss.length ? `<div class="err">ناقص: ${miss.map(esc).join(" · ")}</div>` : ""}
 <div class="kpis"><div class="kpi"><i>👥</i><b>${cs.length}</b><span>العملاء</span></div><div class="kpi a"><i>🟢</i><b>${live}</b><span>نشطون آخر 36 ساعة</span></div>
 <div class="kpi b"><i>🤝</i><b>${pending}</b><span>مناديب بانتظار الموافقة</span></div><div class="kpi c"><i>📝</i><b>${leads}</b><span>طلبات جديدة من الموقع</span></div></div>
-<div class="tiles"><a class="tile" href="/admin/new"><i>🔑</i>رخصة جديدة</a><a class="tile" href="/admin/updates"><i>⬆️</i>رفع تحديث</a><a class="tile" href="/admin/site"><i>🌐</i>الموقع (${regs})</a><a class="tile" href="/admin/trials"><i>🧪</i>التجارب (${trials})</a><a class="tile" href="/admin/health"><i>🩺</i>الفحص الذاتي${hopen ? ` (${hopen})` : ""}</a></div>
+<div class="tiles"><a class="tile" href="/admin/new"><i>🔑</i>رخصة جديدة</a><a class="tile" href="/admin/updates"><i>⬆️</i>رفع تحديث</a><a class="tile" href="/admin/site"><i>🌐</i>الموقع (${regs})</a><a class="tile" href="/admin/an"><i>📊</i>التحليل المتقدم</a><a class="tile" href="/admin/trials"><i>🧪</i>التجارب (${trials})</a><a class="tile" href="/admin/health"><i>🩺</i>الفحص الذاتي${hopen ? ` (${hopen})` : ""}</a></div>
 <div class="card hero"><h2>⬆️ الإصدار المنشور: <span dir="ltr">${esc(cur || "—")}</span></h2>${vtop.length ? `<div class="bars">${vtop.map(([v, n]) => `<div class="bar"><span>${esc(v)}</span><div><i style="width:${Math.round(n / vmax * 100)}%"></i></div><span>${n}</span></div>`).join("")}</div>` : '<p class="muted">لم تصل إصدارات العملاء بعد.</p>'}</div>
 ${soon.length ? `<div class="card"><h2>⏳ رخص تنتهي خلال 30 يومًا</h2><div class="list">${soon.map((c) => `<a href="/admin/c/${c.Machine}"><span>${esc(c.Name)}</span><small>${esc(c.Expires)}</small></a>`).join("")}</div></div>` : ""}
 <div class="card"><h2>🕘 آخر العمليات</h2><div class="list">${recent.map((c) => `<a href="/admin/c/${c.Machine}"><span class="av">${esc(String(c.Name || "?").trim()[0] || "?")}</span><span style="flex:1">${esc(c.Name)}<br><small>${esc((c.Log || [""])[0].split(" — ").slice(1).join(" — "))}</small></span><small>${esc(c.Updated)}</small></a>`).join("") || '<p class="muted">لا يوجد بعد</p>'}</div></div>
@@ -1986,7 +2136,7 @@ ${o.status === "paid" && o.m && o.code && !known ? `<form method="post"><input t
 function settingsPage(env, st, tok, msg, errText) {
   const sw = (a, on, t) => `<form method="post" action="/admin/settings"><input type="hidden" name="csrf" value="${tok}"><input type="hidden" name="a" value="${a}"><button class="btn ${on ? "alt" : "aq"}">${on ? "أغلق " + t : "افتح " + t}</button></form>`;
   return apage("المزيد", `${msg ? `<div class="msg">${esc(msg)}</div>` : ""}${errText ? `<div class="err">${esc(errText)}</div>` : ""}<h1>☰ المزيد</h1>
-<div class="tiles"><a class="tile" href="/admin/new"><i>🔑</i>رخصة جديدة</a><a class="tile" href="/admin/orders"><i>💳</i>طلبات الدفع</a><a class="tile" href="/admin/site"><i>🌐</i>مسجّلو الموقع</a><a class="tile" href="/admin/trials"><i>🧪</i>أجهزة التجربة</a></div>
+<div class="tiles"><a class="tile" href="/admin/new"><i>🔑</i>رخصة جديدة</a><a class="tile" href="/admin/orders"><i>💳</i>طلبات الدفع</a><a class="tile" href="/admin/site"><i>🌐</i>مسجّلو الموقع</a><a class="tile" href="/admin/an"><i>📊</i>التحليل المتقدم</a><a class="tile" href="/admin/trials"><i>🧪</i>أجهزة التجربة</a></div>
 <div class="card"><h2>💳 الدفع الإلكتروني ${st.pay ? '<span class="tag ok">مفعّل</span>' : '<span class="tag">مغلق</span>'}</h2>${env.SALES_KEY && env.PAYMOB_SECRET ? "" : '<p class="muted">ما زالت مفاتيح Paymob / المبيعات ناقصة في الـ Worker.</p>'}${sw("pay", st.pay, "الدفع")}</div>
 <div class="card"><h2>🤖 الذكاء الاصطناعي ${st.ai ? '<span class="tag ok">مفعّل</span>' : '<span class="tag">مغلق</span>'}</h2>${env.ANTHROPIC_KEY ? "" : '<p class="muted">ما زال ناقصًا ANTHROPIC_KEY في الـ Worker.</p>'}${sw("ai", st.ai, "الذكاء الاصطناعي")}</div>
 <div class="card"><h2>📡 قناة الأوامر</h2><p class="muted">آخر نشر: ${esc(st.published || "—")} — تُنشر تلقائيًا بعد أي تغيير.</p><form method="post" action="/admin/settings"><input type="hidden" name="csrf" value="${tok}"><input type="hidden" name="a" value="publish"><button class="btn alt">انشرها الآن</button></form></div>
@@ -2267,7 +2417,7 @@ async function adminRoutes(req, env, url) {
   if (req.method === "POST") {
     const f = await form(req);
     if (f.csrf !== tok) return new Response("طلب غير صحيح", { status: 403 });
-    const siteOnly = path === "/admin/reps" || path.startsWith("/admin/rep/") || path === "/admin/site" || path === "/admin/trials"; // need only the database
+    const siteOnly = path === "/admin/reps" || path.startsWith("/admin/rep/") || path === "/admin/site" || path === "/admin/trials" || path === "/admin/an"; // need only the database
     if (!siteOnly && (!st || miss.length)) return homePage(env, st);
     try {
       if (path === "/admin/new") return newPage(sid, tok, {}, "", await newLicence(env, st, f));
@@ -2278,6 +2428,7 @@ async function adminRoutes(req, env, url) {
       if (path.startsWith("/admin/rep/")) return repPage(env, path.slice(11), tok, await repAct(env, path.slice(11), f));
       if (path === "/admin/site") return sitePage(env, tok, await siteAct(env, f));
       if (path === "/admin/trials") return trialsPage(env, tok, await trialAct(env, f));
+      if (path === "/admin/an") return anAdminPage(env, tok, await anAdminAct(env, f));
       if (path === "/admin/settings") {
         if (f.a === "pay" || f.a === "ai") { st[f.a] = !st[f.a]; st.lines.triop = await triop(env, st); await bumpRev(st); await publish(env, st, f.a); await stPut(env, st);
           return settingsPage(env, st, tok, (f.a === "pay" ? "الدفع الإلكتروني " : "الذكاء الاصطناعي ") + (st[f.a] ? "فُتح ✔" : "أُغلق ✔") + " — عند العملاء خلال ساعة"); }
@@ -2293,6 +2444,7 @@ async function adminRoutes(req, env, url) {
       if (path.startsWith("/admin/rep/")) return repPage(env, path.slice(11), tok, "", m);
       if (path === "/admin/site") return sitePage(env, tok, "", m);
       if (path === "/admin/trials") return trialsPage(env, tok, "", m);
+      if (path === "/admin/an") return anAdminPage(env, tok, "", m);
       return apage("خطأ", `<div class="err">${esc(m)}</div>`, "");
     }
     return redirect(path);
@@ -2308,6 +2460,7 @@ async function adminRoutes(req, env, url) {
   if (path === "/admin/more") return settingsPage(env, st, tok);
   try {
     if (path === "/admin/reps") return await repsPage(env, tok);
+    if (path === "/admin/an") return await anAdminPage(env, tok);
     if (path.startsWith("/admin/rep/")) return await repPage(env, path.slice(11), tok);
     if (path === "/admin/site") return await sitePage(env, tok);
     if (path === "/admin/trials") return await trialsPage(env, tok);
@@ -2328,6 +2481,7 @@ export default {
     }
     if (url.pathname === "/admin" || url.pathname.startsWith("/admin/")) return adminRoutes(req, env, url); // Trio's phone app
     if (url.pathname.startsWith("/site/")) { try { return await siteRoutes(req, env, url); } catch (e) { return err("الخدمة غير متاحة الآن — حاول بعد قليل", 503); } }
+    if (url.pathname.startsWith("/an/")) { try { return await anRoutes(req, env, url); } catch (e) { return err("الخدمة غير متاحة الآن — حاول بعد قليل", 503); } } // 1.30 analysis jobs
     if (req.method === "POST" && url.pathname === "/ping") {
       let d = {};
       try { d = await req.json(); } catch (e) { return new Response("bad", { status: 400 }); }
