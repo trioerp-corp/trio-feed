@@ -62,9 +62,10 @@ T = {
                     "تجميع بياناتك من البرامج وملفات Excel في مكان واحد، وتنظيفها وتوحيدها.",
                     "لوحات متابعة لمؤشرات الأداء: المبيعات والتكاليف والمخزون والتحصيل.",
                     "تحليل اتجاهات المبيعات والعملاء والمنتجات، والتنبؤ بالطلب."]),
-                ("أداة التحليل المالي الأونلاين", "soon", [
-                    "ارفع قوائمك المالية أو ملف Excel، واحصل على تحليل وتقرير فوري — باشتراك.",
-                    "وللاحتياجات الأكبر: نموذج Trio المتقدم للتحليل يديره فريقنا لمنشأتك."]),
+                ("أداة التحليل الأونلاين", "now", [
+                    "ارفع ميزان المراجعة أو القوائم المالية أو ملف المبيعات، واحصل على تحليل فوري: النسب المالية بحكم واتجاه، نقطة التعادل، المبيعات الشهرية، أعلى الأصناف وتصنيف ABC.",
+                    "التحليل يتم على جهازك — الملف لا يُرفع لأي سيرفر.",
+                    "وللاحتياجات الأكبر: نموذج Trio المتقدم يديره فريقنا لمنشأتك."], "/tools/"),
                 ("Trio Sports — التحليل الفني لأداء اللاعبين (كرة القدم)", "soon", [
                     "تحليل أداء اللاعب والفريق من أربعة مصادر معًا: أجهزة تتبع GPS، وفيديو المباريات، وإحصائيات المباريات والتدريب، وتقييمات المدرب.",
                     "الحمل البدني والسرعات والمسافات ومؤشرات الإجهاد، والأداء الفني لكل مركز، ومقارنة اللاعبين.",
@@ -119,9 +120,10 @@ T = {
                     "Bringing your data from programs and Excel files into one place, cleaned and unified.",
                     "KPI dashboards: sales, costs, inventory and collection.",
                     "Sales, customer and product trends, and demand forecasting."]),
-                ("Online financial analysis tool", "soon", [
-                    "Upload your financial statements or an Excel file and get an instant analysis and report — by subscription.",
-                    "For bigger needs: Trio's advanced analysis model, run by our team for your business."]),
+                ("Online analysis tool", "now", [
+                    "Upload a trial balance, financial statements or a sales file and get an instant analysis: ratios with verdicts, break-even, monthly sales, top items and ABC (Arabic interface).",
+                    "The analysis runs on your device — the file is never uploaded.",
+                    "For bigger needs: Trio's advanced analysis model, run by our team for your business."], "/tools/"),
                 ("Trio Sports — player performance analysis (football)", "soon", [
                     "Player and team analysis from four sources together: GPS trackers, match video, match and training statistics, and coach ratings.",
                     "Physical load, speeds, distances and fatigue indicators, technical performance per position, and player comparison.",
@@ -176,9 +178,10 @@ T = {
                     "Réunir vos données des logiciels et fichiers Excel en un seul endroit, nettoyées et unifiées.",
                     "Tableaux de bord des indicateurs : ventes, coûts, stock et recouvrement.",
                     "Tendances des ventes, clients et produits, et prévision de la demande."]),
-                ("Outil d'analyse financière en ligne", "soon", [
-                    "Téléversez vos états financiers ou un fichier Excel et obtenez une analyse et un rapport immédiats — par abonnement.",
-                    "Pour les besoins plus importants : le modèle d'analyse avancé de Trio, mené par notre équipe."]),
+                ("Outil d'analyse en ligne", "now", [
+                    "Téléversez une balance, des états financiers ou un fichier de ventes et obtenez une analyse immédiate : ratios, point mort, ventes mensuelles, meilleurs articles et ABC (interface en arabe).",
+                    "L’analyse se fait sur votre appareil — le fichier n’est jamais envoyé.",
+                    "Pour les besoins plus importants : le modèle d'analyse avancé de Trio, mené par notre équipe."], "/tools/"),
                 ("Trio Sports — analyse de la performance des joueurs (football)", "soon", [
                     "Analyse du joueur et de l'équipe à partir de quatre sources : traceurs GPS, vidéo des matchs, statistiques des matchs et entraînements, et évaluations de l'entraîneur.",
                     "Charge physique, vitesses, distances et indicateurs de fatigue, performance technique par poste et comparaison des joueurs.",
@@ -271,9 +274,11 @@ def services(lg, x):
     s = x["svc"]
     ld = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Trio", "url": f"{SITE}{'' if lg == 'ar' else '/' + lg}/services/",
           "parentOrganization": {"@id": f"{SITE}/#org"}, "description": s["desc"],
-          "hasOfferCatalog": {"@type": "OfferCatalog", "name": s["h1"], "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": t}} for t, _, _ in s["groups"]]}}
-    groups = "".join(f'<div class="card prod"><h3>{E(t)}{badge(x, k)}</h3><ul class="tick">{"".join(f"<li>{E(i)}</li>" for i in items)}</ul>'
-                     f'<a class="btn brand" href="{wa(s["reqmsg"] + t)}" rel="noopener">{E(s["req"])}</a></div>' for t, k, items in s["groups"])
+          "hasOfferCatalog": {"@type": "OfferCatalog", "name": s["h1"], "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": g[0]}} for g in s["groups"]]}}
+    open_ = {"ar": "افتح الأداة", "en": "Open the tool", "fr": "Ouvrir l’outil"}[lg]
+    groups = "".join(f'<div class="card prod"><h3>{E(g[0])}{badge(x, g[1])}</h3><ul class="tick">{"".join(f"<li>{E(i)}</li>" for i in g[2])}</ul>'
+                     + (f'<a class="btn gold" href="{g[3]}">{open_}</a>' if len(g) > 3 else f'<a class="btn brand" href="{wa(s["reqmsg"] + g[0])}" rel="noopener">{E(s["req"])}</a>')
+                     + '</div>' for g in s["groups"])
     return (head(lg, x, s["title"], s["desc"], "/services/", ld) + nav(lg, x, "services", "/services/") +
             f'<div class="hero"><h1>{E(s["h1"])}</h1><p>{E(s["lead"])}</p><a class="btn gold" href="{wa(s["reqmsg"])}" rel="noopener">{E(x["ask"])}</a></div></div></header>'
             f'<main class="in"><div class="grid" style="margin-top:34px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">{groups}</div></main>' + foot(x))
@@ -283,7 +288,7 @@ def sitemap():
     p = ROOT / "sitemap.xml"
     s = p.read_text(encoding="utf-8")
     today = dt.date.today().isoformat()
-    paths = [f"{pre}{q}" for pre in ("", "/en", "/fr") for q in ("/", "/business/", "/erp/", "/services/")]
+    paths = [f"{pre}{q}" for pre in ("", "/en", "/fr") for q in ("/", "/business/", "/erp/", "/services/")] + ["/tools/"]
     for q in paths:
         s = re.sub(r"\s*<url><loc>" + re.escape(SITE + q) + r"</loc>.*?</url>", "", s, flags=re.S)
     add = "".join(f"<url><loc>{SITE}{q}</loc><lastmod>{today}</lastmod><priority>{'1.0' if q in ('/', '/business/') else '0.8'}</priority></url>\n" for q in paths)

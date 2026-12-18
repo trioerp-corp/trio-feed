@@ -193,7 +193,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 16px 30p
   var q = new URLSearchParams(location.search);
   if (q.get("rep")) tab("rep"); else if (q.get("new") || A.ref()) tab("reg");
   function busy(f, on) { var b = f.querySelector("button:not([type=button])"); b.disabled = on; }
-  function signedIn(d) { A.setToken(d.token); A.setUser(d.user); load(); }
+  function signedIn(d) { A.setToken(d.token); A.setUser(d.user); var nx = q.get("next") || ""; if (/^\/[^\/\\]/.test(nx)) { location.href = nx; return; } load(); }
   $("fLogin").onsubmit = function (e) {
     e.preventDefault(); var v = vals(this), f = this; busy(f, true);
     A.call("/login", { phone: v.phone, password: v.password }).then(signedIn).catch(function (x) { msg("outMsg", x.message); }).then(function () { busy(f, false); });
