@@ -2,9 +2,9 @@
 importScripts("/tools/py/pyodide.js");
 let py = null;
 async function init(bundle) {
-  postMessage({ type: "progress", text: "جاري تحميل محرك Python…" });
+  postMessage({ type: "progress", key: "load_py" });
   py = await loadPyodide({ indexURL: "/tools/py/" });
-  postMessage({ type: "progress", text: "جاري تحميل مكتبات التحليل…" });
+  postMessage({ type: "progress", key: "load_libs" });
   await py.loadPackage(["numpy", "pandas"]);
   const z = new Uint8Array(await (await fetch(bundle)).arrayBuffer());
   py.unpackArchive(z, "zip", { extractDir: "/lib/trio" });
