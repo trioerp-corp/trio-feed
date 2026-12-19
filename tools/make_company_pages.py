@@ -21,7 +21,7 @@ T = {
         dir="rtl", menu="القائمة", signin="تسجيل الدخول", me="حسابي", new="إنشاء حساب", nav=["الرئيسية", "Trio Business", "Trio ERP", "الخدمات المالية والتحليل"], soon="قريبًا", now="متاح الآن", more="اعرف أكثر",
         ask="تواصل على واتساب", foot="© Trio — حلول برمجية ومالية للمنشآت والشركات",
         home=dict(
-            title="Trio — حلول برمجية ومالية للمنشآت والشركات | برنامج تريو",
+            title="Trio (Trio ERP) — حلول برمجية ومالية للمنشآت والشركات | برنامج تريو",
             desc="Trio شركة حلول برمجية ومالية: Trio Business لإدارة المبيعات والمخازن والحسابات في المنشآت الصغيرة، وTrio ERP للشركات المتوسطة قريبًا، واستشارات وتحليل مالي وتحليل بيانات.",
             h1="حلول برمجية ومالية تنمو مع منشأتك",
             lead="Trio تبني أدوات تدير بها منشأتك بثقة: برنامج جاهز للمنشآت الصغيرة، ونظام متكامل للشركات المتوسطة، وخبرة مالية وتحليلية تحوّل أرقامك إلى قرارات.",
@@ -79,7 +79,7 @@ T = {
         dir="ltr", menu="Menu", signin="Sign in", me="My account", new="Create account", nav=["Home", "Trio Business", "Trio ERP", "Financial services & analytics"], soon="Coming soon", now="Available now", more="Learn more",
         ask="Contact us on WhatsApp", foot="© Trio — software and financial solutions for businesses",
         home=dict(
-            title="Trio — software and financial solutions for businesses",
+            title="Trio (Trio ERP) — software and financial solutions for businesses",
             desc="Trio builds software and financial solutions: Trio Business for small businesses' sales, inventory and accounting, Trio ERP for mid-sized companies (coming soon), and financial consulting and data analytics.",
             h1="Software and financial solutions that grow with your business",
             lead="Trio builds the tools to run your business with confidence: a ready program for small businesses, an integrated system for mid-sized companies, and financial and analytics expertise that turns your numbers into decisions.",
@@ -137,7 +137,7 @@ T = {
         dir="ltr", menu="Menu", signin="Se connecter", me="Mon compte", new="Créer un compte", nav=["Accueil", "Trio Business", "Trio ERP", "Services financiers et analyse"], soon="Bientôt", now="Disponible", more="En savoir plus",
         ask="Contactez-nous sur WhatsApp", foot="© Trio — solutions logicielles et financières pour les entreprises",
         home=dict(
-            title="Trio — solutions logicielles et financières pour les entreprises",
+            title="Trio (Trio ERP) — solutions logicielles et financières pour les entreprises",
             desc="Trio : Trio Business pour la caisse, le stock et la comptabilité des petites entreprises, Trio ERP pour les entreprises moyennes (bientôt), et conseil financier et analyse de données.",
             h1="Des solutions logicielles et financières qui grandissent avec vous",
             lead="Trio conçoit les outils pour gérer votre activité en confiance : un logiciel prêt pour les petites entreprises, un système intégré pour les entreprises moyennes, et une expertise financière et analytique qui transforme vos chiffres en décisions.",
@@ -295,9 +295,9 @@ def home(lg, x):
     h, c = x["home"], HOME[lg]
     ui = c["ui"]
     org = {"@context": "https://schema.org", "@type": "Organization", "@id": f"{SITE}/#org", "name": "Trio", "url": f"{SITE}/", "logo": f"{SITE}/icon-512.png",
-           "alternateName": ["تريو", "شركة تريو", "Trio Corp"], "sameAs": SAME, "description": h["desc"],
+           "alternateName": ["تريو", "شركة تريو", "Trio ERP", "تريو ERP", "Trio Corp"], "sameAs": SAME, "description": h["desc"],
            "contactPoint": {"@type": "ContactPoint", "telephone": "+20-122-882-7915", "contactType": "sales", "availableLanguage": ["ar", "en", "fr"]}}
-    org = [org, {"@context": "https://schema.org", "@type": "WebSite", "@id": f"{SITE}/#website", "name": "Trio", "alternateName": ["تريو", "Trio Corp", "triocorp.net"],
+    org = [org, {"@context": "https://schema.org", "@type": "WebSite", "@id": f"{SITE}/#website", "name": "Trio", "alternateName": ["تريو", "Trio ERP", "Trio Corp", "triocorp.net"],
                  "url": f"{SITE}/", "inLanguage": lg, "publisher": {"@id": f"{SITE}/#org"}}]
     pre = "" if lg == "ar" else "/" + lg
     ret = f'<script>(function(){{var q=new URLSearchParams(location.search);if(/^ACC-[A-Z0-9]{{6}}$/.test(q.get("order")||""))location.replace("{pre}/thanks/"+location.search);else if(/^#(order|plans|packages|features|faq|how|services|lifetime|custom|visit|remote)$/.test(location.hash))location.replace("{pre}/business/"+location.hash)}})()</script>'
