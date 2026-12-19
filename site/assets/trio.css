@@ -97,7 +97,7 @@ html[lang=en] .v2 :is(h1,h2){letter-spacing:-.025em}html[lang=fr] .v2 :is(h1,h2)
 .v2 .mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .v2 .mod{background:var(--tband);border-radius:32px;padding:34px}.v2 .mod svg{width:52px;height:52px;padding:13px;border-radius:16px;background:#fff;color:var(--tbrand);margin-bottom:18px}
 .v2 .mod h3{font-size:21px;margin-bottom:10px;font-weight:600}.v2 .mod p{margin:0;color:var(--tmuted);line-height:1.75;font-size:16px}
-@media(max-width:1020px){.tlinks a{padding:9px 10px;font-size:15px}}
+@media(max-width:1120px){.tlinks a{padding:9px 9px;font-size:14.5px}.tact .tsign{display:none}}
 @media(max-width:900px){
  .tin{padding:0 20px}.tlinks{display:none}.tact .tsign{display:none}.tburger{display:inline-flex}.tnav .tin{justify-content:space-between}.tnav .tlogo{flex:1}
  .tnav.open .tlinks{display:flex;flex-direction:column;position:absolute;top:72px;inset-inline:12px;background:#fff;border-radius:20px;padding:10px;box-shadow:0 20px 40px -12px rgba(4,32,63,.3);border:1px solid var(--tline)}

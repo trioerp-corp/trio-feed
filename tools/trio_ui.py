@@ -51,21 +51,21 @@ FONTS = {"ar": "Readex+Pro:wght@300..700", "en": "Geist:wght@300..700", "fr": "M
 
 # header, footer and home-page copy of the 2026 redesign
 UI = {
-    "ar": dict(nav=["Trio Business", "Trio ERP", "الخدمات المالية", "أداة التحليل"], start="ابدأ مجانًا",
+    "ar": dict(nav=["Trio Business", "Trio ERP", "الخدمات المالية", "أداة التحليل", "توقعات الكرة"], start="ابدأ مجانًا",
                fcols=[("المنتجات", [("Trio Business", "/business/"), ("Trio ERP", "/erp/"), ("أداة التحليل", "/tools/")]),
-                      ("الخدمات", [("الخدمات المالية", "/services/"), ("تحليل البيانات", "/services/"), ("تحليل كرة القدم", "/services/")]),
+                      ("الخدمات", [("الخدمات المالية", "/services/"), ("تحليل البيانات", "/services/"), ("توقعات الكرة", "/football/")]),
                       ("الشركة", [("المدونة", "/blog/"), ("انضم كمندوب", "/account/"), ("حسابي", "/account/")]),
                       ("الدعم", [("01228827915", "WA"), ("01121460640", "https://wa.me/201121460640"), ("trioerp.corp@gmail.com", "mailto:trioerp.corp@gmail.com"), ("الشروط", "/terms/"), ("الخصوصية", "/privacy/")])],
                legal="© 2026 Trio. جميع الحقوق محفوظة."),
-    "en": dict(nav=["Trio Business", "Trio ERP", "Financial services", "Analysis tool"], start="Get started",
+    "en": dict(nav=["Trio Business", "Trio ERP", "Financial services", "Analysis tool", "Football"], start="Get started",
                fcols=[("Products", [("Trio Business", "/business/"), ("Trio ERP", "/erp/"), ("Analysis tool", "/tools/")]),
-                      ("Services", [("Financial services", "/services/"), ("Data analysis", "/services/"), ("Football analytics", "/services/")]),
+                      ("Services", [("Financial services", "/services/"), ("Data analysis", "/services/"), ("Football forecasts", "/football/")]),
                       ("Company", [("Blog", "/blog/"), ("Become a rep", "/account/"), ("My account", "/account/")]),
                       ("Support", [("+20 122 882 7915", "WA"), ("+20 112 146 0640", "https://wa.me/201121460640"), ("trioerp.corp@gmail.com", "mailto:trioerp.corp@gmail.com"), ("Terms", "/terms/"), ("Privacy", "/privacy/")])],
                legal="© 2026 Trio. All rights reserved."),
-    "fr": dict(nav=["Trio Business", "Trio ERP", "Services financiers", "Outil d’analyse"], start="Essai gratuit",
+    "fr": dict(nav=["Trio Business", "Trio ERP", "Services financiers", "Outil d’analyse", "Football"], start="Essai gratuit",
                fcols=[("Produits", [("Trio Business", "/business/"), ("Trio ERP", "/erp/"), ("Outil d’analyse", "/tools/")]),
-                      ("Services", [("Services financiers", "/services/"), ("Analyse de données", "/services/"), ("Analyse football", "/services/")]),
+                      ("Services", [("Services financiers", "/services/"), ("Analyse de données", "/services/"), ("Pronostics football", "/football/")]),
                       ("Entreprise", [("Blog", "/blog/"), ("Devenir commercial", "/account/"), ("Mon compte", "/account/")]),
                       ("Assistance", [("+20 122 882 7915", "WA"), ("+20 112 146 0640", "https://wa.me/201121460640"), ("trioerp.corp@gmail.com", "mailto:trioerp.corp@gmail.com"), ("Conditions", "/terms/"), ("Confidentialité", "/privacy/")])],
                legal="© 2026 Trio. Tous droits réservés."),
@@ -76,8 +76,8 @@ def nav(lg, x, on, path, account=False):
     x = x or LABELS[lg]
     pre = "" if lg == "ar" else "/" + lg
     u = UI[lg]
-    keys = ["business", "erp", "services", "tools"]
-    hrefs = [f"{pre}/business/", f"{pre}/erp/", f"{pre}/services/", f"{pre}/tools/"]
+    keys = ["business", "erp", "services", "tools", "football"]
+    hrefs = [f"{pre}/business/", f"{pre}/erp/", f"{pre}/services/", f"{pre}/tools/", f"{pre}/football/"]
     links = "".join(f'<a href="{h}"{" class=on" if k == on else ""}>{E(t)}</a>' for h, k, t in zip(hrefs, keys, u["nav"]))
     if account:  # the account page switches language with ?lang= and rewrites links marked data-p itself
         links = "".join(f'<a href="{h}" data-p="{h[len(pre):]}"{" class=on" if k == on else ""}>{E(t)}</a>' for h, k, t in zip(hrefs, keys, u["nav"]))
@@ -127,3 +127,22 @@ def chrome(page, lg, path, on=None):
         page = page[:m.start()] + nav(lg, None, on, path) + band + page[m.end():]
     page = re.sub(r"<footer[^>]*>.*?</footer>", lambda _: foot(None, lg)[: -len("</body></html>\n")], page, count=1, flags=re.S)
     return page
+
+
+def refresh(page, lg, path, on=None, account=False):
+    """Swap an already converted hand-made page's header and footer for the current ones."""
+    page = re.sub(r'<header class="tnav">.*?</header>', lambda _: nav(lg, None, on, path, account=account), page, count=1, flags=re.S)
+    return re.sub(r'<footer class="tfoot">.*?</footer>', lambda _: foot(None, lg)[: -len("</body></html>\n")], page, count=1, flags=re.S)
+
+
+STATIC = [(lg, f"{pg}/", pg.split("/")[0] if pg == "business" else None) for lg in ("ar", "en", "fr") for pg in ("business", "privacy", "terms", "refund")]
+
+if __name__ == "__main__":  # python tools/trio_ui.py — refresh the hand-made pages after a header or footer change
+    import pathlib
+    root = pathlib.Path(__file__).resolve().parent.parent / "site"
+    for lg, path, on in STATIC:
+        f = root / ("" if lg == "ar" else lg) / path / "index.html"
+        f.write_text(refresh(f.read_text(encoding="utf-8"), lg, "/" + path, on), encoding="utf-8")
+    f = root / "account" / "index.html"
+    f.write_text(refresh(f.read_text(encoding="utf-8"), "ar", "/account/", None, account=True), encoding="utf-8")
+    print("ok")
