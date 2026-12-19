@@ -17,7 +17,7 @@ S = {
                next="مبارياته القادمة", results="نتائجه هذا الموسم", analysis="التحليل الفني", attack="الهجوم", defence="الدفاع",
                att_note="أهداف متوقعة يسجلها أمام فريق متوسط", def_note="أهداف متوقعة تدخل مرماه أمام فريق متوسط", of20="من 20 في الدوري",
                homerec="على ملعبه", awayrec="خارج ملعبه", w="فوز", d="تعادل", l="خسارة", gf="له", ga="عليه", clean="شباك نظيفة", scored="سجّل في",
-               per_match="في المباراة", strength="قوته خلال الموسم", scorers="الهدافون", assists="صناعة الأهداف", squad="قائمة اللاعبين",
+               per_match="في المباراة", strength="قوته خلال الموسم", scorers="الهدافون", assists="صناعة الأهداف", squad="قائمة اللاعبين", staff="الجهاز الفني",
                pos={1: "حراسة المرمى", 2: "الدفاع", 3: "الوسط", 4: "الهجوم"}, age="العمر", num="الرقم", news="آخر الأخبار", news_note="عناوين من 365Scores — تفتح في موقعها",
                none="لا توجد بيانات بعد.", comps={"eg.1": "الدوري", "eg.cup": "كأس مصر", "eg.lcup": "كأس الرابطة", "eg.super": "السوبر", "caf.cl": "أبطال أفريقيا", "caf.cc": "الكونفدرالية"},
                notfound="لم نجد هذا الفريق.", of="من"),
@@ -26,7 +26,7 @@ S = {
                next="Next matches", results="Results this season", analysis="Technical analysis", attack="Attack", defence="Defence",
                att_note="Expected goals scored against an average team", def_note="Expected goals conceded against an average team", of20="of 20 in the league",
                homerec="At home", awayrec="Away", w="W", d="D", l="L", gf="For", ga="Against", clean="Clean sheets", scored="Scored in",
-               per_match="per match", strength="Strength through the season", scorers="Top scorers", assists="Assists", squad="Squad",
+               per_match="per match", strength="Strength through the season", scorers="Top scorers", assists="Assists", squad="Squad", staff="Technical staff",
                pos={1: "Goalkeepers", 2: "Defenders", 3: "Midfielders", 4: "Forwards"}, age="Age", num="No.", news="Latest news", news_note="Headlines from 365Scores (Arabic) — open on their site",
                none="No data yet.", comps={"eg.1": "League", "eg.cup": "Egypt Cup", "eg.lcup": "League Cup", "eg.super": "Super Cup", "caf.cl": "CAF CL", "caf.cc": "CAF CC"},
                notfound="We couldn’t find this team.", of="of"),
@@ -35,7 +35,7 @@ S = {
                next="Prochains matchs", results="Résultats cette saison", analysis="Analyse technique", attack="Attaque", defence="Défense",
                att_note="Buts attendus marqués face à une équipe moyenne", def_note="Buts attendus encaissés face à une équipe moyenne", of20="sur 20 du championnat",
                homerec="À domicile", awayrec="À l’extérieur", w="V", d="N", l="D", gf="Pour", ga="Contre", clean="Clean sheets", scored="A marqué dans",
-               per_match="par match", strength="Force au fil de la saison", scorers="Buteurs", assists="Passes décisives", squad="Effectif",
+               per_match="par match", strength="Force au fil de la saison", scorers="Buteurs", assists="Passes décisives", squad="Effectif", staff="Staff technique",
                pos={1: "Gardiens", 2: "Défenseurs", 3: "Milieux", 4: "Attaquants"}, age="Âge", num="N°", news="Dernières actualités", news_note="Titres de 365Scores (en arabe) — s’ouvrent sur leur site",
                none="Pas encore de données.", comps={"eg.1": "Championnat", "eg.cup": "Coupe d’Égypte", "eg.lcup": "Coupe de la Ligue", "eg.super": "Supercoupe", "caf.cl": "LdC CAF", "caf.cc": "Coupe CAF"},
                notfound="Équipe introuvable.", of="sur"),
@@ -80,7 +80,7 @@ function chart(t,weeks){var c=t.table.curve||[],n=c.length;if(n<2)return"";var W
  if(weeks&&weeks.length===n)[0,n-1].forEach(function(i,j){s+='<text x="'+x(i)+'" y="'+(H-6)+'" text-anchor="'+((j===0)===(LG!=="ar")?"start":"end")+'">'+weeks[i].slice(5)+'</text>'});
  return s+'<polyline fill="none" stroke="#04203f" stroke-width="2.5" stroke-linejoin="round" points="'+c.map(function(v,i){return x(i).toFixed(1)+","+y(v).toFixed(1)}).join(" ")+'"/></svg>'}
 function rankOf(all,key,t,asc){var v=all.map(function(o){return o.table[key]}).sort(function(a,b){return asc?a-b:b-a});return v.indexOf(t.table[key])+1}
-function render(t,all,eg){var tb=t.table,r=t.all,p=Math.max(1,r.p);
+function render(t,all,eg){var tb=t.table,r=t.all,p=Math.max(1,r.p),pre=(LG==="ar"?"":"/"+LG)+"/football/player/?t="+t.id+"&id=";
  document.title=nm(t,"name")+" — "+document.title;
  $("tname").textContent=nm(t,"name");
  $("tstats").innerHTML='<span><b>'+t.rank+'</b>'+L.rank+'</span><span><b>'+tb.pts+'</b>'+L.pts+'</span><span><b>'+tb.played+'</b>'+L.played+'</span><span><b><span class="frm">'+tb.form.split("").map(function(c){return '<i class="'+c+'">'+F.form_map[c]+'</i>'}).join("")+'</span></b>'+F.c_form+'</span>';
@@ -94,10 +94,12 @@ function render(t,all,eg){var tb=t.table,r=t.all,p=Math.max(1,r.p);
  $("curve").innerHTML=chart(t,eg&&eg.weeks);
  $("res").innerHTML=t.results.length?t.results.map(function(m){var me=nm(t,"name"),op=LG==="ar"?m.opp_ar:m.opp,h=m.home?me:op,a=m.home?op:me,hg=m.home?m.gf:m.ga,ag=m.home?m.ga:m.gf;
   return '<div><span class="c">'+dt(m.date)+' · '+esc(L.comps[m.comp]||"")+'</span><span class="'+(m.home?"me":"")+'">'+esc(h)+'</span><b>'+hg+'</b><i style="font-style:normal;color:var(--tmuted)">-</i><b>'+ag+'</b><span class="aw '+(m.home?"":"me")+'">'+esc(a)+'</span><span class="dot '+m.r+'">'+F.form_map[m.r]+'</span></div>'}).join(""):'<p class="sk">'+L.none+'</p>';
- function lead(list){return list.length?list.map(function(x){return '<div><span>'+esc(nm(x,"name"))+'</span><b>'+x.value+'</b></div>'}).join(""):'<p class="sk">'+L.none+'</p>'}
+ function lead(list){return list.length?list.map(function(x){return '<div><a href="'+pre+x.id+'" style="color:inherit">'+esc(nm(x,"name"))+'</a><b>'+x.value+'</b></div>'}).join(""):'<p class="sk">'+L.none+'</p>'}
  $("goals").innerHTML=lead(t.goals);$("assists").innerHTML=lead(t.assists);
+ var staff=t.squad.filter(function(a){return a.pos===0});
+ $("staff").innerHTML=staff.length?staff.map(function(a){return '<div><span class="n">·</span><a href="'+pre+a.id+'" style="color:inherit">'+esc(nm(a,"name"))+'</a><span class="r">'+esc(nm(a,"role")||"")+(a.age?' · '+a.age:'')+'</span></div>'}).join(""):'<p class="sk">'+L.none+'</p>';
  var sq="";[1,2,3,4].forEach(function(p){var ps=t.squad.filter(function(a){return a.pos===p}).sort(function(a,b){return (a.num||99)-(b.num||99)});if(!ps.length)return;
-  sq+='<h4>'+L.pos[p]+'</h4>'+ps.map(function(a){return '<div><span class="n">'+(a.num||"")+'</span><span>'+esc(nm(a,"name"))+'</span><span class="r">'+esc(nm(a,"role")||"")+(a.age?' · '+a.age:'')+'</span></div>'}).join("")});
+  sq+='<h4>'+L.pos[p]+'</h4>'+ps.map(function(a){return '<div><span class="n">'+(a.num||"")+'</span><a href="'+pre+a.id+'" style="color:inherit">'+esc(nm(a,"name"))+'</a><span class="r">'+esc(nm(a,"role")||"")+(a.age?' · '+a.age:'')+'</span></div>'}).join("")});
  $("squad").innerHTML=sq||'<p class="sk">'+L.none+'</p>';
  $("news").innerHTML=t.news.length?t.news.map(function(n){return '<a href="'+esc(n.url)+'" target="_blank" rel="noopener nofollow">'+esc(n.title)+'<small>'+esc(n.source||"")+' · '+dt(n.date)+'</small></a>'}).join(""):'<p class="sk">'+L.none+'</p>'}
 function go(){var id=new URLSearchParams(location.search).get("id")||"";var api=window.TrioAcct&&window.TrioAcct.api?window.TrioAcct.api():Promise.resolve("https://trio.trioerp-corp.workers.dev");
@@ -122,6 +124,7 @@ def page(lg):
             f'<div class="card line"><h2>{s["results"]}</h2><div class="rs" id="res"></div></div>'
             f'<div class="two"><div class="card line"><h3>{s["scorers"]}</h3><div class="ld" id="goals"></div></div>'
             f'<div class="card line"><h3>{s["assists"]}</h3><div class="ld" id="assists"></div></div></div>'
+            f'<div class="card line"><h2>{s["staff"]}</h2><div class="sq" id="staff"></div></div>'
             f'<div class="card line"><h2>{s["squad"]}</h2><div class="sq" id="squad"></div></div>'
             f'<div class="card cream"><h2>{s["news"]}</h2><p class="fc-up" style="color:var(--tmuted);margin:0 0 6px">{s["news_note"]}</p><div class="nw" id="news"></div></div>'
             f'</div></main><script>{js}</script>')
