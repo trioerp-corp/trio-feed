@@ -1,0 +1,21 @@
+/* Older pages (Trio Business, account, legal, activity pages, blog, thank-you) in the 2026 look:
+   light only, solid navy bands, pill buttons, large soft corners, no drop shadows. */
+html{color-scheme:light}
+.band{background:var(--tnavy)!important}
+.btn{border-radius:999px!important;font-weight:600!important}
+.btn:hover{transform:none!important}
+.btn.gold{background:var(--tnavy)!important;color:#fff!important;box-shadow:none!important}
+.btn.brand{background:var(--tnavy)!important;color:#fff!important}
+.band .btn.gold,.thero .btn.gold,.life .btn.gold,.cta .btn.gold{background:#fff!important;color:var(--tnavy)!important}
+.btn.gold:hover{background:#0b2f57!important}.band .btn.gold:hover,.thero .btn.gold:hover,.life .btn.gold:hover,.cta .btn.gold:hover{background:#e8f6f4!important}
+.thero .btn.line,.band .btn.line{color:#fff!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)!important;background:transparent!important}
+.thero .btn{margin-top:18px;margin-inline-end:8px}
+:is(.feat,.plan,.card,.rec,.biz div,.how,.tool,.vid,.show .frame,.app){border-radius:28px!important;box-shadow:none!important}
+.faq details{border-radius:20px!important}
+.plan.pick{box-shadow:none!important;border:2px solid var(--tbrand)!important}
+.life{border-radius:50px!important;background:var(--tnavy)!important}
+.cta{border-radius:50px!important;background:var(--tnavy)!important;box-shadow:none!important}
+.float{box-shadow:0 24px 48px -16px rgba(4,32,63,.35)!important;border-radius:18px!important}
+.trust svg,.hero h1 em{color:var(--tteal)!important}
+.field input,.field select,.field textarea,input.mp,select.mp{border-radius:14px!important}
+@media(max-width:900px){.life,.cta{border-radius:32px!important}}

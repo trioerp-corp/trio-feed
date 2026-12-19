@@ -111,15 +111,15 @@ def foot(x, lg=None):
 
 
 FONTLINK = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-            '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={f}&display=swap"><link rel="stylesheet" href="/assets/trio.css?v=2">')
+            '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={f}&display=swap"><link rel="stylesheet" href="/assets/trio.css?v=2"><link rel="stylesheet" href="/assets/trio-legacy.css?v=1">')
 
 
 def chrome(page, lg, path, on=None):
     """Put an older page on the new fonts, header and footer. The old <header> (with a .hero inside) becomes the
     new header plus a dark title band; the old <footer> becomes the new footer."""
     page = re.sub(r'<link rel="stylesheet" href="https://fonts.googleapis.com/css2\?[^"]*">', "", page)
-    page = page.replace("</head>", FONTLINK.format(f=FONTS[lg]) + ("" if "/assets/acct.js" in page else '<script src="/assets/acct.js" defer></script>')
-                        + ("" if "/assets/lang.js" in page else '<script src="/assets/lang.js" defer></script>') + "</head>", 1)
+    page = page.replace("</head>", FONTLINK.format(f=FONTS[lg]) + ("" if "/assets/acct.js" in page else '<script src="/assets/acct.js?v=2" defer></script>')
+                        + ("" if "/assets/lang.js" in page else '<script src="/assets/lang.js?v=2" defer></script>') + "</head>", 1)
     m = re.search(r"<header>.*?</header>", page, flags=re.S)
     if m:
         hero = re.search(r'<div class="hero"([^>]*)>(.*)</div>\s*</div>\s*</header>$', m.group(0), flags=re.S)

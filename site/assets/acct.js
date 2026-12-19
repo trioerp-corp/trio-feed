@@ -47,12 +47,12 @@
   };
   // the header button: «حسابي» once signed in
   document.addEventListener("DOMContentLoaded", function () {
-    var a = document.getElementById("acctLink"), u = window.TrioAcct.user();
+    var a = document.getElementById("acctLink"), u = window.TrioAcct.user(), st = document.querySelector(".tstart");
+    if (st && (u || window.TrioAcct.token())) st.style.display = "none"; // signed in: no «start free» button
     if (a && u) {
       var t = (a.dataset.me || "حسابي") + " — " + String(u.name || "").split(" ")[0], sp = a.querySelector(".al-t");
       if (sp) sp.textContent = " " + t; else a.textContent = t;
       a.title = t; a.setAttribute("aria-label", t);
-      var st = document.querySelector(".tstart"); if (st) st.style.display = "none";
     }
     var box = document.getElementById("refNote"), c = ref();
     if (box && c) call("/ref?c=" + c).then(function (d) {
