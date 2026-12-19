@@ -1859,13 +1859,13 @@ async function anDispatch(env, id) {
     body: JSON.stringify({ ref: env.JOBS_REF || "main", inputs: { job: id } }) });
   return r.status === 204 ? "ok" : "http " + r.status;
 }
-async function anOidc(req, env) {
+async function anOidc(req, env, wf = "jobs.yml") {
   const m = /^Bearer\s+([\w-]+)\.([\w-]+)\.([\w-]+)$/.exec(req.headers.get("Authorization") || "");
   if (!m) return null;
   let head, pay;
   try { head = JSON.parse(new TextDecoder().decode(unb64(m[1]))); pay = JSON.parse(new TextDecoder().decode(unb64(m[2]))); } catch (e) { return null; }
   if (pay.iss !== "https://token.actions.githubusercontent.com" || pay.aud !== "trio-worker" || pay.repository !== anRepo(env)) return null;
-  if (!String(pay.job_workflow_ref || pay.workflow_ref || "").includes("/.github/workflows/jobs.yml@") || !(pay.exp * 1000 > Date.now())) return null;
+  if (!String(pay.job_workflow_ref || pay.workflow_ref || "").includes("/.github/workflows/" + wf + "@") || !(pay.exp * 1000 > Date.now())) return null;
   let jwks = await env.ACC.get("gh:jwks");
   if (!jwks) { jwks = await (await fetch("https://token.actions.githubusercontent.com/.well-known/jwks")).text(); await env.ACC.put("gh:jwks", jwks, { expirationTtl: 86400 }); }
   const k = (JSON.parse(jwks).keys || []).find((x) => x.kid === head.kid);
@@ -1876,6 +1876,25 @@ async function anOidc(req, env) {
 const anGet = async (env, id) => JSON.parse((await env.ACC.get("aj:" + id)) || "null");
 const anPut = (env, j) => env.ACC.put("aj:" + j.id, JSON.stringify(j), { expirationTtl: AN_KEEP });
 const anPub = (j) => ({ id: j.id, kind: j.kind, kind_ar: AN_KINDS[j.kind], name: j.name, status: j.status, created: j.created, done: j.done || "", error: j.error || "", files: Object.keys(j.files || {}) });
+// ---- 1.31 football forecasts: trio-core's football-data.yml posts the JSON (GitHub OIDC), the site reads it
+async function fcRoutes(req, env, url) {
+  const key = url.pathname.slice(4); // after /fc/
+  if (!/^[a-z0-9.\-]{1,40}$/.test(key)) return err("غير موجود", 404);
+  if (req.method === "GET") {
+    const v = await env.ACC.get("fc:" + key);
+    if (!v) return err("غير موجود", 404);
+    return new Response(v, { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=600", ...cors } });
+  }
+  if (req.method === "POST") {
+    if (!(await anOidc(req, env, "football-data.yml"))) return err("غير مصرح", 401);
+    const body = await req.text();
+    if (body.length > 900000) return err("الملف كبير", 413);
+    try { JSON.parse(body); } catch (e) { return err("بيانات غير صالحة", 400); }
+    await env.ACC.put("fc:" + key, body);
+    return json({ ok: true });
+  }
+  return err("غير مسموح", 405);
+}
 async function anRoutes(req, env, url) {
   const path = url.pathname.slice(3); // after /an
   // ---- the runner (GitHub Actions, trio-core/jobs.yml)
@@ -2481,6 +2500,7 @@ export default {
     }
     if (url.pathname === "/admin" || url.pathname.startsWith("/admin/")) return adminRoutes(req, env, url); // Trio's phone app
     if (url.pathname.startsWith("/site/")) { try { return await siteRoutes(req, env, url); } catch (e) { return err("الخدمة غير متاحة الآن — حاول بعد قليل", 503); } }
+    if (url.pathname.startsWith("/fc/")) { try { return await fcRoutes(req, env, url); } catch (e) { return err("الخدمة غير متاحة الآن — حاول بعد قليل", 503); } } // 1.31 football forecasts
     if (url.pathname.startsWith("/an/")) { try { return await anRoutes(req, env, url); } catch (e) { return err("الخدمة غير متاحة الآن — حاول بعد قليل", 503); } } // 1.30 analysis jobs
     if (req.method === "POST" && url.pathname === "/ping") {
       let d = {};
