@@ -1,5 +1,5 @@
-"""Football forecasts page: /football/ in Arabic, English and French (Opta-Analyst-style layout, Trio colours).
-The numbers come from the Worker (/fc/eg, /fc/caf), refreshed twice a day by trio-core's football-data job.
+"""Football forecasts page: /football/ in Arabic, English and French (Trio colours).
+The numbers come from the Worker (/fc/eg, /fc/caf, /fc/cups), refreshed twice a day by trio-core's football-data job.
 Run: python tools/make_football_page.py"""
 import json
 import pathlib
@@ -12,47 +12,44 @@ from trio_ui import foot, ico  # noqa: E402
 
 S = {
     "ar": dict(title="توقعات الدوري المصري 2026-27 — جدول متوقع ونسب كل مباراة | Trio",
-               desc="توقعات Trio للدوري المصري الممتاز: النقاط المتوقعة لكل فريق، وفرصة المركز الأول والمراكز الأربعة الأولى والهبوط، ونسب الفوز والتعادل في كل مباراة، وأبطال أفريقيا والكونفدرالية. تتحدث يوميًا.",
+               desc="توقعات Trio للدوري المصري الممتاز: النقاط المتوقعة لكل فريق، وفرصة المركز الأول والمراكز الأربعة الأولى والهبوط، ونسب الفوز والتعادل في كل مباراة، والكؤوس المصرية وأبطال أفريقيا والكونفدرالية. تتحدث يوميًا.",
                h1="توقعات الدوري المصري", lead="نحاكي باقي الموسم 10,000 مرة كل يوم بنموذج Trio لقوة الهجوم والدفاع، ونعرض فرصة كل فريق ونسب كل مباراة.",
                upd="آخر تحديث", tbl="الجدول المتوقع", tbl_sub="بعد 10,000 محاكاة لباقي المرحلة",
                c_team="الفريق", c_p="لعب", c_pts="نقاط", c_form="آخر 5", c_xp="النقاط المتوقعة", c_first="المركز الأول", c_top4="أول 4", c_rel="الهبوط",
                up="مباريات الجولة القادمة", up_none="لا توجد مباريات قريبة الآن.", home="فوز المضيف", draw="تعادل", away="فوز الضيف", likely="النتيجة الأقرب",
-               caf="البطولات الأفريقية", cl="دوري أبطال أفريقيا", cc="كأس الكونفدرالية", curve="قوة الفرق خلال الموسم",
+               caf="البطولات الأفريقية", cl="دوري أبطال أفريقيا", cc="كأس الكونفدرالية", egc="الكؤوس المصرية", cup="كأس مصر", lcup="كأس الرابطة", sup="كأس السوبر", curve="قوة الفرق خلال الموسم",
                curve_sub="فارق الأهداف المتوقع أمام فريق متوسط على ملعب محايد، أسبوعًا بأسبوع", recent="آخر النتائج",
                how_t="كيف نحسب التوقعات؟",
                how=["نقيس قوة هجوم ودفاع كل فريق من نتائج مبارياته، والمباريات الأحدث وزنها أكبر.",
                     "نحسب احتمال كل نتيجة ممكنة لكل مباراة، ثم نلعب باقي الموسم 10,000 مرة.",
-                    "اختبرنا النموذج على 10 مواسم كاملة في الدوريات الأوروبية الكبرى: يصيب نتيجة المباراة في 53٪ من المرات.",
                     "هذه احتمالات وليست ضمانات، ولا علاقة لها بالمراهنات."],
                load="جاري تحميل التوقعات…", fail="تعذّر تحميل التوقعات الآن — حاول بعد قليل.", form_map={"W": "ف", "D": "ت", "L": "خ"},
                cta_t="تحليل أداء فريقك", cta="تقييم اللاعبين والحمل البدني وتحليل المباريات لفريقك — بفريق Trio.", cta_b="تواصل معنا"),
     "en": dict(title="Egyptian Premier League predictions 2026-27 — projected table and match odds | Trio",
-               desc="Trio's Egyptian Premier League forecasts: projected points, chances of first place, top four and relegation, win-draw-loss odds for every match, plus the CAF cups. Updated daily.",
+               desc="Trio's Egyptian Premier League forecasts: projected points, chances of first place, top four and relegation, win-draw-loss odds for every match, plus the Egyptian and CAF cups. Updated daily.",
                h1="Egyptian Premier League predictions", lead="Every day we simulate the rest of the season 10,000 times with Trio's attack-and-defence model, and show each team's chances and every match's odds.",
                upd="Updated", tbl="Projected table", tbl_sub="After 10,000 simulations of the rest of the stage",
                c_team="Team", c_p="P", c_pts="Pts", c_form="Last 5", c_xp="Proj. pts", c_first="1st", c_top4="Top 4", c_rel="Relegation",
                up="Next round", up_none="No matches coming up right now.", home="Home win", draw="Draw", away="Away win", likely="Most likely",
-               caf="African club competitions", cl="CAF Champions League", cc="CAF Confederation Cup", curve="Team strength through the season",
+               caf="African club competitions", cl="CAF Champions League", cc="CAF Confederation Cup", egc="Egyptian cups", cup="Egypt Cup", lcup="League Cup", sup="Super Cup", curve="Team strength through the season",
                curve_sub="Expected goal difference against an average team on a neutral ground, week by week", recent="Latest results",
                how_t="How the forecasts work",
                how=["We measure each team's attack and defence from its results, giving recent matches more weight.",
                     "We work out the chance of every possible score in every match, then play the rest of the season 10,000 times.",
-                    "Tested on 10 full seasons of Europe's top five leagues, the model calls the match result 53% of the time.",
                     "These are probabilities, not guarantees, and they have nothing to do with betting."],
                load="Loading the forecasts…", fail="The forecasts could not be loaded right now — try again shortly.", form_map={"W": "W", "D": "D", "L": "L"},
                cta_t="Analysis for your team", cta="Player ratings, physical load and match analysis for your club — by the Trio team.", cta_b="Contact us"),
     "fr": dict(title="Pronostics du championnat d’Égypte 2026-27 — classement projeté et cotes par match | Trio",
-               desc="Les prévisions Trio pour le championnat d’Égypte : points projetés, chances de première place, de top 4 et de relégation, probabilités de chaque match, et coupes africaines. Mises à jour chaque jour.",
+               desc="Les prévisions Trio pour le championnat d’Égypte : points projetés, chances de première place, de top 4 et de relégation, probabilités de chaque match, coupes d’Égypte et coupes africaines. Mises à jour chaque jour.",
                h1="Pronostics du championnat d’Égypte", lead="Chaque jour, nous simulons la fin de saison 10 000 fois avec le modèle Trio d’attaque et de défense, et montrons les chances de chaque équipe et de chaque match.",
                upd="Mis à jour", tbl="Classement projeté", tbl_sub="Après 10 000 simulations de la fin de la phase",
                c_team="Équipe", c_p="J", c_pts="Pts", c_form="5 derniers", c_xp="Pts projetés", c_first="1er", c_top4="Top 4", c_rel="Relégation",
                up="Prochaine journée", up_none="Aucun match à venir pour le moment.", home="Victoire domicile", draw="Nul", away="Victoire extérieur", likely="Score le plus probable",
-               caf="Compétitions africaines", cl="Ligue des champions CAF", cc="Coupe de la Confédération", curve="Force des équipes au fil de la saison",
+               caf="Compétitions africaines", cl="Ligue des champions CAF", cc="Coupe de la Confédération", egc="Coupes d’Égypte", cup="Coupe d’Égypte", lcup="Coupe de la Ligue", sup="Supercoupe", curve="Force des équipes au fil de la saison",
                curve_sub="Différence de buts attendue face à une équipe moyenne sur terrain neutre, semaine par semaine", recent="Derniers résultats",
                how_t="Comment nous calculons",
                how=["Nous mesurons l’attaque et la défense de chaque équipe à partir de ses résultats, les matchs récents comptant davantage.",
                     "Nous calculons la probabilité de chaque score possible, puis rejouons la fin de saison 10 000 fois.",
-                    "Testé sur 10 saisons complètes des cinq grands championnats européens, le modèle trouve le bon résultat dans 53 % des cas.",
                     "Ce sont des probabilités, pas des garanties, sans aucun lien avec les paris."],
                load="Chargement des pronostics…", fail="Impossible de charger les pronostics pour le moment — réessayez bientôt.", form_map={"W": "V", "D": "N", "L": "D"},
                cta_t="Analyse de votre équipe", cta="Notes des joueurs, charge physique et analyse des matchs pour votre club — par l’équipe Trio.", cta_b="Nous contacter"),
@@ -79,7 +76,7 @@ table.fc td.p{font-weight:600;border-radius:8px}
 .pcts{display:grid;grid-template-columns:1fr 1fr 1fr;font-size:13px;color:var(--tmuted)}
 .pcts b{display:block;font-size:18px;color:var(--tink)}.pcts div:nth-child(2){text-align:center}.pcts div:last-child{text-align:end}
 .mc .ls{margin-top:12px;font-size:13px;color:var(--tmuted)}.mc .ls b{color:var(--tink)}
-.tabs2{display:inline-flex;background:#fff;border-radius:999px;padding:4px;margin-bottom:22px;box-shadow:inset 0 0 0 1px var(--tline)}
+.tabs2{display:inline-flex;flex-wrap:wrap;background:#fff;border-radius:999px;padding:4px;margin-bottom:22px;box-shadow:inset 0 0 0 1px var(--tline)}
 .tabs2 button{border:0;background:none;padding:9px 18px;border-radius:999px;font-size:15px;cursor:pointer;color:var(--tink)}
 .tabs2 button.on{background:var(--tnavy);color:#fff}
 .chart{width:100%;height:300px}.chart text{font-size:12px;fill:var(--tmuted)}
@@ -111,29 +108,32 @@ function table(e){var h='<table class="fc"><thead><tr><th></th><th class="l">'+L
    '<td class="p" style="'+heat(t.p_first)+'">'+f1(t.p_first)+'</td><td class="p" style="'+heat(t.p_top4)+'">'+f1(t.p_top4)+'</td><td class="p" style="'+(t.p_releg>0?"background:rgba(201,80,79,"+(0.06+Math.min(1,t.p_releg/100)*0.45).toFixed(2)+")":"")+'">'+f1(t.p_releg)+'</td></tr>'});
  return h+'</tbody></table>'}
 var COL=["#04203f","#3cc2b5","#17698f"],sel=[];
-function chart(e){var W=900,H=300,pl=40,pr=12,pt=14,pb=28,ws=e.weeks,n=ws.length;if(n<2){$("curve").innerHTML="";return}
+function chart(e){var W=900,H=300,pl=LG==="ar"?14:44,pr=LG==="ar"?44:14,pt=14,pb=28,ws=e.weeks,n=ws.length;if(n<2){$("curve").innerHTML="";return}
  var ts=sel.map(function(k){return e.table.filter(function(t){return t.team===k})[0]}).filter(Boolean),all=[];ts.forEach(function(t){all=all.concat(t.curve)});
  var lo=Math.min.apply(null,all.concat([0]))-0.1,hi=Math.max.apply(null,all.concat([0]))+0.1;
  var x=function(i){var r=i/(n-1);return LG==="ar"?W-pr-r*(W-pl-pr):pl+r*(W-pl-pr)},y=function(v){return pt+(hi-v)/(hi-lo)*(H-pt-pb)};
  var s='<svg class="chart" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="'+esc(L.curve)+'">';
  [lo,0,hi].forEach(function(v){var yy=y(v);s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+yy+'" y2="'+yy+'" stroke="'+(v===0?"#b9c7d6":"#edf1f5")+'" stroke-width="1"/><text x="'+(LG==="ar"?W-4:4)+'" y="'+(yy-4)+'" text-anchor="'+(LG==="ar"?"end":"start")+'">'+(v>0?"+":"")+v.toFixed(1)+'</text>'});
- [0,Math.floor((n-1)/2),n-1].forEach(function(i){s+='<text x="'+x(i)+'" y="'+(H-8)+'" text-anchor="middle">'+ws[i].slice(5)+'</text>'});
+ [0,Math.floor((n-1)/2),n-1].forEach(function(i,j){var an=j===1?"middle":((j===0)===(LG!=="ar")?"start":"end");s+='<text x="'+x(i)+'" y="'+(H-8)+'" text-anchor="'+an+'">'+ws[i].slice(5)+'</text>'});
  ts.forEach(function(t,k){s+='<polyline fill="none" stroke="'+COL[k]+'" stroke-width="2.5" stroke-linejoin="round" points="'+t.curve.map(function(v,i){return x(i).toFixed(1)+","+y(v).toFixed(1)}).join(" ")+'"/>'});
  $("curve").innerHTML=s+'</svg><div class="legend">'+ts.map(function(t,k){return '<span><i style="background:'+COL[k]+'"></i>'+esc(nm(t,"team"))+'</span>'}).join("")+'</div>'}
 function picks(e){var o=e.table.map(function(t){return '<option value="'+esc(t.team)+'">'+esc(nm(t,"team"))+'</option>'}).join("");
  sel=e.table.slice(0,3).map(function(t){return t.team});
  $("pick").innerHTML=sel.map(function(v,k){return '<select data-k="'+k+'" aria-label="'+esc(L.c_team)+'">'+o+'</select>'}).join("");
  [].forEach.call($("pick").querySelectorAll("select"),function(s){s.value=sel[+s.dataset.k];s.onchange=function(){sel[+s.dataset.k]=s.value;chart(e)}});chart(e)}
+function tabs(id,c,first){var box=$(id);if(!box)return;var bs=box.querySelectorAll(".tabs2 button"),out=box.querySelector(".tc");
+ var show=function(k){var v=c&&c[k];out.innerHTML=(v&&v.length)?'<div class="cards">'+v.map(card).join("")+'</div>':'<p class="sk">'+L.up_none+'</p>';
+  [].forEach.call(bs,function(b){b.classList.toggle("on",b.dataset.k===k)})};
+ [].forEach.call(bs,function(b){b.onclick=function(){show(b.dataset.k)}});
+ var k=first;if(c){for(var i=0;i<bs.length;i++){var v=c[bs[i].dataset.k];if(v&&v.length){k=bs[i].dataset.k;break}}}show(k)}
 function go(){var api=A()&&A().api?A().api():Promise.resolve("https://trio.trioerp-corp.workers.dev");
- api.then(function(b){return Promise.all([fetch(b+"/fc/eg").then(function(r){if(!r.ok)throw 0;return r.json()}),fetch(b+"/fc/caf").then(function(r){return r.ok?r.json():null}).catch(function(){return null})])}).then(function(x){var e=x[0],c=x[1];
+ api.then(function(b){return Promise.all([fetch(b+"/fc/eg").then(function(r){if(!r.ok)throw 0;return r.json()}),fetch(b+"/fc/caf").then(function(r){return r.ok?r.json():null}).catch(function(){return null}),fetch(b+"/fc/cups").then(function(r){return r.ok?r.json():null}).catch(function(){return null})])}).then(function(x){var e=x[0],c=x[1];
   $("upd").textContent=L.upd+": "+dt(e.updated.replace("Z",""));
   $("tbl").innerHTML=table(e);
   $("next").innerHTML=e.upcoming.length?'<div class="cards">'+e.upcoming.map(card).join("")+'</div>':'<p class="sk">'+L.up_none+'</p>';
   $("recent").innerHTML=e.recent.map(function(r){return '<div><span>'+esc(nm(r,"home"))+' × '+esc(nm(r,"away"))+'</span><b dir="ltr">'+r.hg+' - '+r.ag+'</b></div>'}).join("");
   picks(e);
-  if(c){var show=function(k){$("cafc").innerHTML=(c[k]&&c[k].length)?'<div class="cards">'+c[k].map(card).join("")+'</div>':'<p class="sk">'+L.up_none+'</p>';
-    [].forEach.call(document.querySelectorAll(".tabs2 button"),function(b){b.classList.toggle("on",b.dataset.k===k)})};
-   [].forEach.call(document.querySelectorAll(".tabs2 button"),function(b){b.onclick=function(){show(b.dataset.k)}});show("cl")}
+  tabs("caf",c,"cl");tabs("egc",x[2],"cup");
  }).catch(function(){$("tbl").innerHTML='<p class="sk">'+L.fail+'</p>'})}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
 })();
@@ -153,7 +153,8 @@ def page(lg):
             f'<div class="card line"><span class="eb">{ico("ball", "ti s")}{s["tbl_sub"]}</span><h2>{s["tbl"]}</h2><div class="fc-wrap" id="tbl"><p class="sk">{s["load"]}</p></div></div>'
             f'<div class="card cream"><h2>{s["up"]}</h2><div id="next"></div></div>'
             f'<div class="card line"><span class="eb">{ico("chart", "ti s")}{s["curve_sub"]}</span><h2>{s["curve"]}</h2><div class="pick" id="pick"></div><div id="curve"></div></div>'
-            f'<div class="card cream"><h2>{s["caf"]}</h2><div class="tabs2"><button type="button" data-k="cl" class="on">{s["cl"]}</button><button type="button" data-k="cc">{s["cc"]}</button></div><div id="cafc"></div></div>'
+            f'<div class="card cream" id="egc"><h2>{s["egc"]}</h2><div class="tabs2"><button type="button" data-k="cup" class="on">{s["cup"]}</button><button type="button" data-k="lcup">{s["lcup"]}</button><button type="button" data-k="super">{s["sup"]}</button></div><div class="tc"></div></div>'
+            f'<div class="card line" id="caf"><h2>{s["caf"]}</h2><div class="tabs2"><button type="button" data-k="cl" class="on">{s["cl"]}</button><button type="button" data-k="cc">{s["cc"]}</button></div><div class="tc"></div></div>'
             f'<div class="two"><div class="card line"><h3>{s["recent"]}</h3><div class="res" id="recent"></div></div>'
             f'<div class="card navy"><h3>{s["how_t"]}</h3><ul class="tk how">{how}</ul></div></div>'
             f'<div class="card navy cap"><div><h2>{s["cta_t"]}</h2><p>{s["cta"]}</p></div><div><a class="tb light" href="{wa}" rel="noopener">{s["cta_b"]}</a></div></div>'
