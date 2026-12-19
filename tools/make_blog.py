@@ -7,6 +7,7 @@ import re
 from pathlib import Path
 
 from make_seo_pages import CSS, ROOT, SITE
+from trio_ui import chrome
 
 ARTICLES = [
     dict(slug="choose-pos-software", date="2026-12-16", title="كيف تختار برنامج كاشير لمنشأتك؟ 8 أسئلة قبل أن تدفع",
@@ -82,8 +83,8 @@ if __name__ == "__main__":
     for a in ARTICLES:
         d = ROOT / "blog" / a["slug"]
         d.mkdir(parents=True, exist_ok=True)
-        (d / "index.html").write_text(page(a), encoding="utf-8")
-    (ROOT / "blog" / "index.html").write_text(index(), encoding="utf-8")
+        (d / "index.html").write_text(chrome(page(a), "ar", "/blog/" + a["slug"] + "/"), encoding="utf-8")
+    (ROOT / "blog" / "index.html").write_text(chrome(index(), "ar", "/blog/"), encoding="utf-8")
     sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
     sm = re.sub(r"\s*<url><loc>[^<]*/blog/[^<]*</loc>.*?</url>", "", sm, flags=re.S)
     add = f"<url><loc>{SITE}/blog/</loc><lastmod>{dt.date.today()}</lastmod><priority>0.6</priority></url>\n" + "".join(

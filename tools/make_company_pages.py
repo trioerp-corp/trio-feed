@@ -10,6 +10,7 @@ from urllib.parse import quote
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from make_seo_pages import CSS, ROOT, SITE  # noqa: E402
+from trio_ui import ARONLY, FONTS, ICONS, UI, foot, ico, nav  # noqa: E402,F401
 
 WA = "201228827915"
 SAME = ["https://www.instagram.com/trio.erp/", "https://www.facebook.com/profile.php?id=61596978482933"]
@@ -209,63 +210,6 @@ header.open .links .pl{display:flex}.links .pl a{padding:12px 14px;border-radius
 footer{padding:26px 18px 34px;text-align:center}ul.tick li:before{content:"✔";position:absolute;inset-inline-start:0;color:#17698f;font-weight:700}"""
 
 
-ICONS = {
-    "pos": '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 8h6M7 11h4"/>',
-    "chart": '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/>',
-    "brief": '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
-    "ball": '<circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z"/>',
-    "grid": '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
-    "pill": '<path d="M10.5 3.5a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7-7z"/><path d="M7 7l10 10"/>',
-    "cart": '<circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/><path d="M2 3h3l2.5 12h11l2-8H6.2"/>',
-    "cup": '<path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 2v3M12 2v3"/>',
-    "fork": '<path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5a2 2 0 0 0 2 2M9 3v5a2 2 0 0 1-2 2M17 21V3c-2 1-3 4-3 8h3"/>',
-    "shirt": '<path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3a4 4 0 0 1-8 0z"/>',
-    "clinic": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 8v8M8 12h8"/>',
-    "game": '<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v4M5 12h4M15.5 11.5h.01M18 13.5h.01"/>',
-    "phone": '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>',
-    "check": '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
-    "lock": '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
-    "off": '<path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/><path d="M3 3l18 18"/>',
-    "acc": '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', "buy": '<path d="M3 7h18l-2 12H5z"/><path d="M8 7a4 4 0 0 1 8 0"/>',
-    "box": '<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/>',
-    "team": '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a5.5 5.5 0 0 1 3.5 6"/>',
-    "wallet": '<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M16 13h2M3 10h18M6 6l9-3 2 3"/>',
-    "branch": '<circle cx="6" cy="5" r="2"/><circle cx="18" cy="7" r="2"/><circle cx="6" cy="19" r="2"/><path d="M6 7v10M18 9c0 5-12 3-12 8"/>',
-    "doc": '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
-    "wa": '<path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.3A8.5 8.5 0 1 1 21 12z"/><path d="M9 9.5c.5 2 2.5 4.5 5 5.5l1-1.2"/>',
-    "menu": '<path d="M4 7h16M4 12h16M4 17h16"/>',
-}
-
-
-def ico(n, cls="ti"):
-    return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true">{ICONS[n]}</svg>'
-
-
-FONTS = {"ar": "Readex+Pro:wght@300..700", "en": "Geist:wght@300..700", "fr": "Manrope:wght@400..800"}
-
-# header, footer and home-page copy of the 2026 redesign
-UI = {
-    "ar": dict(nav=["Trio Business", "Trio ERP", "الخدمات المالية", "أداة التحليل"], start="ابدأ مجانًا",
-               fcols=[("المنتجات", [("Trio Business", "/business/"), ("Trio ERP", "/erp/"), ("أداة التحليل", "/tools/")]),
-                      ("الخدمات", [("الخدمات المالية", "/services/"), ("تحليل البيانات", "/services/"), ("تحليل كرة القدم", "/services/")]),
-                      ("الشركة", [("المدونة", "/blog/"), ("انضم كمندوب", "/account/"), ("حسابي", "/account/")]),
-                      ("الدعم", [("01228827915", "tel:+201228827915"), ("واتساب", "WA"), ("الشروط", "/terms/"), ("الخصوصية", "/privacy/")])],
-               legal="© 2026 Trio. جميع الحقوق محفوظة."),
-    "en": dict(nav=["Trio Business", "Trio ERP", "Financial services", "Analysis tool"], start="Get started",
-               fcols=[("Products", [("Trio Business", "/business/"), ("Trio ERP", "/erp/"), ("Analysis tool", "/tools/")]),
-                      ("Services", [("Financial services", "/services/"), ("Data analysis", "/services/"), ("Football analytics", "/services/")]),
-                      ("Company", [("Blog", "/blog/"), ("Become a rep", "/account/"), ("My account", "/account/")]),
-                      ("Support", [("+20 122 882 7915", "tel:+201228827915"), ("WhatsApp", "WA"), ("Terms", "/terms/"), ("Privacy", "/privacy/")])],
-               legal="© 2026 Trio. All rights reserved."),
-    "fr": dict(nav=["Trio Business", "Trio ERP", "Services financiers", "Outil d’analyse"], start="Essai gratuit",
-               fcols=[("Produits", [("Trio Business", "/business/"), ("Trio ERP", "/erp/"), ("Outil d’analyse", "/tools/")]),
-                      ("Services", [("Services financiers", "/services/"), ("Analyse de données", "/services/"), ("Analyse football", "/services/")]),
-                      ("Entreprise", [("Blog", "/blog/"), ("Devenir commercial", "/account/"), ("Mon compte", "/account/")]),
-                      ("Assistance", [("+20 122 882 7915", "tel:+201228827915"), ("WhatsApp", "WA"), ("Conditions", "/terms/"), ("Confidentialité", "/privacy/")])],
-               legal="© 2026 Trio. Tous droits réservés."),
-}
-ARONLY = ("/blog/",)  # pages that exist in Arabic only
-
 HOME = {
     "ar": dict(h1="كل ما تحتاجه منشأتك لتبيع وتحسب وتقرّر.", lead="برنامج مبيعات ومخازن وحسابات يعمل على جهازك، وأداة تحليل مالي أونلاين، وفريق متخصص في الموازنات والتوقعات.",
                c1="جرّب Trio Business مجانًا", c2="حلّل ملفك الآن", tiles_t="برنامج واحد يتشكّل حسب نشاطك",
@@ -336,22 +280,7 @@ def head(lg, x, title, desc, path, ld, v2=True):
 <meta property="og:image" content="{SITE}/promo.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#04203f"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={FONTS[lg]}&display=swap">
-{style}<link rel="stylesheet" href="/assets/trio.css?v=1"><script src="/assets/acct.js" defer></script><script src="/assets/lang.js" defer></script><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script></head><body{' class="v2"' if v2 else ''}>"""
-
-
-def nav(lg, x, on, path):
-    pre = "" if lg == "ar" else "/" + lg
-    u = UI[lg]
-    keys = ["business", "erp", "services", "tools"]
-    hrefs = [f"{pre}/business/", f"{pre}/erp/", f"{pre}/services/", f"{pre}/tools/"]
-    links = "".join(f'<a href="{h}"{" class=on" if k == on else ""}>{E(t)}</a>' for h, k, t in zip(hrefs, keys, u["nav"]))
-    lng = "".join(f'<a href="{"" if l == "ar" else "/" + l}{path}"{" class=on" if l == lg else ""} hreflang="{l}">{n}</a>' for l, n in (("ar", "ع"), ("en", "EN"), ("fr", "FR")))
-    q = "" if lg == "ar" else f"lang={lg}"
-    return (f'<header class="tnav"><div class="tin"><a class="tlogo" href="{pre}/"><img src="/img/i-160bdf9b.webp" alt="Trio" width="34" height="34">Trio</a>'
-            f'<nav class="tlinks" aria-label="Trio">{links}</nav><div class="tact"><span class="lng">{lng}</span>'
-            f'<a id="acctLink" class="tsign" data-me="{E(x["me"])}" href="/account/{"?" + q if q else ""}">{E(x["signin"])}</a>'
-            f'<a class="tb dark tstart" href="/account/?new=1{"&" + q if q else ""}">{E(u["start"])}</a>'
-            f'<button class="tburger" type="button" aria-label="{E(x["menu"])}" aria-expanded="false" onclick="var h=this.closest(\'.tnav\');h.classList.toggle(\'open\');this.setAttribute(\'aria-expanded\',h.classList.contains(\'open\'))">{ico("menu", "ti s")}</button></div></div></header>')
+{style}<link rel="stylesheet" href="/assets/trio.css?v=2"><script src="/assets/acct.js" defer></script><script src="/assets/lang.js" defer></script><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script></head><body{' class="v2"' if v2 else ''}>"""
 
 
 def wa(text):
@@ -360,20 +289,6 @@ def wa(text):
 
 def badge(x, k):
     return f'<span class="badge b-{k}">{E(x[k])}</span>'
-
-
-def foot(x, lg=None):
-    lg = lg or {"rtl": "ar"}.get(x["dir"]) or ("fr" if x.get("menu") == "Menu" and x.get("signin") == "Se connecter" else "en")
-    u, pre = UI[lg], ("" if lg == "ar" else "/" + lg)
-    def href(h):
-        if h == "WA":
-            return wa("Trio")
-        if h.startswith("tel:") or h in ARONLY or h == "/account/":
-            return h + (f"?lang={lg}" if h == "/account/" and lg != "ar" else "")
-        return pre + h
-    cols = "".join(f'<div><h5>{E(t)}</h5>{"".join(f"<a href=\"{href(h)}\">{E(n)}</a>" for n, h in l)}</div>' for t, l in u["fcols"])
-    return (f'<footer class="tfoot"><div class="tin"><a class="tlogo" href="{pre}/"><img src="/img/i-160bdf9b.webp" alt="" width="34" height="34">Trio</a><div class="tfc">{cols}</div>'
-            f'<p class="tlegal"><span>{E(u["legal"])}</span><span><a href="{SAME[0]}" rel="noopener me">Instagram</a> · <a href="{SAME[1]}" rel="noopener me">Facebook</a></span></p></div></footer></body></html>\n')
 
 
 def home(lg, x):

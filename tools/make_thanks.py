@@ -7,6 +7,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from make_seo_pages import CSS, ROOT  # noqa: E402
+from trio_ui import chrome  # noqa: E402
 
 DL = "https://github.com/trioerp-corp/trio-feed/releases/latest/download/Trio-Setup.exe"
 WA = "201228827915"
@@ -97,6 +98,6 @@ if __name__ == "__main__":
     for lg, x in T.items():
         d = ROOT / (lg + "/thanks" if lg != "ar" else "thanks")
         d.mkdir(parents=True, exist_ok=True)
-        (d / "index.html").write_text(page(lg, x), encoding="utf-8")
+        (d / "index.html").write_text(chrome(page(lg, x), lg, "/thanks/"), encoding="utf-8")
         hook(lg)
     print("ok")

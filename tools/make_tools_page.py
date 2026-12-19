@@ -13,7 +13,7 @@ BUNDLE_V = "5"  # bump when trio_basic.zip changes (cache busting)
 
 CSS = """
 .tool{background:#fff;border:1px solid #dce5ef;border-radius:18px;padding:22px;margin:26px 0;box-shadow:0 8px 30px rgba(4,32,63,.06)}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tabs button{font:700 15px 'IBM Plex Sans Arabic',sans-serif;border:1.5px solid #cfdbe8;background:#f4f7fb;color:#04203f;border-radius:999px;padding:9px 18px;cursor:pointer}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tabs button{font:700 15px var(--tf),sans-serif;border:1.5px solid #cfdbe8;background:#f4f7fb;color:#04203f;border-radius:999px;padding:9px 18px;cursor:pointer}
 .tabs button.on{background:#04203f;color:#fff;border-color:#04203f}
 .drop{border:2px dashed #9fb6cc;border-radius:14px;padding:26px;text-align:center;background:#f8fbfe;cursor:pointer;transition:.2s}.drop.hover{border-color:#17698f;background:#eef6fb}
 .drop b{display:block;font-size:17px;margin-bottom:4px}.drop small{color:#56677d}

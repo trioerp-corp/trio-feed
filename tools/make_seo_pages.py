@@ -7,6 +7,9 @@ import datetime as dt
 import html
 import json
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).parent))
+from trio_ui import chrome  # noqa: E402
 
 SITE = "https://triocorp.net"
 ROOT = Path(__file__).resolve().parent.parent / "site"
@@ -103,14 +106,14 @@ PAGES = [
 ]
 
 CSS = """:root{--ink:#0a1f3c;--muted:#56677d;--line:#dce5ef;--brand:#17698f;--gold:#3cc2b5;--band:#04203f;--bg:#f4f7fb}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.85 "IBM Plex Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;direction:rtl}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.85 var(--tf),"Segoe UI",Tahoma,system-ui,sans-serif;direction:rtl}
 .in{max-width:1000px;margin:0 auto;padding:0 18px}a{color:inherit}
 header{background:var(--band);color:#f2f6fb}header nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
-header nav a.logo{display:flex;align-items:center;gap:10px;font:800 22px "Alexandria",sans-serif;text-decoration:none}header nav img{width:38px;height:38px}
-.hero{padding:42px 0 54px}.hero h1{font:800 clamp(28px,4.4vw,44px)/1.35 "Alexandria",sans-serif;margin:0 0 14px}.hero p{color:#c9d7e7;max-width:720px;margin:0 0 24px}
+header nav a.logo{display:flex;align-items:center;gap:10px;font:800 22px var(--tf),sans-serif;text-decoration:none}header nav img{width:38px;height:38px}
+.hero{padding:42px 0 54px}.hero h1{font:800 clamp(28px,4.4vw,44px)/1.35 var(--tf),sans-serif;margin:0 0 14px}.hero p{color:#c9d7e7;max-width:720px;margin:0 0 24px}
 .btn{display:inline-block;border-radius:14px;padding:13px 24px;font-weight:700;text-decoration:none;margin:4px 0 4px 10px}
 .gold{background:var(--gold);color:#04213f}.line{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4);color:#fff}.brand{background:var(--brand);color:#fff}
-h2{font:700 28px/1.4 "Alexandria",sans-serif;margin:46px 0 18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+h2{font:700 28px/1.4 var(--tf),sans-serif;margin:46px 0 18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}.card h3{margin:0 0 6px;font-size:19px}.card p{margin:0;color:var(--muted)}
 details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}summary{font-weight:700;cursor:pointer}
 .cta{background:var(--band);color:#f2f6fb;border-radius:22px;padding:30px;margin:50px 0;text-align:center}.cta h2{margin-top:0}
@@ -174,6 +177,6 @@ if __name__ == "__main__":
     for p in PAGES:
         d = ROOT / p["slug"]
         d.mkdir(exist_ok=True)
-        (d / "index.html").write_text(page(p), encoding="utf-8")
+        (d / "index.html").write_text(chrome(page(p), "ar", "/" + p["slug"] + "/"), encoding="utf-8")
     sitemap(dt.date.today().isoformat())
     print(len(PAGES), "pages")

@@ -9,11 +9,11 @@
 <meta name="theme-color" content="#04203f">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
 :root{--bg:#f4f7fb;--paper:#fff;--ink:#0a1f3c;--muted:#56677d;--line:#dce5ef;--brand:#17698f;--brand-2:#0c4a76;--brand-soft:#e4f1f6;--gold:#3cc2b5;--gold-ink:#04213f;--gold-soft:#e0f6f3;
 --band:#04203f;--band-2:#0a3a66;--band-ink:#f2f6fb;--band-muted:#a9bdd4;--ok:#1f8a5b;--bad:#b42318;--bad-soft:#fde8e7;
---display:"Alexandria","IBM Plex Sans Arabic",system-ui,sans-serif;--body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;--shadow:0 24px 60px -30px rgba(4,32,63,.45)}
+--display:var(--tf),system-ui,sans-serif;--body:var(--tf),"Segoe UI",Tahoma,system-ui,sans-serif;--shadow:0 24px 60px -30px rgba(4,32,63,.45)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#06101d;--paper:#0d1b2e;--ink:#e6eef8;--muted:#9fb2c8;--line:#1d314d;--brand:#5cc3d0;--brand-2:#8ad6e0;--brand-soft:#11283f;--gold:#4fd1c5;--gold-soft:#0e2f36;--band:#030c18;--band-2:#08213d;--bad-soft:#3a1714;--shadow:0 24px 60px -30px rgba(0,0,0,.8);color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#06101d;--paper:#0d1b2e;--ink:#e6eef8;--muted:#9fb2c8;--line:#1d314d;--brand:#5cc3d0;--brand-2:#8ad6e0;--brand-soft:#11283f;--gold:#4fd1c5;--gold-soft:#0e2f36;--band:#030c18;--band-2:#08213d;--bad-soft:#3a1714;color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 var(--body)}
@@ -61,10 +61,9 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px 6px;
 .kit .nav{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 16px 30px}footer a{color:var(--brand)}
 </style>
-<style id="langs-css">.langs{display:inline-flex;border-radius:999px;overflow:hidden;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35);flex:none}.langs a{padding:7px 11px;font-weight:700;font-size:13px;text-decoration:none;color:inherit;line-height:1}.langs a.on{background:rgba(255,255,255,.22)}.langs.dark{box-shadow:inset 0 0 0 1.5px currentColor}.langs.dark a.on{background:rgba(0,0,0,.08)}@media (max-width:420px){nav.top #acctLink{display:none}.langs a{padding:7px 8px}}</style><script src="/assets/lang.js" defer></script></head>
+<style id="langs-css">.langs{display:inline-flex;border-radius:999px;overflow:hidden;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35);flex:none}.langs a{padding:7px 11px;font-weight:700;font-size:13px;text-decoration:none;color:inherit;line-height:1}.langs a.on{background:rgba(255,255,255,.22)}.langs.dark{box-shadow:inset 0 0 0 1.5px currentColor}.langs.dark a.on{background:rgba(0,0,0,.08)}@media (max-width:420px){nav.top #acctLink{display:none}.langs a{padding:7px 8px}}</style><script src="/assets/lang.js" defer></script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300..700&family=Geist:wght@300..700&family=Manrope:wght@400..800&display=swap"><link rel="stylesheet" href="/assets/trio.css?v=2"><style>.lsw-bar{display:none!important}</style></head>
 <body>
-<div class="band"><div class="in">
- <nav><a class="logo" href="/" data-p="/"><img src="/logo.png" alt=""><span>Trio</span></a><div class="r"><a href="/" data-p="/">الرئيسية</a><a href="/business/" data-p="/business/">Trio Business</a><a href="/erp/" data-p="/erp/">Trio ERP</a><a href="/services/" data-p="/services/">الخدمات المالية والتحليل</a><a href="/tools/" data-p="/tools/">أداة التحليل</a></div></nav>
+<header class="tnav"><div class="tin"><a class="tlogo" href="/"><img src="/img/i-160bdf9b.webp" alt="Trio" width="34" height="34">Trio</a><nav class="tlinks" aria-label="Trio"><a href="/business/" data-p="/business/">Trio Business</a><a href="/erp/" data-p="/erp/">Trio ERP</a><a href="/services/" data-p="/services/">الخدمات المالية</a><a href="/tools/" data-p="/tools/">أداة التحليل</a></nav><div class="tact"><span class="lng"><a href="/account/?lang=ar" class=on hreflang="ar">ع</a><a href="/account/?lang=en" hreflang="en">EN</a><a href="/account/?lang=fr" hreflang="fr">FR</a></span><a id="acctLink" class="tsign" data-me="حسابي" href="/account/">تسجيل الدخول</a><a class="tb dark tstart" href="/account/?new=1">ابدأ مجانًا</a><button class="tburger" type="button" aria-label="القائمة" aria-expanded="false" onclick="var h=this.closest('.tnav');h.classList.toggle('open');this.setAttribute('aria-expanded',h.classList.contains('open'))"><svg class="ti s" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div></header><div class="band"><div class="in">
  <h1 id="title">حسابك على Trio</h1>
  <p id="sub">حساب واحد لجميع خدماتنا: أداة التحليل والتقارير المتقدمة، وبرنامج المبيعات والمخازن، وطلباتك وخدماتك. سجّل الدخول أو أنشئ حسابًا في دقيقة.</p>
 </div></div>
@@ -178,7 +177,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 16px 30p
   <div id="profMsg"></div></form>
  </section>
 </main>
-<footer>Trio · <a href="https://wa.me/201228827915">01228827915</a> · <a href="https://wa.me/201121460640">01121460640</a> · <a href="../privacy/">الخصوصية</a></footer>
+<footer class="tfoot"><div class="tin"><a class="tlogo" href="/"><img src="/img/i-160bdf9b.webp" alt="" width="34" height="34">Trio</a><div class="tfc"><div><h5>المنتجات</h5><a href="/business/">Trio Business</a><a href="/erp/">Trio ERP</a><a href="/tools/">أداة التحليل</a></div><div><h5>الخدمات</h5><a href="/services/">الخدمات المالية</a><a href="/services/">تحليل البيانات</a><a href="/services/">تحليل كرة القدم</a></div><div><h5>الشركة</h5><a href="/blog/">المدونة</a><a href="/account/">انضم كمندوب</a><a href="/account/">حسابي</a></div><div><h5>الدعم</h5><a href="https://wa.me/201228827915?text=Trio" dir="ltr">01228827915</a><a href="https://wa.me/201121460640" dir="ltr">01121460640</a><a href="mailto:trioerp.corp@gmail.com" dir="ltr">trioerp.corp@gmail.com</a><a href="/terms/">الشروط</a><a href="/privacy/">الخصوصية</a></div></div><p class="tlegal"><span>© 2026 Trio. جميع الحقوق محفوظة.</span><span><a href="https://www.instagram.com/trio.erp/" rel="noopener me">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=61596978482933" rel="noopener me">Facebook</a></span></p></div></footer>
 <script src="../assets/acct.js"></script>
 <script src="../assets/qrcode.min.js"></script>
 <script>
@@ -283,14 +282,14 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 16px 30p
         var F = K.flyer, qr = $("qrBox").innerHTML, w = window.open("", "_blank");
         if (!w) { alert("اسمح بالنوافذ المنبثقة لطباعة المنشور"); return; }
         w.document.write('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>Trio — منشور ' + ESC(u.name) + '</title>' +
-          '<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet"><style>' +
-          '@page{size:A5;margin:0}*{box-sizing:border-box}body{margin:0;font:400 15px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;color:#0a1f3c;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
+          '<style>' +
+          '@page{size:A5;margin:0}*{box-sizing:border-box}body{margin:0;font:400 15px/1.6 var(--tf),Tahoma,sans-serif;color:#0a1f3c;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
           '.pg{width:148mm;height:210mm;margin:0 auto;display:flex;flex-direction:column;overflow:hidden}.top{background:radial-gradient(120% 140% at 100% 0,#0a3a66 0,#04203f 60%);color:#fff;padding:9mm 9mm 8mm}' +
-          '.lg{display:flex;align-items:center;gap:8px;font:800 20px Alexandria,sans-serif}.lg img{width:30px;height:30px;border-radius:8px;background:#fff}' +
-          'h1{font:800 23px/1.35 Alexandria,sans-serif;margin:6mm 0 2mm}.top p{margin:0;color:#a9bdd4}' +
+          '.lg{display:flex;align-items:center;gap:8px;font:800 20px var(--tf),sans-serif}.lg img{width:30px;height:30px;border-radius:8px;background:#fff}' +
+          'h1{font:800 23px/1.35 var(--tf),sans-serif;margin:6mm 0 2mm}.top p{margin:0;color:#a9bdd4}' +
           'ul{list-style:none;margin:0;padding:7mm 9mm 0;display:grid;gap:4.2mm}li{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:16.5px}'+'.for{margin:6mm 9mm 0;background:#e4f1f6;color:#0c4a76;border-radius:12px;padding:3mm 4mm;font-size:13px;text-align:center;font-weight:600}li:before{content:"✔";color:#fff;background:#3cc2b5;border-radius:50%;width:20px;height:20px;flex:none;display:grid;place-items:center;font-size:12px;margin-top:2px}' +
           '.bot{margin-top:auto;display:flex;gap:6mm;align-items:center;padding:6mm 9mm 9mm}.q{width:44mm;flex:none;border:1.5px solid #dce5ef;border-radius:12px;padding:2mm;background:#fff}.q svg{display:block;width:100%;height:auto}' +
-          '.cta{font:800 18px/1.4 Alexandria,sans-serif;color:#17698f;margin-bottom:2mm}.rep{font-size:13px;color:#56677d}.rep b{color:#0a1f3c}' +
+          '.cta{font:800 18px/1.4 var(--tf),sans-serif;color:#17698f;margin-bottom:2mm}.rep{font-size:13px;color:#56677d}.rep b{color:#0a1f3c}' +
           '@media screen{body{background:#e9eef4;padding:16px}.pg{background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.15)}}</style></head><body><div class="pg">' +
           '<div class="top"><div class="lg"><img src="' + location.origin + '/logo.png" alt="">Trio</div><h1>' + ESC(F.h) + "</h1><p>" + ESC(F.sub) + "</p></div>" +
           "<ul>" + F.points.map(function (x) { return "<li>" + ESC(x) + "</li>"; }).join("") + "</ul>" +'<div class="for">' + ESC(F.for || "") + "</div>" +
