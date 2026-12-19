@@ -53,7 +53,7 @@ function sc(h,a){return LG==="ar"?a+" - "+h:h+" - "+a}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function table(e){var h='<table class="fc"><thead><tr><th></th><th class="l">'+L.c_team+'</th><th>'+L.c_p+'</th><th>'+L.c_pts+'</th><th>'+L.c_form+'</th><th>'+L.c_xp+'</th><th>'+L.c_first+'</th><th>'+L.c_top4+'</th><th>'+L.c_rel+'</th></tr></thead><tbody>';
  e.table.forEach(function(t,i){var fm=t.form.split("").map(function(c){return '<i class="'+c+'">'+L.form_map[c]+'</i>'}).join("");
-  h+='<tr><td class="n">'+(i+1)+'</td><td class="tm">'+esc(nm(t,"team"))+'</td><td>'+t.played+'</td><td><b>'+t.pts+'</b></td><td><span class="frm">'+fm+'</span></td><td>'+(t.exp_pts1!=null?t.exp_pts1:t.exp_pts)+'</td>'+
+  h+='<tr><td class="n">'+(i+1)+'</td><td class="tm">'+(t.id?'<a href="'+(LG==="ar"?"":"/"+LG)+'/football/team/?id='+t.id+'" style="color:inherit">'+esc(nm(t,"team"))+'</a>':esc(nm(t,"team")))+'</td><td>'+t.played+'</td><td><b>'+t.pts+'</b></td><td><span class="frm">'+fm+'</span></td><td>'+(t.exp_pts1!=null?t.exp_pts1:t.exp_pts)+'</td>'+
    '<td class="p" style="'+heat(t.p_first)+'">'+f1(t.p_first)+'</td><td class="p" style="'+heat(t.p_top6!=null?t.p_top6:t.p_top4)+'">'+f1(t.p_top6!=null?t.p_top6:t.p_top4)+'</td><td class="p" style="'+(t.p_releg>0?"background:rgba(201,80,79,"+(0.06+Math.min(1,t.p_releg/100)*0.45).toFixed(2)+")":"")+'">'+f1(t.p_releg)+'</td></tr>'});
  return h+'</tbody></table>'}
 var COL=["#04203f","#3cc2b5","#17698f"],sel=[];
