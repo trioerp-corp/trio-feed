@@ -1,7 +1,26 @@
 /* Trio analysis worker: Pyodide + the basic bundle, off the page's main thread. */
 importScripts("/tools/py/pyodide.js");
 let py = null;
+const PRE = [["numpy-2.0.2-cp312-cp312-pyodide_2024_0_wasm32.whl", 3061133], ["pandas-2.2.3-cp312-cp312-pyodide_2024_0_wasm32.whl", 5707178], ["pyodide.asm.js", 1255688], ["pyodide.asm.wasm", 10105545], ["python_dateutil-2.9.0.post0-py2.py3-none-any.whl", 229892], ["python_stdlib.zip", 2360737], ["pytz-2024.1-py2.py3-none-any.whl", 505474], ["six-1.16.0-py2.py3-none-any.whl", 11053], ["tzdata-2024.1-py2.py3-none-any.whl", 345370]];
+async function prefetch() {
+  // download the big files once with a visible percentage; pyodide then reads them from the browser cache
+  const total = PRE.reduce((a, f) => a + f[1], 0);
+  let got = 0, last = -1;
+  await Promise.all(PRE.map(async ([name]) => {
+    const r = await fetch("/tools/py/" + name);
+    if (!r.ok || !r.body) return;
+    const rd = r.body.getReader();
+    for (;;) {
+      const { done, value } = await rd.read();
+      if (done) break;
+      got += value.length;
+      const pc = Math.min(99, Math.floor(got * 100 / total));
+      if (pc !== last) { last = pc; postMessage({ type: "progress", key: "loading_pct", pct: pc }); }
+    }
+  }));
+}
 async function init(bundle) {
+  try { await prefetch(); } catch (e) {}
   postMessage({ type: "progress", key: "load_py" });
   py = await loadPyodide({ indexURL: "/tools/py/" });
   postMessage({ type: "progress", key: "load_libs" });
