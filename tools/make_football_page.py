@@ -12,10 +12,10 @@ from trio_ui import foot, ico  # noqa: E402
 
 S = {
     "ar": dict(title="توقعات الدوري المصري 2026-27 — جدول متوقع ونسب كل مباراة | Trio",
-               desc="توقعات Trio للدوري المصري الممتاز: النقاط المتوقعة لكل فريق، وفرصة المركز الأول والمراكز الأربعة الأولى والهبوط، ونسب الفوز والتعادل في كل مباراة، والكؤوس المصرية وأبطال أفريقيا والكونفدرالية. تتحدث يوميًا.",
-               h1="توقعات الدوري المصري", lead="نحاكي باقي الموسم 10,000 مرة كل يوم بنموذج Trio لقوة الهجوم والدفاع، ونعرض فرصة كل فريق ونسب كل مباراة.",
-               upd="آخر تحديث", tbl="الجدول المتوقع", tbl_sub="بعد 10,000 محاكاة لباقي المرحلة",
-               c_team="الفريق", c_p="لعب", c_pts="نقاط", c_form="آخر 5", c_xp="النقاط المتوقعة", c_first="المركز الأول", c_top4="أول 4", c_rel="الهبوط",
+               desc="توقعات Trio للدوري المصري الممتاز: فرصة كل فريق في اللقب ومجموعة البطل والهبوط، ونسب الفوز والتعادل في كل مباراة، والكؤوس المصرية وأبطال أفريقيا والكونفدرالية. تتحدث يوميًا.",
+               h1="توقعات الدوري المصري", lead="نحاكي باقي الموسم 10,000 مرة كل يوم بنموذج Trio لقوة الهجوم والدفاع، ونعرض فرصة كل فريق في اللقب والهبوط ونسب كل مباراة.",
+               upd="آخر تحديث", tbl="الجدول المتوقع", tbl_sub="10,000 محاكاة لباقي الموسم: 19 جولة، ثم أول 6 يلعبون على اللقب والباقون لتفادي الهبوط (يهبط 4)",
+               c_team="الفريق", c_p="لعب", c_pts="نقاط", c_form="آخر 5", c_xp="نقاطه بعد 19 جولة", c_first="البطل", c_top4="مجموعة البطل", c_rel="الهبوط",
                up="مباريات الجولة القادمة", up_none="لا توجد مباريات قريبة الآن.", home="فوز المضيف", draw="تعادل", away="فوز الضيف", likely="النتيجة الأقرب",
                caf="البطولات الأفريقية", cl="دوري أبطال أفريقيا", cc="كأس الكونفدرالية", egc="الكؤوس المصرية", cup="كأس مصر", lcup="كأس الرابطة", sup="كأس السوبر", curve="قوة الفرق خلال الموسم",
                curve_sub="فارق الأهداف المتوقع أمام فريق متوسط على ملعب محايد، أسبوعًا بأسبوع", recent="آخر النتائج",
@@ -26,10 +26,10 @@ S = {
                load="جاري تحميل التوقعات…", fail="تعذّر تحميل التوقعات الآن — حاول بعد قليل.", form_map={"W": "ف", "D": "ت", "L": "خ"},
                cta_t="تحليل أداء فريقك", cta="تقييم اللاعبين والحمل البدني وتحليل المباريات لفريقك — بفريق Trio.", cta_b="تواصل معنا"),
     "en": dict(title="Egyptian Premier League predictions 2026-27 — projected table and match odds | Trio",
-               desc="Trio's Egyptian Premier League forecasts: projected points, chances of first place, top four and relegation, win-draw-loss odds for every match, plus the Egyptian and CAF cups. Updated daily.",
+               desc="Trio's Egyptian Premier League forecasts: each team's chances of the title, the title group and relegation, win-draw-loss odds for every match, plus the Egyptian and CAF cups. Updated daily.",
                h1="Egyptian Premier League predictions", lead="Every day we simulate the rest of the season 10,000 times with Trio's attack-and-defence model, and show each team's chances and every match's odds.",
-               upd="Updated", tbl="Projected table", tbl_sub="After 10,000 simulations of the rest of the stage",
-               c_team="Team", c_p="P", c_pts="Pts", c_form="Last 5", c_xp="Proj. pts", c_first="1st", c_top4="Top 4", c_rel="Relegation",
+               upd="Updated", tbl="Projected table", tbl_sub="10,000 simulations of the rest of the season: 19 rounds, then the top 6 play for the title and the rest to avoid relegation (4 go down)",
+               c_team="Team", c_p="P", c_pts="Pts", c_form="Last 5", c_xp="Pts after 19", c_first="Champion", c_top4="Title group", c_rel="Relegation",
                up="Next round", up_none="No matches coming up right now.", home="Home win", draw="Draw", away="Away win", likely="Most likely",
                caf="African club competitions", cl="CAF Champions League", cc="CAF Confederation Cup", egc="Egyptian cups", cup="Egypt Cup", lcup="League Cup", sup="Super Cup", curve="Team strength through the season",
                curve_sub="Expected goal difference against an average team on a neutral ground, week by week", recent="Latest results",
@@ -40,10 +40,10 @@ S = {
                load="Loading the forecasts…", fail="The forecasts could not be loaded right now — try again shortly.", form_map={"W": "W", "D": "D", "L": "L"},
                cta_t="Analysis for your team", cta="Player ratings, physical load and match analysis for your club — by the Trio team.", cta_b="Contact us"),
     "fr": dict(title="Pronostics du championnat d’Égypte 2026-27 — classement projeté et cotes par match | Trio",
-               desc="Les prévisions Trio pour le championnat d’Égypte : points projetés, chances de première place, de top 4 et de relégation, probabilités de chaque match, coupes d’Égypte et coupes africaines. Mises à jour chaque jour.",
+               desc="Les prévisions Trio pour le championnat d’Égypte : chances de titre, de poule du titre et de relégation, probabilités de chaque match, coupes d’Égypte et coupes africaines. Mises à jour chaque jour.",
                h1="Pronostics du championnat d’Égypte", lead="Chaque jour, nous simulons la fin de saison 10 000 fois avec le modèle Trio d’attaque et de défense, et montrons les chances de chaque équipe et de chaque match.",
-               upd="Mis à jour", tbl="Classement projeté", tbl_sub="Après 10 000 simulations de la fin de la phase",
-               c_team="Équipe", c_p="J", c_pts="Pts", c_form="5 derniers", c_xp="Pts projetés", c_first="1er", c_top4="Top 4", c_rel="Relégation",
+               upd="Mis à jour", tbl="Classement projeté", tbl_sub="10 000 simulations de la fin de saison : 19 journées, puis les 6 premiers jouent le titre et les autres le maintien (4 relégués)",
+               c_team="Équipe", c_p="J", c_pts="Pts", c_form="5 derniers", c_xp="Pts après 19", c_first="Champion", c_top4="Poule du titre", c_rel="Relégation",
                up="Prochaine journée", up_none="Aucun match à venir pour le moment.", home="Victoire domicile", draw="Nul", away="Victoire extérieur", likely="Score le plus probable",
                caf="Compétitions africaines", cl="Ligue des champions CAF", cc="Coupe de la Confédération", egc="Coupes d’Égypte", cup="Coupe d’Égypte", lcup="Coupe de la Ligue", sup="Supercoupe", curve="Force des équipes au fil de la saison",
                curve_sub="Différence de buts attendue face à une équipe moyenne sur terrain neutre, semaine par semaine", recent="Derniers résultats",
@@ -105,8 +105,8 @@ function sc(h,a){return LG==="ar"?a+" - "+h:h+" - "+a}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function table(e){var h='<table class="fc"><thead><tr><th></th><th class="l">'+L.c_team+'</th><th>'+L.c_p+'</th><th>'+L.c_pts+'</th><th>'+L.c_form+'</th><th>'+L.c_xp+'</th><th>'+L.c_first+'</th><th>'+L.c_top4+'</th><th>'+L.c_rel+'</th></tr></thead><tbody>';
  e.table.forEach(function(t,i){var fm=t.form.split("").map(function(c){return '<i class="'+c+'">'+L.form_map[c]+'</i>'}).join("");
-  h+='<tr><td class="n">'+(i+1)+'</td><td class="tm">'+esc(nm(t,"team"))+'</td><td>'+t.played+'</td><td><b>'+t.pts+'</b></td><td><span class="frm">'+fm+'</span></td><td>'+t.exp_pts+'</td>'+
-   '<td class="p" style="'+heat(t.p_first)+'">'+f1(t.p_first)+'</td><td class="p" style="'+heat(t.p_top4)+'">'+f1(t.p_top4)+'</td><td class="p" style="'+(t.p_releg>0?"background:rgba(201,80,79,"+(0.06+Math.min(1,t.p_releg/100)*0.45).toFixed(2)+")":"")+'">'+f1(t.p_releg)+'</td></tr>'});
+  h+='<tr><td class="n">'+(i+1)+'</td><td class="tm">'+esc(nm(t,"team"))+'</td><td>'+t.played+'</td><td><b>'+t.pts+'</b></td><td><span class="frm">'+fm+'</span></td><td>'+(t.exp_pts1!=null?t.exp_pts1:t.exp_pts)+'</td>'+
+   '<td class="p" style="'+heat(t.p_first)+'">'+f1(t.p_first)+'</td><td class="p" style="'+heat(t.p_top6!=null?t.p_top6:t.p_top4)+'">'+f1(t.p_top6!=null?t.p_top6:t.p_top4)+'</td><td class="p" style="'+(t.p_releg>0?"background:rgba(201,80,79,"+(0.06+Math.min(1,t.p_releg/100)*0.45).toFixed(2)+")":"")+'">'+f1(t.p_releg)+'</td></tr>'});
  return h+'</tbody></table>'}
 var COL=["#04203f","#3cc2b5","#17698f"],sel=[];
 function chart(e){var W=900,H=300,pl=LG==="ar"?14:44,pr=LG==="ar"?44:14,pt=14,pb=28,ws=e.weeks,n=ws.length;if(n<2){$("curve").innerHTML="";return}
