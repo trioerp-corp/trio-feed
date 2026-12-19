@@ -119,7 +119,7 @@ def chrome(page, lg, path, on=None):
     new header plus a dark title band; the old <footer> becomes the new footer."""
     page = re.sub(r'<link rel="stylesheet" href="https://fonts.googleapis.com/css2\?[^"]*">', "", page)
     page = page.replace("</head>", FONTLINK.format(f=FONTS[lg]) + ("" if "/assets/acct.js" in page else '<script src="/assets/acct.js?v=2" defer></script>')
-                        + ("" if "/assets/lang.js" in page else '<script src="/assets/lang.js?v=2" defer></script>') + "</head>", 1)
+                        + ("" if "/assets/lang.js" in page else '<script src="/assets/lang.js?v=3" defer></script>') + "</head>", 1)
     m = re.search(r"<header>.*?</header>", page, flags=re.S)
     if m:
         hero = re.search(r'<div class="hero"([^>]*)>(.*)</div>\s*</div>\s*</header>$', m.group(0), flags=re.S)

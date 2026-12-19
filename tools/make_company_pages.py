@@ -280,7 +280,7 @@ def head(lg, x, title, desc, path, ld, v2=True):
 <meta property="og:image" content="{SITE}/promo.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#04203f"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={FONTS[lg]}&display=swap">
-{style}<link rel="stylesheet" href="/assets/trio.css?v=2"><script src="/assets/acct.js?v=2" defer></script><script src="/assets/lang.js?v=2" defer></script><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script></head><body{' class="v2"' if v2 else ''}>"""
+{style}<link rel="stylesheet" href="/assets/trio.css?v=2"><script src="/assets/acct.js?v=2" defer></script><script src="/assets/lang.js?v=3" defer></script><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script></head><body{' class="v2"' if v2 else ''}>"""
 
 
 def wa(text):

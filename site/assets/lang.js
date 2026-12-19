@@ -69,6 +69,23 @@
       document.head.appendChild(s);
     }
     document.querySelectorAll(".lng,.langs,.lsw").forEach(build);
+    remember();
+  }
+
+  /* Remember the language the visitor picks; on a later visit that lands on another language
+     (from search or a link outside the site) open the same page in the language they chose. */
+  function store(v) { try { if (v === undefined) return localStorage.getItem("trio_lang"); localStorage.setItem("trio_lang", v); } catch (e) { return null; } }
+  function remember() {
+    var cur = (document.documentElement.lang || "ar").slice(0, 2);
+    var links = [].filter.call(document.querySelectorAll(".tl-m a, .lng a, .langs a, .lsw a"), code);
+    links.forEach(function (a) { a.addEventListener("click", function () { store(code(a)); }); });
+    var want = store();
+    if (!want || want === cur || !NAMES[want] || /bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
+    var ref = document.referrer || "";
+    if (ref && ref.indexOf(location.origin) === 0) return; // moving inside the site: respect the page they opened
+    if (/[?&]lang=/.test(location.search)) return;
+    var go = links.filter(function (a) { return code(a) === want; })[0];
+    if (go && go.href && go.href !== location.href) location.replace(go.href);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
   else run();
