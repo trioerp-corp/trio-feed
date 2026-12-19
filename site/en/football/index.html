@@ -48,7 +48,8 @@ function dt(s){var d=new Date(s+"Z");try{return d.toLocaleString(LG==="ar"?"ar-E
 function card(m){return '<div class="mc"><div class="dt">'+dt(m.date)+'</div><div class="tms"><span>'+esc(nm(m,"home"))+'</span><b>×</b><span>'+esc(nm(m,"away"))+'</span></div>'+
  '<div class="bar"><i class="h" style="flex:'+m.ph+'"></i><i class="d" style="flex:'+m.pd+'"></i><i class="a" style="flex:'+m.pa+'"></i></div>'+
  '<div class="pcts"><div><b>'+f1(Math.round(m.ph))+'</b>'+L.home+'</div><div><b>'+f1(Math.round(m.pd))+'</b>'+L.draw+'</div><div><b>'+f1(Math.round(m.pa))+'</b>'+L.away+'</div></div>'+
- '<div class="ls">'+L.likely+': <b dir="ltr">'+esc(m.score)+'</b></div></div>'}
+ '<div class="ls">'+L.likely+': <b dir="ltr">'+esc(sc.apply(null,String(m.score).split("-")))+'</b></div></div>'}
+function sc(h,a){return LG==="ar"?a+" - "+h:h+" - "+a}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function table(e){var h='<table class="fc"><thead><tr><th></th><th class="l">'+L.c_team+'</th><th>'+L.c_p+'</th><th>'+L.c_pts+'</th><th>'+L.c_form+'</th><th>'+L.c_xp+'</th><th>'+L.c_first+'</th><th>'+L.c_top4+'</th><th>'+L.c_rel+'</th></tr></thead><tbody>';
  e.table.forEach(function(t,i){var fm=t.form.split("").map(function(c){return '<i class="'+c+'">'+L.form_map[c]+'</i>'}).join("");
