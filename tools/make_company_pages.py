@@ -17,7 +17,7 @@ E = html.escape
 
 T = {
     "ar": dict(
-        dir="rtl", signin="تسجيل الدخول", me="حسابي", new="إنشاء حساب", nav=["الرئيسية", "Trio Business", "Trio ERP", "الخدمات المالية والتحليل"], soon="قريبًا", now="متاح الآن", more="اعرف أكثر",
+        dir="rtl", menu="القائمة", signin="تسجيل الدخول", me="حسابي", new="إنشاء حساب", nav=["الرئيسية", "Trio Business", "Trio ERP", "الخدمات المالية والتحليل"], soon="قريبًا", now="متاح الآن", more="اعرف أكثر",
         ask="تواصل على واتساب", foot="© Trio — حلول برمجية ومالية للمنشآت والشركات",
         home=dict(
             title="Trio — حلول برمجية ومالية للمنشآت والشركات | برنامج تريو",
@@ -75,7 +75,7 @@ T = {
             req="اطلب الخدمة", reqmsg="أريد الاستفسار عن خدمة: "),
     ),
     "en": dict(
-        dir="ltr", signin="Sign in", me="My account", new="Create account", nav=["Home", "Trio Business", "Trio ERP", "Financial services & analytics"], soon="Coming soon", now="Available now", more="Learn more",
+        dir="ltr", menu="Menu", signin="Sign in", me="My account", new="Create account", nav=["Home", "Trio Business", "Trio ERP", "Financial services & analytics"], soon="Coming soon", now="Available now", more="Learn more",
         ask="Contact us on WhatsApp", foot="© Trio — software and financial solutions for businesses",
         home=dict(
             title="Trio — software and financial solutions for businesses",
@@ -133,7 +133,7 @@ T = {
             req="Request this service", reqmsg="I want to ask about: "),
     ),
     "fr": dict(
-        dir="ltr", signin="Se connecter", me="Mon compte", new="Créer un compte", nav=["Accueil", "Trio Business", "Trio ERP", "Services financiers et analyse"], soon="Bientôt", now="Disponible", more="En savoir plus",
+        dir="ltr", menu="Menu", signin="Se connecter", me="Mon compte", new="Créer un compte", nav=["Accueil", "Trio Business", "Trio ERP", "Services financiers et analyse"], soon="Bientôt", now="Disponible", more="En savoir plus",
         ask="Contactez-nous sur WhatsApp", foot="© Trio — solutions logicielles et financières pour les entreprises",
         home=dict(
             title="Trio — solutions logicielles et financières pour les entreprises",
@@ -199,7 +199,13 @@ EXTRA = """.top{display:flex;align-items:center;justify-content:space-between;ga
 .b-now{background:#dff5ef;color:#0f7a5c}.b-soon{background:#fff1d6;color:#8a5a00}
 .prod{display:flex;flex-direction:column}.prod p{flex:1}.prod .btn{align-self:flex-start;margin-top:14px}
 .links a.acc{border:1.5px solid rgba(255,255,255,.35);margin-inline-start:4px}.links a.acc.new{background:#3cc2b5;color:#04213f;border-color:#3cc2b5;font-weight:700}
-.links a.acc.new:hover{background:#5fd6ca;color:#04213f}ul.tick{list-style:none;padding:0;margin:8px 0 0}ul.tick li{padding-inline-start:24px;position:relative;margin-bottom:6px;color:#3d536c}
+.links a.acc.new:hover{background:#5fd6ca;color:#04213f}
+.links .pl{display:contents}
+.burger{display:none;align-items:center;justify-content:center;width:40px;height:38px;border-radius:12px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-size:20px;cursor:pointer}
+@media(max-width:760px){.top{flex-wrap:nowrap;position:relative}.links{flex-wrap:nowrap;gap:6px}.burger{display:inline-flex}
+.links .pl{display:none;position:absolute;top:calc(100% - 4px);inset-inline:0;z-index:900;flex-direction:column;gap:2px;padding:8px;border-radius:16px;background:#0b2a4a;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+header.open .links .pl{display:flex}.links .pl a{padding:12px 14px;border-radius:12px}
+.links a.acc .al-t{display:none}.links a.acc.new{display:none}}ul.tick{list-style:none;padding:0;margin:8px 0 0}ul.tick li{padding-inline-start:24px;position:relative;margin-bottom:6px;color:#3d536c}
 footer{padding:26px 18px 34px;text-align:center}ul.tick li:before{content:"✔";position:absolute;inset-inline-start:0;color:#17698f;font-weight:700}"""
 
 
@@ -227,7 +233,7 @@ def nav(lg, x, on, path):
     acct = (f'<a id="acctLink" class="acc" data-me="{E(x["me"])}" href="/account/{"?" + q if q else ""}" title="{E(x["signin"])}"><span aria-hidden="true">👤</span><span class="al-t"> {E(x["signin"])}</span></a>'
             f'<a class="acc new" href="/account/?new=1{"&" + q if q else ""}">{E(x["new"])}</a>')
     return f"""<header><div class="in"><div class="top"><a class="logo" href="{pre}/" style="display:flex;align-items:center;gap:10px;font:800 22px Alexandria,sans-serif;text-decoration:none">
-<img src="/img/i-160bdf9b.webp" alt="Trio" width="38" height="38">Trio</a><nav class="links">{links}<span class="links lng">{lng}</span>{acct}</nav></div>"""
+<img src="/img/i-160bdf9b.webp" alt="Trio" width="38" height="38">Trio</a><nav class="links"><span class="pl">{links}</span><span class="links lng">{lng}</span>{acct}<button class="burger" type="button" aria-label="{E(x["menu"])}" aria-expanded="false" onclick="var h=this.closest('header');h.classList.toggle('open');this.setAttribute('aria-expanded',h.classList.contains('open'))">☰</button></nav></div>"""
 
 
 def wa(text):
