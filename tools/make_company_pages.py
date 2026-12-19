@@ -209,31 +209,149 @@ header.open .links .pl{display:flex}.links .pl a{padding:12px 14px;border-radius
 footer{padding:26px 18px 34px;text-align:center}ul.tick li:before{content:"✔";position:absolute;inset-inline-start:0;color:#17698f;font-weight:700}"""
 
 
-def head(lg, x, title, desc, path, ld):
+ICONS = {
+    "pos": '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 8h6M7 11h4"/>',
+    "chart": '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/>',
+    "brief": '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
+    "ball": '<circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z"/>',
+    "grid": '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+    "pill": '<path d="M10.5 3.5a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7-7z"/><path d="M7 7l10 10"/>',
+    "cart": '<circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/><path d="M2 3h3l2.5 12h11l2-8H6.2"/>',
+    "cup": '<path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 2v3M12 2v3"/>',
+    "fork": '<path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5a2 2 0 0 0 2 2M9 3v5a2 2 0 0 1-2 2M17 21V3c-2 1-3 4-3 8h3"/>',
+    "shirt": '<path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3a4 4 0 0 1-8 0z"/>',
+    "clinic": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 8v8M8 12h8"/>',
+    "game": '<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v4M5 12h4M15.5 11.5h.01M18 13.5h.01"/>',
+    "phone": '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>',
+    "check": '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    "lock": '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    "off": '<path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/><path d="M3 3l18 18"/>',
+    "acc": '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', "buy": '<path d="M3 7h18l-2 12H5z"/><path d="M8 7a4 4 0 0 1 8 0"/>',
+    "box": '<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/>',
+    "team": '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a5.5 5.5 0 0 1 3.5 6"/>',
+    "wallet": '<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M16 13h2M3 10h18M6 6l9-3 2 3"/>',
+    "branch": '<circle cx="6" cy="5" r="2"/><circle cx="18" cy="7" r="2"/><circle cx="6" cy="19" r="2"/><path d="M6 7v10M18 9c0 5-12 3-12 8"/>',
+    "doc": '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+    "wa": '<path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.3A8.5 8.5 0 1 1 21 12z"/><path d="M9 9.5c.5 2 2.5 4.5 5 5.5l1-1.2"/>',
+    "menu": '<path d="M4 7h16M4 12h16M4 17h16"/>',
+}
+
+
+def ico(n, cls="ti"):
+    return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true">{ICONS[n]}</svg>'
+
+
+FONTS = {"ar": "Readex+Pro:wght@300..700", "en": "Geist:wght@300..700", "fr": "Manrope:wght@400..800"}
+
+# header, footer and home-page copy of the 2026 redesign
+UI = {
+    "ar": dict(nav=["Trio Business", "Trio ERP", "الخدمات المالية", "أداة التحليل"], start="ابدأ مجانًا",
+               fcols=[("المنتجات", [("Trio Business", "/business/"), ("Trio ERP", "/erp/"), ("أداة التحليل", "/tools/")]),
+                      ("الخدمات", [("الخدمات المالية", "/services/"), ("تحليل البيانات", "/services/"), ("تحليل كرة القدم", "/services/")]),
+                      ("الشركة", [("المدونة", "/blog/"), ("انضم كمندوب", "/account/"), ("حسابي", "/account/")]),
+                      ("الدعم", [("01228827915", "tel:+201228827915"), ("واتساب", "WA"), ("الشروط", "/terms/"), ("الخصوصية", "/privacy/")])],
+               legal="© 2026 Trio. جميع الحقوق محفوظة."),
+    "en": dict(nav=["Trio Business", "Trio ERP", "Financial services", "Analysis tool"], start="Get started",
+               fcols=[("Products", [("Trio Business", "/business/"), ("Trio ERP", "/erp/"), ("Analysis tool", "/tools/")]),
+                      ("Services", [("Financial services", "/services/"), ("Data analysis", "/services/"), ("Football analytics", "/services/")]),
+                      ("Company", [("Blog", "/blog/"), ("Become a rep", "/account/"), ("My account", "/account/")]),
+                      ("Support", [("+20 122 882 7915", "tel:+201228827915"), ("WhatsApp", "WA"), ("Terms", "/terms/"), ("Privacy", "/privacy/")])],
+               legal="© 2026 Trio. All rights reserved."),
+    "fr": dict(nav=["Trio Business", "Trio ERP", "Services financiers", "Outil d’analyse"], start="Essai gratuit",
+               fcols=[("Produits", [("Trio Business", "/business/"), ("Trio ERP", "/erp/"), ("Outil d’analyse", "/tools/")]),
+                      ("Services", [("Services financiers", "/services/"), ("Analyse de données", "/services/"), ("Analyse football", "/services/")]),
+                      ("Entreprise", [("Blog", "/blog/"), ("Devenir commercial", "/account/"), ("Mon compte", "/account/")]),
+                      ("Assistance", [("+20 122 882 7915", "tel:+201228827915"), ("WhatsApp", "WA"), ("Conditions", "/terms/"), ("Confidentialité", "/privacy/")])],
+               legal="© 2026 Trio. Tous droits réservés."),
+}
+ARONLY = ("/blog/",)  # pages that exist in Arabic only
+
+HOME = {
+    "ar": dict(h1="كل ما تحتاجه منشأتك لتبيع وتحسب وتقرّر.", lead="برنامج مبيعات ومخازن وحسابات يعمل على جهازك، وأداة تحليل مالي أونلاين، وفريق متخصص في الموازنات والتوقعات.",
+               c1="جرّب Trio Business مجانًا", c2="حلّل ملفك الآن", tiles_t="برنامج واحد يتشكّل حسب نشاطك",
+               tiles=[("pill", "صيدلية", "/pharmacy-software/"), ("cart", "سوبر ماركت", "/supermarket-pos/"), ("cup", "كافيه", "/cafe-pos/"), ("fork", "مطعم", "/restaurant-pos/"),
+                      ("shirt", "ملابس", "/clothing-store-software/"), ("clinic", "عيادة", "/clinic-software/"), ("game", "صالة ألعاب", "/gaming-center-software/"), ("phone", "موبايلات", "/mobile-shop-software/")],
+               f1_h="البيع والمخزن والحسابات في شاشة واحدة.", f1_p="فاتورة في ثوانٍ، وتنبيه قبل نفاد الأصناف، وأرباح اليوم على موبايلك. يعمل بدون إنترنت، وتجربته مجانية 14 يومًا بكل الإمكانيات.", f1_a="تفاصيل البرنامج",
+               f2_t="أداة التحليل", f2_h="ارفع ميزان المراجعة، واقرأ قصة أرقامك.", f2_p="النسب المالية، ونقطة التعادل، وتوقع المبيعات خلال ثوانٍ. التحليل يتم على جهازك، والملف لا يغادره.", f2_a="افتح الأداة",
+               f3_h="الخدمات المالية", f3_p="فريق Trio يعمل معك على:", f3_l=["الموازنات والتوقعات", "تقييم المنشآت ودراسات الجدوى", "لوحات متابعة لأرقامك", "تحليل البيانات والمبيعات"], f3_a="اطلب خدمة",
+               f4_h="تحليل كرة القدم", f4_p="تقييم أداء اللاعبين، وتوقعات المباريات والدوري المبنية على بيانات الموسم.", f4_a="اعرف أكثر",
+               f4_t=("المضيف", "تعادل", "الضيف"), f4_n="مثال توضيحي لشكل التوقع",
+               f5_t="Trio ERP · قريبًا", f5_h="نظام متكامل للشركات المتوسطة.", f5_a="سجّل اهتمامك",
+               f5_apps=[("acc", "المحاسبة"), ("buy", "المشتريات"), ("box", "المخازن"), ("team", "الموارد البشرية"), ("wallet", "الرواتب"), ("chart", "الموازنات"), ("branch", "الفروع"), ("doc", "التقارير")],
+               why=[("off", "يعمل بدون إنترنت", "البيع لا يتوقف لو انقطع الاتصال."), ("lock", "بياناتك عندك", "لا نحتفظ بملفاتك ولا نشاركها."), ("wa", "دعم بالعربية", "تدريب وتواصل مباشر على واتساب.")],
+               cap_h="تحدّث مع فريق Trio", cap_p="اكتب رقمك ونتواصل معك لنعرف نشاطك ونقترح الأنسب.", cap_in="رقم الهاتف", cap_b="تواصلوا معي", cap_msg="أريد التواصل مع فريق Trio. رقمي: ",
+               ui=dict(k1="مبيعات اليوم", v1="18,420 ج.م", k2="الفواتير", v2="63", k3="أصناف أوشكت على النفاد", v3="7", rows=[("فاتورة 1042", "420 ج.م"), ("فاتورة 1041", "1,250 ج.م"), ("فاتورة 1040", "85 ج.م")],
+                       an="هامش صافي الربح", av="12.4٪", an2="أيام التحصيل", av2="48 يومًا", side=["المبيعات", "نقطة البيع", "المخزن", "العملاء", "التقارير"],
+                       r=[("هامش صافي الربح", "12.4٪", 62), ("نسبة التداول", "1.86", 74), ("أيام التحصيل", "48", 40), ("العائد على حقوق الملكية", "17.9٪", 55)],
+                       verdict="الربحية جيدة، لكن التحصيل أبطأ من المعتاد في نشاطك.")),
+    "en": dict(h1="Everything your business needs to sell, count and decide.", lead="Sales, inventory and accounting software that runs on your computer, an online financial analysis tool, and a team for budgets and forecasts.",
+               c1="Try Trio Business free", c2="Analyse your file", tiles_t="One program, shaped around your business",
+               tiles=[("pill", "Pharmacy", "/business/"), ("cart", "Supermarket", "/business/"), ("cup", "Café", "/business/"), ("fork", "Restaurant", "/business/"),
+                      ("shirt", "Clothing", "/business/"), ("clinic", "Clinic", "/business/"), ("game", "Gaming hall", "/business/"), ("phone", "Mobile phones", "/business/")],
+               f1_h="Sales, stock and accounts on one screen.", f1_p="An invoice in seconds, an alert before items run out, and today's profit on your phone. Works offline, with a free 14-day full trial.", f1_a="See the program",
+               f2_t="Analysis tool", f2_h="Upload a trial balance. Read the story behind it.", f2_p="Ratios, break-even and a sales forecast in seconds. The analysis runs on your device and the file never leaves it.", f2_a="Open the tool",
+               f3_h="Financial services", f3_p="The Trio team works with you on:", f3_l=["Budgets and forecasts", "Valuations and feasibility studies", "Dashboards for your numbers", "Data and sales analysis"], f3_a="Request a service",
+               f4_h="Football analytics", f4_p="Player performance ratings, and match and league forecasts built on the season's data.", f4_a="Learn more",
+               f4_t=("Home", "Draw", "Away"), f4_n="Illustrative example of a forecast",
+               f5_t="Trio ERP · coming soon", f5_h="An integrated system for mid-sized companies.", f5_a="Register interest",
+               f5_apps=[("acc", "Accounting"), ("buy", "Purchasing"), ("box", "Inventory"), ("team", "HR"), ("wallet", "Payroll"), ("chart", "Budgets"), ("branch", "Branches"), ("doc", "Reports")],
+               why=[("off", "Works offline", "Selling never stops when the connection drops."), ("lock", "Your data stays yours", "We don't keep or share your files."), ("wa", "Support that answers", "Training and direct WhatsApp contact.")],
+               cap_h="Talk to the Trio team", cap_p="Leave your number and we'll get in touch to learn about your business and suggest the right fit.", cap_in="Phone number", cap_b="Contact me", cap_msg="I'd like to talk to the Trio team. My number: ",
+               ui=dict(k1="Sales today", v1="EGP 18,420", k2="Invoices", v2="63", k3="Items running low", v3="7", rows=[("Invoice 1042", "EGP 420"), ("Invoice 1041", "EGP 1,250"), ("Invoice 1040", "EGP 85")],
+                       an="Net profit margin", av="12.4%", an2="Days to collect", av2="48 days", side=["Sales", "Point of sale", "Inventory", "Customers", "Reports"],
+                       r=[("Net profit margin", "12.4%", 62), ("Current ratio", "1.86", 74), ("Days to collect", "48", 40), ("Return on equity", "17.9%", 55)],
+                       verdict="Profitability is healthy, but collection is slower than usual for your sector.")),
+    "fr": dict(h1="Tout ce qu’il faut à votre entreprise pour vendre, compter et décider.", lead="Un logiciel de ventes, de stock et de comptabilité installé sur votre ordinateur, un outil d’analyse financière en ligne et une équipe pour vos budgets et prévisions.",
+               c1="Essayer Trio Business", c2="Analyser votre fichier", tiles_t="Un seul logiciel, adapté à votre activité",
+               tiles=[("pill", "Pharmacie", "/business/"), ("cart", "Supermarché", "/business/"), ("cup", "Café", "/business/"), ("fork", "Restaurant", "/business/"),
+                      ("shirt", "Vêtements", "/business/"), ("clinic", "Clinique", "/business/"), ("game", "Salle de jeux", "/business/"), ("phone", "Téléphonie", "/business/")],
+               f1_h="Ventes, stock et comptes sur un seul écran.", f1_p="Une facture en quelques secondes, une alerte avant la rupture et le bénéfice du jour sur votre téléphone. Fonctionne hors ligne, avec un essai complet gratuit de 14 jours.", f1_a="Découvrir le logiciel",
+               f2_t="Outil d’analyse", f2_h="Déposez une balance, lisez l’histoire de vos chiffres.", f2_p="Ratios, seuil de rentabilité et prévision des ventes en quelques secondes. L’analyse se fait sur votre appareil, le fichier ne le quitte jamais.", f2_a="Ouvrir l’outil",
+               f3_h="Services financiers", f3_p="L’équipe Trio vous accompagne pour :", f3_l=["Budgets et prévisions", "Évaluations et études de faisabilité", "Tableaux de bord de vos chiffres", "Analyse de données et des ventes"], f3_a="Demander un service",
+               f4_h="Analyse football", f4_p="Évaluation des joueurs et prévisions des matchs et du championnat à partir des données de la saison.", f4_a="En savoir plus",
+               f4_t=("Domicile", "Nul", "Extérieur"), f4_n="Exemple illustratif de prévision",
+               f5_t="Trio ERP · bientôt", f5_h="Un système intégré pour les entreprises moyennes.", f5_a="Manifester votre intérêt",
+               f5_apps=[("acc", "Comptabilité"), ("buy", "Achats"), ("box", "Stocks"), ("team", "RH"), ("wallet", "Paie"), ("chart", "Budgets"), ("branch", "Agences"), ("doc", "Rapports")],
+               why=[("off", "Fonctionne hors ligne", "Les ventes continuent même sans connexion."), ("lock", "Vos données restent à vous", "Nous ne gardons ni ne partageons vos fichiers."), ("wa", "Un support qui répond", "Formation et contact direct sur WhatsApp.")],
+               cap_h="Parlez à l’équipe Trio", cap_p="Laissez votre numéro : nous vous contactons pour comprendre votre activité et proposer la bonne solution.", cap_in="Numéro de téléphone", cap_b="Me contacter", cap_msg="Je souhaite parler à l’équipe Trio. Mon numéro : ",
+               ui=dict(k1="Ventes du jour", v1="18 420 EGP", k2="Factures", v2="63", k3="Articles bientôt épuisés", v3="7", rows=[("Facture 1042", "420 EGP"), ("Facture 1041", "1 250 EGP"), ("Facture 1040", "85 EGP")],
+                       an="Marge nette", av="12,4 %", an2="Délai d’encaissement", av2="48 jours", side=["Ventes", "Caisse", "Stock", "Clients", "Rapports"],
+                       r=[("Marge nette", "12,4 %", 62), ("Ratio de liquidité", "1,86", 74), ("Délai d’encaissement", "48", 40), ("Rentabilité des capitaux", "17,9 %", 55)],
+                       verdict="La rentabilité est bonne, mais l’encaissement est plus lent que d’habitude dans votre secteur.")),
+}
+
+
+def head(lg, x, title, desc, path, ld, v2=True):
     alt = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{"" if l == "ar" else "/" + l}{path}">' for l in ("ar", "en", "fr"))
-    css = CSS if x["dir"] == "rtl" else CSS.replace("direction:rtl", "direction:ltr").replace("margin:4px 0 4px 10px", "margin:4px 10px 4px 0")
     url = f"{SITE}{'' if lg == 'ar' else '/' + lg}{path}"
+    if v2:
+        style = ""
+    else:
+        css = CSS if x["dir"] == "rtl" else CSS.replace("direction:rtl", "direction:ltr").replace("margin:4px 0 4px 10px", "margin:4px 10px 4px 0")
+        style = f"<style>{css}{EXTRA}</style>"
     return f"""<!doctype html><html lang="{lg}" dir="{x['dir']}"><head><script>if(location.hostname==="trioerp.pages.dev")location.replace("{SITE}"+location.pathname+location.search+location.hash)</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{E(title)}</title><meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{url}">{alt}<link rel="alternate" hreflang="x-default" href="{SITE}{path}">
 <meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/promo.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="{SITE}/promo.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#04203f"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap">
-<style>{css}{EXTRA}</style><script src="/assets/acct.js" defer></script><script src="/assets/lang.js" defer></script><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script></head><body>"""
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={FONTS[lg]}&display=swap">
+{style}<link rel="stylesheet" href="/assets/trio.css?v=1"><script src="/assets/acct.js" defer></script><script src="/assets/lang.js" defer></script><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script></head><body{' class="v2"' if v2 else ''}>"""
 
 
 def nav(lg, x, on, path):
     pre = "" if lg == "ar" else "/" + lg
-    hrefs = [f"{pre}/", f"{pre}/business/", f"{pre}/erp/", f"{pre}/services/"]
-    keys = ["home", "business", "erp", "services"]
-    links = "".join(f'<a href="{h}"{" class=on" if k == on else ""}>{E(t)}</a>' for h, k, t in zip(hrefs, keys, x["nav"]))
+    u = UI[lg]
+    keys = ["business", "erp", "services", "tools"]
+    hrefs = [f"{pre}/business/", f"{pre}/erp/", f"{pre}/services/", f"{pre}/tools/"]
+    links = "".join(f'<a href="{h}"{" class=on" if k == on else ""}>{E(t)}</a>' for h, k, t in zip(hrefs, keys, u["nav"]))
     lng = "".join(f'<a href="{"" if l == "ar" else "/" + l}{path}"{" class=on" if l == lg else ""} hreflang="{l}">{n}</a>' for l, n in (("ar", "ع"), ("en", "EN"), ("fr", "FR")))
     q = "" if lg == "ar" else f"lang={lg}"
-    acct = (f'<a id="acctLink" class="acc" data-me="{E(x["me"])}" href="/account/{"?" + q if q else ""}" title="{E(x["signin"])}"><span aria-hidden="true">👤</span><span class="al-t"> {E(x["signin"])}</span></a>'
-            f'<a class="acc new" href="/account/?new=1{"&" + q if q else ""}">{E(x["new"])}</a>')
-    return f"""<header><div class="in"><div class="top"><a class="logo" href="{pre}/" style="display:flex;align-items:center;gap:10px;font:800 22px Alexandria,sans-serif;text-decoration:none">
-<img src="/img/i-160bdf9b.webp" alt="Trio" width="38" height="38">Trio</a><nav class="links"><span class="pl">{links}</span><span class="links lng">{lng}</span>{acct}<button class="burger" type="button" aria-label="{E(x["menu"])}" aria-expanded="false" onclick="var h=this.closest('header');h.classList.toggle('open');this.setAttribute('aria-expanded',h.classList.contains('open'))">☰</button></nav></div>"""
+    return (f'<header class="tnav"><div class="tin"><a class="tlogo" href="{pre}/"><img src="/img/i-160bdf9b.webp" alt="Trio" width="34" height="34">Trio</a>'
+            f'<nav class="tlinks" aria-label="Trio">{links}</nav><div class="tact"><span class="lng">{lng}</span>'
+            f'<a id="acctLink" class="tsign" data-me="{E(x["me"])}" href="/account/{"?" + q if q else ""}">{E(x["signin"])}</a>'
+            f'<a class="tb dark tstart" href="/account/?new=1{"&" + q if q else ""}">{E(u["start"])}</a>'
+            f'<button class="tburger" type="button" aria-label="{E(x["menu"])}" aria-expanded="false" onclick="var h=this.closest(\'.tnav\');h.classList.toggle(\'open\');this.setAttribute(\'aria-expanded\',h.classList.contains(\'open\'))">{ico("menu", "ti s")}</button></div></div></header>')
 
 
 def wa(text):
@@ -244,50 +362,92 @@ def badge(x, k):
     return f'<span class="badge b-{k}">{E(x[k])}</span>'
 
 
-def foot(x):
-    return f'<footer class="in">{E(x["foot"])} · <a href="{SAME[0]}" rel="noopener me">Instagram</a> · <a href="{SAME[1]}" rel="noopener me">Facebook</a></footer></body></html>\n'
+def foot(x, lg=None):
+    lg = lg or {"rtl": "ar"}.get(x["dir"]) or ("fr" if x.get("menu") == "Menu" and x.get("signin") == "Se connecter" else "en")
+    u, pre = UI[lg], ("" if lg == "ar" else "/" + lg)
+    def href(h):
+        if h == "WA":
+            return wa("Trio")
+        if h.startswith("tel:") or h in ARONLY or h == "/account/":
+            return h + (f"?lang={lg}" if h == "/account/" and lg != "ar" else "")
+        return pre + h
+    cols = "".join(f'<div><h5>{E(t)}</h5>{"".join(f"<a href=\"{href(h)}\">{E(n)}</a>" for n, h in l)}</div>' for t, l in u["fcols"])
+    return (f'<footer class="tfoot"><div class="tin"><a class="tlogo" href="{pre}/"><img src="/img/i-160bdf9b.webp" alt="" width="34" height="34">Trio</a><div class="tfc">{cols}</div>'
+            f'<p class="tlegal"><span>{E(u["legal"])}</span><span><a href="{SAME[0]}" rel="noopener me">Instagram</a> · <a href="{SAME[1]}" rel="noopener me">Facebook</a></span></p></div></footer></body></html>\n')
 
 
 def home(lg, x):
-    h = x["home"]
+    h, c = x["home"], HOME[lg]
+    ui = c["ui"]
     org = {"@context": "https://schema.org", "@type": "Organization", "@id": f"{SITE}/#org", "name": "Trio", "url": f"{SITE}/", "logo": f"{SITE}/icon-512.png",
            "alternateName": ["تريو", "شركة تريو", "Trio Corp"], "sameAs": SAME, "description": h["desc"],
            "contactPoint": {"@type": "ContactPoint", "telephone": "+20-122-882-7915", "contactType": "sales", "availableLanguage": ["ar", "en", "fr"]}}
     org = [org, {"@context": "https://schema.org", "@type": "WebSite", "@id": f"{SITE}/#website", "name": "Trio", "alternateName": ["تريو", "Trio Corp", "triocorp.net"],
                  "url": f"{SITE}/", "inLanguage": lg, "publisher": {"@id": f"{SITE}/#org"}}]
-    cards = "".join(f'<div class="card prod"><h3>{E(n)}{badge(x, k)}</h3><p>{E(d)}</p><a class="btn brand" href="{u}">{E(x["more"])}</a></div>' for n, k, d, u in h["cards"])
-    why = "".join(f'<div class="card"><h3>{E(t)}</h3><p>{E(d)}</p></div>' for t, d in h["why"])
     pre = "" if lg == "ar" else "/" + lg
     ret = f'<script>(function(){{var q=new URLSearchParams(location.search);if(/^ACC-[A-Z0-9]{{6}}$/.test(q.get("order")||""))location.replace("{pre}/thanks/"+location.search);else if(/^#(order|plans|packages|features|faq|how|services|lifetime|custom|visit|remote)$/.test(location.hash))location.replace("{pre}/business/"+location.hash)}})()</script>'
-    return (head(lg, x, h["title"], h["desc"], "/", org) + ret + nav(lg, x, "home", "/") +
-            f'<div class="hero"><h1>{E(h["h1"])}</h1><p>{E(h["lead"])}</p><a class="btn gold" href="{pre}/business/">Trio Business</a><a class="btn line" href="{pre}/services/">{E(x["nav"][3])}</a></div></div></header>'
-            f'<main class="in"><div class="grid" style="margin-top:34px">{cards}</div><h2>{E(h["why_t"])}</h2><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">{why}</div>'
-            f'<div class="cta"><h2>{E(h["cta_t"])}</h2><p>{E(h["cta"])}</p><a class="btn gold" href="{wa(h["cta_t"])}" rel="noopener">{E(x["ask"])}</a></div></main>' + foot(x))
+    rows = "".join(f"<tr><td>{E(a)}</td><td>{E(b)}</td></tr>" for a, b in ui["rows"])
+    side = "".join(f'<span{" class=on" if k == 0 else ""}>{E(t)}</span>' for k, t in enumerate(ui["side"]))
+    tiles = "".join(f'<a class="tile" href="{t if lg == "ar" else pre + t}">{ico(i)}<span>{E(n)}</span></a>' for i, n, t in c["tiles"])
+    ratios = "".join(f'<div class="rr"><span>{E(a)}</span><i><b style="width:{w}%"></b></i><em>{E(v)}</em></div>' for a, v, w in ui["r"])
+    lst = "".join(f"<li>{ico('check', 'ti s')}{E(t)}</li>" for t in c["f3_l"])
+    apps = "".join(f'<div class="app">{ico(i)}<span>{E(n)}</span></div>' for i, n in c["f5_apps"])
+    why = "".join(f'<div class="w">{ico(i)}<div><b>{E(t)}</b><span>{E(d)}</span></div></div>' for i, t, d in c["why"])
+    p1, p2, p3 = ("52٪", "26٪", "22٪") if lg == "ar" else (("52 %", "26 %", "22 %") if lg == "fr" else ("52%", "26%", "22%"))
+    kp3 = (f'<div><small>{E(ui["k1"])}</small><strong>{E(ui["v1"])}</strong></div><div><small>{E(ui["k2"])}</small><strong>{E(ui["v2"])}</strong></div>'
+           f'<div><small>{E(ui["k3"])}</small><strong>{E(ui["v3"])}</strong></div>')
+    kp2 = f'<div><small>{E(ui["k1"])}</small><strong>{E(ui["v1"])}</strong></div><div><small>{E(ui["k3"])}</small><strong>{E(ui["v3"])}</strong></div>'
+    capjs = f"var v=this.p.value.trim();window.open('{wa('')}'+encodeURIComponent({json.dumps(c['cap_msg'])}+v),'_blank','noopener');return false"
+    body = (f'<section class="hero"><div class="tin"><div class="copy"><h1>{E(c["h1"])}</h1><p>{E(c["lead"])}</p><div class="ctas"><a class="tb light" href="{pre}/business/">{E(c["c1"])}</a><a class="tb ghost" href="{pre}/tools/">{E(c["c2"])}</a></div></div>'
+            f'<div class="comp" aria-hidden="true"><div class="win"><div class="side"><b>Trio Business</b>{side}</div><div class="main"><div class="kp">{kp3}</div><table class="mt">{rows}</table></div></div>'
+            f'<div class="float"><small>{E(ui["an"])}</small><strong>{E(ui["av"])}</strong><svg viewBox="0 0 120 36" class="spark"><path d="M0 30 L20 26 L40 28 L60 18 L80 20 L100 9 L120 6"/></svg><small>{E(ui["an2"])}: <b>{E(ui["av2"])}</b></small></div></div></div></section>'
+            f'<section class="band"><div class="tin"><h2 class="sm">{E(c["tiles_t"])}</h2><div class="tiles">{tiles}</div></div></section>'
+            f'<main class="sec"><div class="tin">'
+            f'<div class="card cream split"><div><span class="eb">{ico("pos", "ti s")}Trio Business</span><h2>{E(c["f1_h"])}</h2><p>{E(c["f1_p"])}</p><a class="tb dark" href="{pre}/business/">{E(c["f1_a"])}</a></div><div class="mini" aria-hidden="true"><div class="kp">{kp2}</div><table class="mt">{rows}</table></div></div>'
+            f'<div class="card line split"><div><span class="eb">{ico("chart", "ti s")}{E(c["f2_t"])}</span><h2>{E(c["f2_h"])}</h2><p>{E(c["f2_p"])}</p><a class="tb outline" href="{pre}/tools/">{E(c["f2_a"])}</a></div><div class="sheet" aria-hidden="true">{ratios}<p class="verdict">{E(ui["verdict"])}</p></div></div>'
+            f'<div class="two"><div class="card cream"><span class="eb">{ico("brief", "ti s")}{E(c["f3_h"])}</span><h3>{E(c["f3_p"])}</h3><ul class="tk">{lst}</ul><a class="tb dark" href="{wa(c["f3_h"])}" rel="noopener">{E(c["f3_a"])}</a></div>'
+            f'<div class="card navy"><span class="eb">{ico("ball", "ti s")}{E(c["f4_h"])}</span><h3>{E(c["f4_p"])}</h3><div class="match"><div class="tm"><b>{E(c["f4_t"][0])}</b><span>{p1}</span></div><div class="tm d"><b>{E(c["f4_t"][1])}</b><span>{p2}</span></div><div class="tm"><b>{E(c["f4_t"][2])}</b><span>{p3}</span></div></div>'
+            f'<div class="bar3"><i style="flex:52"></i><i style="flex:26"></i><i style="flex:22"></i></div><p class="note">{E(c["f4_n"])}</p><a class="tb light" href="{pre}/services/">{E(c["f4_a"])}</a></div></div>'
+            f'<div class="card line erp"><div><span class="eb">{ico("grid", "ti s")}{E(c["f5_t"])}</span><h2>{E(c["f5_h"])}</h2><a class="tb outline" href="{pre}/erp/">{E(c["f5_a"])}</a></div><div class="apps">{apps}</div></div>'
+            f'<div class="why">{why}</div>'
+            f'<div class="card navy cap"><div><h2>{E(c["cap_h"])}</h2><p>{E(c["cap_p"])}</p></div><form onsubmit="{E(capjs)}"><input name="p" type="tel" inputmode="tel" autocomplete="tel" placeholder="{E(c["cap_in"])}" aria-label="{E(c["cap_in"])}" required><button class="tb light" type="submit">{E(c["cap_b"])}</button></form></div>'
+            f'</div></main>')
+    return head(lg, x, h["title"], h["desc"], "/", org) + ret + nav(lg, x, "home", "/") + body + foot(x, lg)
+
+
+ERP_ICONS = ["acc", "buy", "box", "cart", "team", "chart"]
+SVC_ICONS = ["chart", "grid", "doc", "ball"]
 
 
 def erp(lg, x):
     e = x["erp"]
     ld = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Trio ERP", "applicationCategory": "BusinessApplication",
           "description": e["desc"], "publisher": {"@id": f"{SITE}/#org"}, "url": f"{SITE}{'' if lg == 'ar' else '/' + lg}/erp/"}
-    mods = "".join(f'<div class="card"><h3>{E(t)}</h3><p>{E(d)}</p></div>' for t, d in e["mods"])
+    mods = "".join(f'<div class="mod">{ico(i)}<h3>{E(t)}</h3><p>{E(d)}</p></div>' for i, (t, d) in zip(ERP_ICONS, e["mods"]))
     return (head(lg, x, e["title"], e["desc"], "/erp/", ld) + nav(lg, x, "erp", "/erp/") +
-            f'<div class="hero"><h1>{E(e["h1"])} {badge(x, "soon")}</h1><p>{E(e["lead"])}</p><a class="btn gold" href="{wa(e["regmsg"])}" rel="noopener">{E(e["reg"])}</a></div></div></header>'
-            f'<main class="in"><div class="grid" style="margin-top:34px">{mods}</div>'
-            f'<div class="cta"><h2>{E(e["reg"])}</h2><p>{E(e["lead"])}</p><a class="btn gold" href="{wa(e["regmsg"])}" rel="noopener">{E(x["ask"])}</a></div></main>' + foot(x))
+            f'<section class="hero solo"><div class="tin"><div class="copy"><h1>{E(e["h1"])}<span class="soonb">{E(x["soon"])}</span></h1><p>{E(e["lead"])}</p><div class="ctas"><a class="tb light" href="{wa(e["regmsg"])}" rel="noopener">{E(e["reg"])}</a></div></div></div></section>'
+            f'<main class="sec"><div class="tin"><div class="mods">{mods}</div>'
+            f'<div class="card navy cap"><div><h2>{E(e["reg"])}</h2><p>{E(e["lead"])}</p></div><div><a class="tb light" href="{wa(e["regmsg"])}" rel="noopener">{E(x["ask"])}</a></div></div></div></main>' + foot(x, lg))
 
 
 def services(lg, x):
     s = x["svc"]
-    ld = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Trio", "url": f"{SITE}{'' if lg == 'ar' else '/' + lg}/services/",
+    pre = "" if lg == "ar" else "/" + lg
+    ld = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Trio", "url": f"{SITE}{pre}/services/",
           "parentOrganization": {"@id": f"{SITE}/#org"}, "description": s["desc"],
           "hasOfferCatalog": {"@type": "OfferCatalog", "name": s["h1"], "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": g[0]}} for g in s["groups"]]}}
     open_ = {"ar": "افتح الأداة", "en": "Open the tool", "fr": "Ouvrir l’outil"}[lg]
-    groups = "".join(f'<div class="card prod"><h3>{E(g[0])}{badge(x, g[1])}</h3><ul class="tick">{"".join(f"<li>{E(i)}</li>" for i in g[2])}</ul>'
-                     + (f'<a class="btn gold" href="{g[3]}">{open_}</a>' if len(g) > 3 else f'<a class="btn brand" href="{wa(s["reqmsg"] + g[0])}" rel="noopener">{E(s["req"])}</a>')
-                     + '</div>' for g in s["groups"])
+    cards = []
+    for k, (g, i) in enumerate(zip(s["groups"], SVC_ICONS)):
+        kind = ["cream", "line", "cream", "navy"][k % 4]
+        lst = "".join(f"<li>{ico('check', 'ti s')}{E(t)}</li>" for t in g[2])
+        soon = f'<span class="soonb">{E(x["soon"])}</span>' if g[1] == "soon" else ""
+        btn = (f'<a class="tb {"light" if kind == "navy" else "dark"}" href="{pre}{g[3]}">{open_}</a>' if len(g) > 3
+               else f'<a class="tb {"light" if kind == "navy" else "dark"}" href="{wa(s["reqmsg"] + g[0])}" rel="noopener">{E(s["req"])}</a>')
+        cards.append(f'<div class="card {kind} split"><div><span class="eb">{ico(i, "ti s")}{E(x["now"] if g[1] == "now" else x["soon"])}</span><h2>{E(g[0])}{soon}</h2>{btn}</div><ul class="tk">{lst}</ul></div>')
     return (head(lg, x, s["title"], s["desc"], "/services/", ld) + nav(lg, x, "services", "/services/") +
-            f'<div class="hero"><h1>{E(s["h1"])}</h1><p>{E(s["lead"])}</p><a class="btn gold" href="{wa(s["reqmsg"])}" rel="noopener">{E(x["ask"])}</a></div></div></header>'
-            f'<main class="in"><div class="grid" style="margin-top:34px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">{groups}</div></main>' + foot(x))
+            f'<section class="hero solo"><div class="tin"><div class="copy"><h1>{E(s["h1"])}</h1><p>{E(s["lead"])}</p><div class="ctas"><a class="tb light" href="{wa(s["reqmsg"])}" rel="noopener">{E(x["ask"])}</a><a class="tb ghost" href="{pre}/tools/">{open_}</a></div></div></div></section>'
+            f'<main class="sec"><div class="tin">{"".join(cards)}</div></main>' + foot(x, lg))
 
 
 def sitemap():

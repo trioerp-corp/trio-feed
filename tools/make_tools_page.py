@@ -293,9 +293,9 @@ def page(lg="ar"):
     q = "" if lg == "ar" else f"&lang={lg}"
     ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": t["app"], "url": f"{SITE}{pre}/tools/", "applicationCategory": "BusinessApplication",
           "operatingSystem": "Web", "publisher": {"@id": f"{SITE}/#org"}, "description": t["desc"], "inLanguage": lg}
-    h = head(lg, x, t["title"], t["desc"], "/tools/", ld).replace("</head>", f"<style>{CSS}</style></head>")
-    body = nav(lg, x, "services", "/tools/")
-    body += f"""<div class="hero"><h1>{t['h1']}</h1><p>{t['lead']}</p></div></div></header>
+    h = head(lg, x, t["title"], t["desc"], "/tools/", ld, v2=False).replace("</head>", f"<style>{CSS}</style></head>")
+    body = nav(lg, x, "tools", "/tools/")
+    body += f"""<section class="thero"><div class="tin"><h1>{t['h1']}</h1><p>{t['lead']}</p></div></section>
 <main class="in"><div class="tool">
 <div id="gate" class="hide" style="text-align:center;padding:16px 0"><h2 style="margin-top:0">{t['gate']}</h2>
 <p class="muted">{t['free']}</p>
@@ -321,7 +321,7 @@ def page(lg="ar"):
 <h3 class="s">{STR[lg]['pro_list']}</h3><div id="proJobs"></div></div></main>"""
     import json as _j
     body += "<script>" + JS.replace("__V__", BUNDLE_V).replace("__WA__", "201228827915").replace("__S__", _j.dumps(STR[lg], ensure_ascii=False)).replace("__LANG__", lg) + "</script>"
-    return h + body + foot(x)
+    return h + body + foot(x, lg)
 
 
 if __name__ == "__main__":
