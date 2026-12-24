@@ -583,7 +583,8 @@ const DEF = { safe: 0.20, infl: 0.143, sector: "general" };
 let book = null; // the last file read, so changing the activity or a mapping does not read it again
 async function analyze(kind, bytes, name, o = {}) {
   LANG = o.lang || "ar"; LG = { ar: 0, en: 1, fr: 2 }[LANG] || 0; const opt = { sector: o.sector || DEF.sector, safe: ok(o.safe) ? o.safe : DEF.safe, infl: ok(o.infl) ? o.infl : DEF.infl };
-  if (bytes) book = await readBook(bytes, name); if (!book) throw new UserError("no file");
+  if (Array.isArray(bytes)) { book = []; const yr = n => (String(n).match(/(19|20)\d{2}/) || [String(n).replace(/\.\w+$/, "")])[0]; for (const f of bytes) for (const sh of (await readBook(f.bytes, f.name)).slice(0, bytes.length > 1 ? 1 : 99)) book.push(bytes.length > 1 ? { name: yr(f.name), rows: sh.rows } : sh); } // one trial balance per year
+  else if (bytes) book = await readBook(bytes, name); if (!book) throw new UserError("no file");
   return kind === "fin" ? analyzeFin(book, o.mapping || {}, opt) : analyzeSales(book, opt);
 }
 root.TrioEngine = { analyze, sectors, DEF, UserError, _t: { num, norm, parseDate, matchLine, inflateRaw, scale, readBook } };
