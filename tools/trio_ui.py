@@ -51,20 +51,20 @@ FONTS = {"ar": "Readex+Pro:wght@300..700", "en": "Geist:wght@300..700", "fr": "M
 
 # header, footer and home-page copy of the 2026 redesign
 UI = {
-    "ar": dict(nav=["Trio Business", "Trio ERP", "الخدمات المالية", "أداة التحليل", "توقعات الكرة"], start="ابدأ مجانًا",
-               fcols=[("المنتجات", [("Trio Business", "/business/"), ("Trio ERP", "/erp/"), ("أداة التحليل", "/tools/")]),
+    "ar": dict(nav=["Trio Business", "Trio ERP", "Trio Plan", "الخدمات المالية", "أداة التحليل", "توقعات الكرة"], start="ابدأ مجانًا",
+               fcols=[("المنتجات", [("Trio Business", "/business/"), ("Trio ERP", "/erp/"), ("Trio Plan", "/plan/"), ("أداة التحليل", "/tools/")]),
                       ("الخدمات", [("الخدمات المالية", "/services/"), ("تحليل البيانات", "/services/"), ("توقعات الكرة", "/football/")]),
                       ("الشركة", [("المدونة", "/blog/"), ("انضم كمندوب", "/account/"), ("حسابي", "/account/")]),
                       ("الدعم", [("01228827915", "WA"), ("01121460640", "https://wa.me/201121460640"), ("trioerp.corp@gmail.com", "mailto:trioerp.corp@gmail.com"), ("الشروط", "/terms/"), ("الخصوصية", "/privacy/")])],
                legal="© 2026 Trio. جميع الحقوق محفوظة."),
-    "en": dict(nav=["Trio Business", "Trio ERP", "Financial services", "Analysis tool", "Football"], start="Get started",
-               fcols=[("Products", [("Trio Business", "/business/"), ("Trio ERP", "/erp/"), ("Analysis tool", "/tools/")]),
+    "en": dict(nav=["Trio Business", "Trio ERP", "Trio Plan", "Financial services", "Analysis tool", "Football"], start="Get started",
+               fcols=[("Products", [("Trio Business", "/business/"), ("Trio ERP", "/erp/"), ("Trio Plan", "/plan/"), ("Analysis tool", "/tools/")]),
                       ("Services", [("Financial services", "/services/"), ("Data analysis", "/services/"), ("Football forecasts", "/football/")]),
                       ("Company", [("Blog", "/blog/"), ("Become a rep", "/account/"), ("My account", "/account/")]),
                       ("Support", [("+20 122 882 7915", "WA"), ("+20 112 146 0640", "https://wa.me/201121460640"), ("trioerp.corp@gmail.com", "mailto:trioerp.corp@gmail.com"), ("Terms", "/terms/"), ("Privacy", "/privacy/")])],
                legal="© 2026 Trio. All rights reserved."),
-    "fr": dict(nav=["Trio Business", "Trio ERP", "Services financiers", "Outil d’analyse", "Football"], start="Essai gratuit",
-               fcols=[("Produits", [("Trio Business", "/business/"), ("Trio ERP", "/erp/"), ("Outil d’analyse", "/tools/")]),
+    "fr": dict(nav=["Trio Business", "Trio ERP", "Trio Plan", "Services financiers", "Outil d’analyse", "Football"], start="Essai gratuit",
+               fcols=[("Produits", [("Trio Business", "/business/"), ("Trio ERP", "/erp/"), ("Trio Plan", "/plan/"), ("Outil d’analyse", "/tools/")]),
                       ("Services", [("Services financiers", "/services/"), ("Analyse de données", "/services/"), ("Pronostics football", "/football/")]),
                       ("Entreprise", [("Blog", "/blog/"), ("Devenir commercial", "/account/"), ("Mon compte", "/account/")]),
                       ("Assistance", [("+20 122 882 7915", "WA"), ("+20 112 146 0640", "https://wa.me/201121460640"), ("trioerp.corp@gmail.com", "mailto:trioerp.corp@gmail.com"), ("Conditions", "/terms/"), ("Confidentialité", "/privacy/")])],
@@ -76,8 +76,8 @@ def nav(lg, x, on, path, account=False):
     x = x or LABELS[lg]
     pre = "" if lg == "ar" else "/" + lg
     u = UI[lg]
-    keys = ["business", "erp", "services", "tools", "football"]
-    hrefs = [f"{pre}/business/", f"{pre}/erp/", f"{pre}/services/", f"{pre}/tools/", f"{pre}/football/"]
+    keys = ["business", "erp", "plan", "services", "tools", "football"]
+    hrefs = [f"{pre}/business/", f"{pre}/erp/", f"{pre}/plan/", f"{pre}/services/", f"{pre}/tools/", f"{pre}/football/"]
     links = "".join(f'<a href="{h}"{" class=on" if k == on else ""}>{E(t)}</a>' for h, k, t in zip(hrefs, keys, u["nav"]))
     if account:  # the account page switches language with ?lang= and rewrites links marked data-p itself
         links = "".join(f'<a href="{h}" data-p="{h[len(pre):]}"{" class=on" if k == on else ""}>{E(t)}</a>' for h, k, t in zip(hrefs, keys, u["nav"]))
@@ -111,7 +111,7 @@ def foot(x, lg=None):
 
 
 FONTLINK = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-            '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={f}&display=swap"><link rel="stylesheet" href="/assets/trio.css?v=2"><link rel="stylesheet" href="/assets/trio-legacy.css?v=1">')
+            '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={f}&display=swap"><link rel="stylesheet" href="/assets/trio.css?v=3"><link rel="stylesheet" href="/assets/trio-legacy.css?v=1">')
 
 
 def chrome(page, lg, path, on=None):

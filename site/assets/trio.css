@@ -20,7 +20,7 @@ svg.ti.s{width:18px;height:18px}
 .tnav{background:#fff;color:var(--tink);position:sticky;top:0;z-index:50;border-bottom:1px solid #eef2f6}
 .tnav .tin{display:flex;align-items:center;gap:18px;height:72px;position:relative}
 .tlogo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;color:var(--tnavy);text-decoration:none}.tlogo img{width:34px;height:34px}
-.tlinks{display:flex;gap:2px;flex:1}.tlinks a{padding:9px 15px;border-radius:999px;font-size:16px;font-weight:500;color:#23364d;text-decoration:none}
+.tlinks{display:flex;gap:2px;flex:1}.tlinks a{padding:9px 10px;border-radius:999px;font-size:15px;white-space:nowrap;font-weight:500;color:#23364d;text-decoration:none}
 .tlinks a:hover,.tlinks a.on{color:var(--tbrand);background:#eef6f9}
 .tact{display:flex;align-items:center;gap:12px}.tact .tsign{font-size:16px;font-weight:500;color:var(--tink);text-decoration:none;padding:8px 6px}
 .tact .tb{height:42px;font-size:16px;padding:0 20px}
@@ -97,7 +97,14 @@ html[lang=en] .v2 :is(h1,h2){letter-spacing:-.025em}html[lang=fr] .v2 :is(h1,h2)
 .v2 .mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .v2 .mod{background:var(--tband);border-radius:32px;padding:34px}.v2 .mod svg{width:52px;height:52px;padding:13px;border-radius:16px;background:#fff;color:var(--tbrand);margin-bottom:18px}
 .v2 .mod h3{font-size:21px;margin-bottom:10px;font-weight:600}.v2 .mod p{margin:0;color:var(--tmuted);line-height:1.75;font-size:16px}
-@media(max-width:1120px){.tlinks a{padding:9px 9px;font-size:14.5px}.tact .tsign{display:none}}
+/* Trio ERP and Trio Plan pages */
+.v2 .hero.shot .tin{grid-template-columns:1fr 1.15fr}.v2 .hero.shot h1{font-size:50px}html[lang=ar] .v2 .hero.shot h1{font-size:44px}
+.v2 .hero.shot img{width:100%;height:auto;border-radius:16px;display:block}
+.v2 .steps{list-style:none;counter-reset:s;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.v2 .steps li{counter-increment:s}.v2 .steps li:before{content:counter(s);display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--tband);color:var(--tbrand);font-weight:600;margin-bottom:14px}
+.v2 .steps b{display:block;font-size:19px;font-weight:600;color:var(--tnavy);margin-bottom:6px}.v2 .steps span{color:var(--tmuted);line-height:1.75;font-size:16px}
+.v2 .pc{display:flex;flex-direction:column;align-items:flex-start}.v2 .pc img{width:100%;height:auto;border-radius:12px;box-shadow:0 0 0 1px var(--tline);margin:0 0 26px}.v2 .pc .tb{margin-top:auto}
+@media(max-width:1240px){.tnav .tin{gap:10px}.tlinks a{padding:9px 7px;font-size:14px}.tact .tsign{display:none}}
 @media(max-width:900px){
  .tin{padding:0 20px}.tlinks{display:none}.tact .tsign{display:none}.tburger{display:inline-flex}.tnav .tin{justify-content:space-between}.tnav .tlogo{flex:1}
  .tnav.open .tlinks{display:flex;flex-direction:column;position:absolute;top:72px;inset-inline:12px;background:#fff;border-radius:20px;padding:10px;box-shadow:0 20px 40px -12px rgba(4,32,63,.3);border:1px solid var(--tline)}
@@ -113,3 +120,5 @@ html[lang=en] .v2 :is(h1,h2){letter-spacing:-.025em}html[lang=fr] .v2 :is(h1,h2)
 }
 @media(max-width:480px){.tact{gap:8px}.tact .tb{padding:0 14px;font-size:14px;height:40px}.tact .tl-c{display:none}.tact .tl-b{padding:0 10px}.tlogo{font-size:20px}.tlogo img{width:30px;height:30px}.tburger{width:40px;height:40px}}
 @media(prefers-reduced-motion:reduce){.tb,.v2 .tile{transition:none}}
+
+@media(max-width:900px){.v2 .hero.shot .tin{grid-template-columns:1fr}.v2 .hero.shot h1,html[lang=ar] .v2 .hero.shot h1{font-size:32px}.v2 .steps{grid-template-columns:1fr;gap:22px}}

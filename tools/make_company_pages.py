@@ -1,4 +1,4 @@
-"""The company site: / (Trio), /erp/ (Trio ERP — coming soon), /services/ (financial services, data and sports analytics),
+"""The company site: / (Trio), /erp/ and /plan/ (Trio ERP, Trio Plan — services agreed with each company), /services/ (financial services, data and sports analytics),
 in Arabic, English and French. The program Trio Business lives at /business/. Run: python tools/make_company_pages.py"""
 import html
 import json
@@ -22,32 +22,15 @@ T = {
         ask="تواصل على واتساب", foot="© Trio — حلول برمجية ومالية للمنشآت والشركات",
         home=dict(
             title="Trio (Trio ERP) — حلول برمجية ومالية للمنشآت والشركات | برنامج تريو",
-            desc="Trio شركة حلول برمجية ومالية: Trio Business لإدارة المبيعات والمخازن والحسابات في المنشآت الصغيرة، وTrio ERP للشركات المتوسطة قريبًا، واستشارات وتحليل مالي وتحليل بيانات.",
+            desc="Trio شركة حلول برمجية ومالية: Trio Business لإدارة المبيعات والمخازن والحسابات في المنشآت الصغيرة، وTrio ERP للشركات المتوسطة، وTrio Plan للموازنات، واستشارات وتحليل مالي وتحليل بيانات.",
             h1="حلول برمجية ومالية تنمو مع منشأتك",
             lead="Trio تبني أدوات تدير بها منشأتك بثقة: برنامج جاهز للمنشآت الصغيرة، ونظام متكامل للشركات المتوسطة، وخبرة مالية وتحليلية تحوّل أرقامك إلى قرارات.",
-            cards=[
-                ("Trio Business", "now", "برنامج كاشير ومبيعات ومخازن وحسابات للمنشآت الصغيرة: المطاعم والكافيهات، والصيدليات، ومتاجر الملابس والموبايلات، والسوبر ماركت، والعيادات. يعمل دون إنترنت.", "/business/"),
-                ("Trio ERP", "soon", "نظام متكامل للشركات والمؤسسات المتوسطة: حسابات متعددة الشركات والفروع، ومشتريات ومخازن متعددة، وموارد بشرية ورواتب، وموافقات وموازنات وتقارير إدارية.", "/erp/"),
-                ("الخدمات المالية والتحليل", "now", "استشارات مالية، وتحليل القوائم المالية، والموازنات والتوقعات، وتحليل البيانات ولوحات المتابعة، والتحليل الفني لأداء لاعبي كرة القدم.", "/services/"),
-            ],
             why_t="لماذا Trio؟",
             why=[("خبرة مالية قبل البرمجة", "نبني البرامج من منظور محاسبي: كل عملية تُقيَّد في حسابها الصحيح، وكل رقم له مصدر."),
                  ("مصمّمة على نشاطك", "لكل نشاط شاشاته ومصطلحاته وتقاريره، لا شاشة عامة تناسب الجميع ولا تناسب أحدًا."),
                  ("تعمل في كل الظروف", "برامجنا تعمل دون إنترنت داخل المنشأة، وتزامن عند الاتصال، وتأخذ نسخًا احتياطية تلقائيًا."),
                  ("تكبر معك", "تبدأ بـ Trio Business، وعندما يكبر عملك تنتقل إلى Trio ERP وخدمات التحليل دون أن تبدأ من الصفر.")],
             cta_t="تحدّث مع Trio", cta="أخبرنا بما تحتاجه منشأتك، ونقترح عليك الحل المناسب."),
-        erp=dict(
-            title="Trio ERP — نظام متكامل للشركات والمؤسسات المتوسطة (قريبًا) | Trio",
-            desc="Trio ERP نظام تخطيط موارد متكامل للشركات المتوسطة: حسابات متعددة الشركات، مشتريات ومخازن، موارد بشرية ورواتب، موافقات وموازنات وتقارير. سجّل اهتمامك.",
-            h1="Trio ERP — للشركات والمؤسسات المتوسطة",
-            lead="نظام واحد يربط حسابات الشركة ومشترياتها ومخازنها وموظفيها وقراراتها، بخبرة Trio المالية. يصدر قريبًا — سجّل اهتمامك لتكون من أوائل المستخدمين.",
-            mods=[("الحسابات والمالية", "دليل حسابات مرن، وتعدد الشركات والفروع والعملات، ومراكز التكلفة، والإقفال الشهري والسنوي، والقوائم المالية."),
-                  ("المشتريات والموردون", "طلبات الشراء وعروض الأسعار وأوامر الشراء، ودورات الموافقة، ومطابقة الفواتير بالاستلام."),
-                  ("المخازن المتعددة", "مخازن ومواقع متعددة، والتحويلات والجرد، وتكلفة المخزون، وحدود الطلب على مستوى كل مخزن."),
-                  ("المبيعات والعملاء", "عروض الأسعار والعقود والفواتير، وحدود الائتمان، والتحصيل ومتابعة المستحقات."),
-                  ("الموارد البشرية والرواتب", "ملفات الموظفين والحضور والإجازات والرواتب والسلف والعهد، والتأمينات والضرائب."),
-                  ("الموازنات والتقارير الإدارية", "موازنات تقديرية ومقارنتها بالفعلي، ولوحات متابعة للإدارة، وتقارير حسب كل إدارة.")],
-            reg="سجّل اهتمامك", regmsg="أريد التسجيل في Trio ERP — اسم الشركة: ، عدد الموظفين: "),
         svc=dict(
             title="الخدمات المالية وتحليل البيانات والتحليل الرياضي | Trio",
             desc="استشارات مالية، وتحليل القوائم المالية والنسب والتدفقات، والموازنات والتوقعات، وتحليل البيانات ولوحات المتابعة، والتحليل الفني لأداء لاعبي كرة القدم من Trio.",
@@ -80,32 +63,15 @@ T = {
         ask="Contact us on WhatsApp", foot="© Trio — software and financial solutions for businesses",
         home=dict(
             title="Trio (Trio ERP) — software and financial solutions for businesses",
-            desc="Trio builds software and financial solutions: Trio Business for small businesses' sales, inventory and accounting, Trio ERP for mid-sized companies (coming soon), and financial consulting and data analytics.",
+            desc="Trio builds software and financial solutions: Trio Business for small businesses' sales, inventory and accounting, Trio ERP for mid-sized companies, Trio Plan for budgeting, and financial consulting and data analytics.",
             h1="Software and financial solutions that grow with your business",
             lead="Trio builds the tools to run your business with confidence: a ready program for small businesses, an integrated system for mid-sized companies, and financial and analytics expertise that turns your numbers into decisions.",
-            cards=[
-                ("Trio Business", "now", "Point of sale, inventory and accounting for small businesses: restaurants and cafés, pharmacies, clothing and mobile stores, supermarkets and clinics. Works offline.", "/en/business/"),
-                ("Trio ERP", "soon", "An integrated system for mid-sized companies: multi-company accounting, purchasing and multiple warehouses, HR and payroll, approvals, budgets and management reports.", "/en/erp/"),
-                ("Financial services & analytics", "now", "Financial consulting, financial statement analysis, budgets and forecasts, data analytics and dashboards, and football player performance analysis.", "/en/services/"),
-            ],
             why_t="Why Trio?",
             why=[("Finance first", "We build software from an accountant's point of view: every transaction is posted correctly and every number has a source."),
                  ("Made for your activity", "Each activity gets its own screens, words and reports."),
                  ("Works in every condition", "Our programs run offline inside the business, sync when connected and back up automatically."),
                  ("Grows with you", "Start with Trio Business and move to Trio ERP and analytics services as you grow, without starting over.")],
             cta_t="Talk to Trio", cta="Tell us what your business needs and we will suggest the right solution."),
-        erp=dict(
-            title="Trio ERP — integrated system for mid-sized companies (coming soon) | Trio",
-            desc="Trio ERP: multi-company accounting, purchasing and warehouses, HR and payroll, approvals, budgets and reports for mid-sized companies. Register your interest.",
-            h1="Trio ERP — for mid-sized companies",
-            lead="One system for your company's accounts, purchasing, warehouses, people and decisions, with Trio's financial expertise. Coming soon — register your interest to be among the first users.",
-            mods=[("Accounting & finance", "Flexible chart of accounts, multiple companies, branches and currencies, cost centers, period closing and financial statements."),
-                  ("Purchasing & suppliers", "Purchase requests, quotations and orders, approval workflows and three-way matching."),
-                  ("Multiple warehouses", "Warehouses and locations, transfers and counts, inventory costing and reorder levels per warehouse."),
-                  ("Sales & customers", "Quotations, contracts and invoices, credit limits, collection and receivables follow-up."),
-                  ("HR & payroll", "Employee files, attendance, leave, payroll, advances and custody, social insurance and taxes."),
-                  ("Budgets & management reports", "Budgets against actuals, management dashboards and reports per department.")],
-            reg="Register your interest", regmsg="I want to register for Trio ERP — company: , employees: "),
         svc=dict(
             title="Financial services, data analytics and sports analytics | Trio",
             desc="Financial consulting, financial statement and cash-flow analysis, budgets and forecasts, data analytics and dashboards, and football player performance analysis by Trio.",
@@ -138,32 +104,15 @@ T = {
         ask="Contactez-nous sur WhatsApp", foot="© Trio — solutions logicielles et financières pour les entreprises",
         home=dict(
             title="Trio (Trio ERP) — solutions logicielles et financières pour les entreprises",
-            desc="Trio : Trio Business pour la caisse, le stock et la comptabilité des petites entreprises, Trio ERP pour les entreprises moyennes (bientôt), et conseil financier et analyse de données.",
+            desc="Trio : Trio Business pour la caisse, le stock et la comptabilité des petites entreprises, Trio ERP pour les entreprises moyennes, Trio Plan pour les budgets, et conseil financier et analyse de données.",
             h1="Des solutions logicielles et financières qui grandissent avec vous",
             lead="Trio conçoit les outils pour gérer votre activité en confiance : un logiciel prêt pour les petites entreprises, un système intégré pour les entreprises moyennes, et une expertise financière et analytique qui transforme vos chiffres en décisions.",
-            cards=[
-                ("Trio Business", "now", "Caisse, stock et comptabilité pour les petites entreprises : restaurants et cafés, pharmacies, boutiques de vêtements et de téléphones, supermarchés et cliniques. Fonctionne hors ligne.", "/fr/business/"),
-                ("Trio ERP", "soon", "Un système intégré pour les entreprises moyennes : comptabilité multi-sociétés, achats et entrepôts multiples, RH et paie, validations, budgets et rapports de gestion.", "/fr/erp/"),
-                ("Services financiers et analyse", "now", "Conseil financier, analyse des états financiers, budgets et prévisions, analyse de données et tableaux de bord, et analyse de la performance des joueurs de football.", "/fr/services/"),
-            ],
             why_t="Pourquoi Trio ?",
             why=[("La finance d'abord", "Nous concevons nos logiciels du point de vue du comptable : chaque opération est bien comptabilisée et chaque chiffre a une source."),
                  ("Conçu pour votre activité", "Chaque activité a ses écrans, ses termes et ses rapports."),
                  ("Fonctionne en toutes conditions", "Nos logiciels fonctionnent hors ligne, se synchronisent une fois connectés et se sauvegardent automatiquement."),
                  ("Grandit avec vous", "Commencez avec Trio Business, puis passez à Trio ERP et aux services d'analyse sans repartir de zéro.")],
             cta_t="Parlez avec Trio", cta="Dites-nous ce dont votre entreprise a besoin et nous vous proposerons la bonne solution."),
-        erp=dict(
-            title="Trio ERP — système intégré pour les entreprises moyennes (bientôt) | Trio",
-            desc="Trio ERP : comptabilité multi-sociétés, achats et entrepôts, RH et paie, validations, budgets et rapports pour les entreprises moyennes. Inscrivez-vous.",
-            h1="Trio ERP — pour les entreprises moyennes",
-            lead="Un seul système pour la comptabilité, les achats, les entrepôts, le personnel et les décisions de votre entreprise, avec l'expertise financière de Trio. Bientôt disponible — inscrivez-vous pour être parmi les premiers.",
-            mods=[("Comptabilité et finance", "Plan comptable flexible, multi-sociétés, succursales et devises, centres de coûts, clôtures et états financiers."),
-                  ("Achats et fournisseurs", "Demandes d'achat, devis et commandes, circuits de validation et rapprochement des factures."),
-                  ("Entrepôts multiples", "Entrepôts et emplacements, transferts et inventaires, coût du stock et seuils par entrepôt."),
-                  ("Ventes et clients", "Devis, contrats et factures, plafonds de crédit, recouvrement et suivi des créances."),
-                  ("RH et paie", "Dossiers du personnel, présence, congés, paie, avances, assurances sociales et impôts."),
-                  ("Budgets et rapports de gestion", "Budgets face au réalisé, tableaux de bord de direction et rapports par service.")],
-            reg="Inscrivez-vous", regmsg="Je souhaite m'inscrire à Trio ERP — entreprise : , employés : "),
         svc=dict(
             title="Services financiers, analyse de données et analyse sportive | Trio",
             desc="Conseil financier, analyse des états financiers et des flux de trésorerie, budgets et prévisions, analyse de données et tableaux de bord, et analyse de la performance des joueurs de football.",
@@ -193,6 +142,166 @@ T = {
     ),
 }
 
+# Trio ERP and Trio Plan: services agreed with each company, never sold online
+PROD = {'ar': {'erp': {'title': 'Trio ERP — نظام متكامل للشركات المتوسطة | Trio',
+                'desc': 'Trio ERP نظام متكامل يعمل على خادم شركتك: حسابات متعددة الشركات والفروع، ومبيعات ومشتريات ومخازن، وخزينة وبنوك، وموارد بشرية ورواتب، وأصول وتقارير. تواصل معنا لتحديد '
+                        'التفاصيل.',
+                'h1': 'Trio ERP — نظام واحد لكل إدارات الشركة',
+                'lead': 'حسابات الشركة ومبيعاتها ومشترياتها ومخازنها وموظفوها في نظام واحد، يعمل على خادم داخل شركتك وتفتحه أجهزة الشبكة دون حاجة إلى إنترنت.',
+                'alt': 'لوحة مؤشرات الشركة في Trio ERP ببيانات شركة تجريبية',
+                'mods': [('الحسابات العامة', 'دليل حسابات يُستورد من Excel، وشركات وفروع وعملات متعددة، ومراكز تكلفة، وإقفال الشهور، وميزان المراجعة وقائمة الدخل والمركز المالي.'),
+                         ('المبيعات والعملاء', 'عروض أسعار وأوامر بيع وفواتير ومرتجعات، وحد ائتمان لكل عميل، وأعمار المديونيات، وعمولات المندوبين، ومستندات شحنات التصدير.'),
+                         ('المشتريات والموردون', 'أوامر شراء وفواتير ومرتجعات، وكشف حساب لكل مورد، ومواعيد استحقاق ما عليك.'),
+                         ('المخازن', 'مخازن في أكثر من موقع، وتحويلات بينها، وجرد، ومتوسط تكلفة، وتنبيه عند حد الطلب.'),
+                         ('الخزينة والبنوك', 'سندات قبض وصرف، وشيكات واردة وصادرة، ومطابقة كشف البنك.'),
+                         ('الموارد البشرية والرواتب', 'حضور وإضافي، وإجازات باعتماد المدير، وسلف على أقساط، ورواتب شهرية بقيدها وقسائمها.'),
+                         ('الأصول الثابتة', 'سجل الأصول والإهلاك الشهري بقيده.'),
+                         ('الإدارات والمهام', 'هيكل إداري، ومهام ومؤشرات أداء، ومحادثات داخلية، وأرشيف مستندات.'),
+                         ('الصلاحيات والاعتماد', 'صلاحيات لكل دور وشركة، وحد اعتماد لكل مستخدم، وسجل بكل ما جرى، ونسخة احتياطية يومية.')],
+                'agree': ['الأقسام التي ستعمل عليها أولًا',
+                          'عدد المستخدمين والأجهزة والشركات والفروع',
+                          'نقل الحسابات والأصناف والأرصدة الافتتاحية',
+                          'التركيب على خادم الشركة وتدريب كل إدارة',
+                          'التعديلات الخاصة بنشاطك وطريقة الدعم'],
+                'msg': 'أريد مناقشة تنفيذ Trio ERP في شركتي.\nاسم الشركة: \nالنشاط: \nعدد المستخدمين: '},
+        'plan': {'title': 'Trio Plan — الموازنات والتوقعات والتخطيط المالي للشركات | Trio',
+                 'desc': 'Trio Plan برنامج موازنات وتخطيط مالي يعمل فوق نظامك الحالي: نسخ وسيناريوهات، ومعادلات، وتوقعات، وجمع الموازنة من الإدارات، ومقارنة الفعلي بالمخطط. تواصل معنا لتحديد '
+                         'التفاصيل.',
+                 'h1': 'Trio Plan — موازنة شركتك في مكان واحد بدل عشرات الملفات',
+                 'lead': 'تبني الموازنة وتجمعها من الإدارات وتقارنها بالفعلي كل شهر. يعمل مع برنامج الحسابات الذي تستخدمه الآن، ولا تحتاج إلى تغييره.',
+                 'alt': 'لوحة الموازنة في Trio Plan ببيانات شركة تجريبية',
+                 'mods': [('نسخ وسيناريوهات', 'موازنة أصلية وسيناريوهات متفائلة ومتحفظة تُبنى عليها، وتغيّر ما يختلف فقط.'),
+                          ('معادلات واضحة', 'بنود محسوبة بمعادلات تشبه Excel، تُكتب مرة واحدة لكل المنتجات والإدارات والشهور.'),
+                          ('التوقعات', 'تقدير الشهور القادمة من تاريخك: متوسط أو اتجاه أو موسمية أو نسبة نمو، مع الطريقة المستخدمة أمامك.'),
+                          ('جمع الموازنة من الإدارات', 'لكل مسؤول بنوده وموعده، ثم يرسلها للمراجعة فتُعتمد أو تُعاد إليه بملاحظة.'),
+                          ('الفعلي مقابل المخطط', 'تقارير بالشهر والبند والفرق ونسبته، ولوحات متابعة تُبنى كما تريد، وتصدير إلى Excel.'),
+                          ('الربط بحساباتك', 'يقرأ الأرقام الفعلية من Trio ERP، أو من ملف Excel أو CSV يصدر من أي برنامج حسابات.'),
+                          ('نماذج جاهزة للقطاعات', 'نموذج بداية للزراعة والمقاولات والمطاعم والتصنيع والعيادات وغيرها، تعدّله على شركتك.'),
+                          ('الرواتب المصرية', 'معادلات لضريبة المرتبات والتأمينات داخل خطة الموظفين.'),
+                          ('السرية والصلاحيات', 'بنود مثل المرتبات لا يراها إلا من تحدده، ونسخ معتمدة لا تتغير، وسجل بكل تعديل.')],
+                 'agree': ['البنود والإدارات والمنتجات التي تخطط بها',
+                           'مصدر الأرقام الفعلية وطريقة ربطه',
+                           'عدد المستخدمين وصلاحية كل منهم',
+                           'نقل موازنتك الحالية من Excel',
+                           'التدريب ومتابعة أول دورة موازنة'],
+                 'msg': 'أريد مناقشة استخدام Trio Plan في شركتي.\nاسم الشركة: \nالنشاط: \nبرنامج الحسابات الحالي: '},
+        'x': {'cta': 'تواصل معنا لتحديد التفاصيل',
+              'see': 'ما الذي يقدمه؟',
+              'at': 'نتفق على التفاصيل معًا',
+              'ap': 'لا يُباع هذا البرنامج أونلاين، فلكل شركة احتياجها. نتواصل معك ونتفق على:',
+              'ht': 'كيف نبدأ؟',
+              'steps': [('نفهم شركتك', 'مكالمة أو زيارة نعرف فيها طريقة عملك وما تحتاجه.'),
+                        ('عرض مكتوب', 'نطاق العمل والمدة والتكلفة، قبل أي التزام.'),
+                        ('تركيب ونقل البيانات', 'نجهّز البرنامج بحساباتك وأرصدتك ونراجعها معك.'),
+                        ('تدريب ومتابعة', 'ندرّب فريقك ونتابع معه بعد بدء العمل.')]}},
+ 'en': {'erp': {'title': 'Trio ERP — integrated system for mid-sized companies | Trio',
+                'desc': "Trio ERP runs on your company's own server: multi-company accounting, sales, purchasing, warehouses, cash and banks, HR and payroll, assets and reports. Contact us to agree "
+                        'the details.',
+                'h1': 'Trio ERP — one system for every department',
+                'lead': 'Accounts, sales, purchasing, warehouses and people in one system. It runs on a server inside your company and opens on every computer on the network, with no internet '
+                        'needed.',
+                'alt': "Company dashboard in Trio ERP with a sample company's data",
+                'mods': [('General accounting',
+                          'Chart of accounts imported from Excel, multiple companies, branches and currencies, cost centres, month closing, trial balance, income statement and balance sheet.'),
+                         ('Sales & customers', "Quotations, orders, invoices and returns, a credit limit per customer, ageing, salespeople's commissions and export shipment papers."),
+                         ('Purchasing & suppliers', 'Purchase orders, invoices and returns, a statement for each supplier and the due dates of what you owe.'),
+                         ('Warehouses', 'Warehouses in several locations, transfers, counts, average cost and an alert at the reorder level.'),
+                         ('Cash & banks', 'Receipts and payments, incoming and outgoing cheques, and bank statement matching.'),
+                         ('HR & payroll', 'Attendance and overtime, leave approved by the manager, advances in instalments, and monthly payroll with its entry and payslips.'),
+                         ('Fixed assets', 'An asset register with monthly depreciation and its entry.'),
+                         ('Departments & tasks', 'Company structure, tasks and performance indicators, internal chat and a document archive.'),
+                         ('Rights & approvals', 'Rights per role and company, an approval limit per user, a log of everything done and a daily backup.')],
+                'agree': ['The departments to start with',
+                          'Number of users, computers, companies and branches',
+                          'Moving your accounts, items and opening balances',
+                          'Installation on your server and training for each department',
+                          'Changes your business needs, and how support works'],
+                'msg': "I'd like to discuss Trio ERP for my company.\nCompany: \nActivity: \nNumber of users: "},
+        'plan': {'title': 'Trio Plan — budgeting, forecasting and financial planning | Trio',
+                 'desc': 'Trio Plan is budgeting and planning software that works with your current accounting system: versions, scenarios, formulas, forecasts, budget collection and actual against '
+                         'plan. Contact us to agree the details.',
+                 'h1': "Trio Plan — your company's budget in one place, not dozens of files",
+                 'lead': "Build the budget, collect it from departments and compare it with actuals every month. It works with the accounting software you use today; you don't have to replace it.",
+                 'alt': "Budget overview in Trio Plan with a sample company's data",
+                 'mods': [('Versions & scenarios', 'A base budget with optimistic and cautious scenarios built on it, changing only what differs.'),
+                          ('Clear formulas', 'Excel-like formulas written once for all products, departments and months.'),
+                          ('Forecasts', 'Coming months estimated from your history: average, trend, seasonal or a growth rate, with the method shown.'),
+                          ('Budget collection', 'Each person gets their lines and a due date, then submits them to be approved or returned with a comment.'),
+                          ('Actual against plan', 'Reports by month and line with the variance, boards you arrange yourself, and export to Excel.'),
+                          ('Linked to your accounts', 'Reads actuals from Trio ERP, or from an Excel or CSV file exported by any accounting software.'),
+                          ('Ready industry models', 'A starting model for farming, contracting, restaurants, manufacturing, clinics and more, adapted to your company.'),
+                          ('Egyptian payroll', 'Salary tax and social insurance formulas inside the headcount plan.'),
+                          ('Privacy & rights', 'Lines such as salaries are seen only by those you choose, approved versions are locked, and every change is logged.')],
+                 'agree': ['The lines, departments and products you plan by',
+                           'Where actuals come from and how they are linked',
+                           'Number of users and what each may do',
+                           'Moving your current budget from Excel',
+                           'Training and support through the first budget cycle'],
+                 'msg': "I'd like to discuss Trio Plan for my company.\nCompany: \nActivity: \nCurrent accounting software: "},
+        'x': {'cta': 'Contact us to agree the details',
+              'see': 'What it does',
+              'at': 'We agree the details together',
+              'ap': "This program isn't sold online, because every company needs something different. We get in touch and agree on:",
+              'ht': 'How we start',
+              'steps': [('We learn your company', 'A call or a visit to see how you work and what you need.'),
+                        ('A written proposal', 'Scope, duration and cost, before any commitment.'),
+                        ('Setup and data', 'We prepare the program with your accounts and balances and check them with you.'),
+                        ('Training and follow-up', 'We train your team and stay with them after they start.')]}},
+ 'fr': {'erp': {'title': 'Trio ERP — système intégré pour les entreprises moyennes | Trio',
+                'desc': 'Trio ERP fonctionne sur le serveur de votre entreprise : comptabilité multi-sociétés, ventes, achats, stocks, trésorerie, RH et paie, immobilisations et rapports. '
+                        'Contactez-nous pour convenir des détails.',
+                'h1': 'Trio ERP — un seul système pour tous les services',
+                'lead': 'Comptabilité, ventes, achats, stocks et personnel dans un seul système. Il fonctionne sur un serveur dans votre entreprise et s’ouvre sur les postes du réseau, sans '
+                        'internet.',
+                'alt': 'Tableau de bord de Trio ERP avec les données d’une société d’exemple',
+                'mods': [('Comptabilité générale',
+                          'Plan comptable importé d’Excel, plusieurs sociétés, agences et devises, centres de coûts, clôture mensuelle, balance, compte de résultat et bilan.'),
+                         ('Ventes et clients', 'Devis, commandes, factures et retours, plafond de crédit par client, balance âgée, commissions et documents d’expédition export.'),
+                         ('Achats et fournisseurs', 'Commandes, factures et retours, relevé par fournisseur et échéances de vos dettes.'),
+                         ('Stocks', 'Entrepôts sur plusieurs sites, transferts, inventaires, coût moyen et alerte au seuil de commande.'),
+                         ('Caisse et banques', 'Encaissements et paiements, chèques reçus et émis, rapprochement bancaire.'),
+                         ('RH et paie', 'Présence et heures supplémentaires, congés validés par le responsable, avances échelonnées, paie mensuelle avec écriture et bulletins.'),
+                         ('Immobilisations', 'Registre des immobilisations et amortissement mensuel avec son écriture.'),
+                         ('Services et tâches', 'Organigramme, tâches et indicateurs, messagerie interne et archives.'),
+                         ('Droits et validations', 'Droits par rôle et par société, plafond de validation par utilisateur, journal des actions et sauvegarde quotidienne.')],
+                'agree': ['Les services par lesquels commencer',
+                          'Nombre d’utilisateurs, de postes, de sociétés et d’agences',
+                          'Reprise des comptes, articles et soldes d’ouverture',
+                          'Installation sur votre serveur et formation de chaque service',
+                          'Adaptations à votre activité et modalités d’assistance'],
+                'msg': 'Je souhaite discuter de Trio ERP pour mon entreprise.\nEntreprise : \nActivité : \nNombre d’utilisateurs : '},
+        'plan': {'title': 'Trio Plan — budgets, prévisions et planification financière | Trio',
+                 'desc': 'Trio Plan : budgets et planification avec votre logiciel comptable actuel. Versions, scénarios, formules, prévisions, collecte des budgets et comparaison au réalisé. '
+                         'Contactez-nous pour convenir des détails.',
+                 'h1': 'Trio Plan — le budget de votre entreprise en un seul endroit',
+                 'lead': 'Construisez le budget, collectez-le auprès des services et comparez-le au réalisé chaque mois. Il fonctionne avec votre logiciel comptable actuel, sans le remplacer. '
+                         'Interface en arabe et en anglais.',
+                 'alt': 'Aperçu du budget dans Trio Plan avec les données d’une société d’exemple',
+                 'mods': [('Versions et scénarios', 'Un budget de base et des scénarios optimistes ou prudents qui ne changent que ce qui diffère.'),
+                          ('Formules claires', 'Des formules proches d’Excel, écrites une fois pour tous les produits, services et mois.'),
+                          ('Prévisions', 'Les mois à venir estimés d’après votre historique : moyenne, tendance, saisonnalité ou croissance, avec la méthode affichée.'),
+                          ('Collecte du budget', 'Chacun reçoit ses lignes et son échéance, puis les soumet pour validation ou retour commenté.'),
+                          ('Réalisé et budget', 'Rapports par mois et par ligne avec les écarts, tableaux de bord à composer et export Excel.'),
+                          ('Relié à vos comptes', 'Lit le réalisé depuis Trio ERP ou un fichier Excel ou CSV de tout logiciel comptable.'),
+                          ('Modèles par secteur', 'Un modèle de départ pour l’agriculture, le BTP, la restauration, l’industrie, les cliniques et d’autres.'),
+                          ('Paie égyptienne', 'Formules d’impôt sur les salaires et d’assurances sociales dans le plan des effectifs.'),
+                          ('Confidentialité et droits', 'Les lignes comme les salaires ne sont vues que par les personnes choisies, et chaque modification est journalisée.')],
+                 'agree': ['Les lignes, services et produits de votre plan',
+                           'L’origine du réalisé et sa liaison',
+                           'Nombre d’utilisateurs et droits de chacun',
+                           'Reprise de votre budget Excel actuel',
+                           'Formation et suivi du premier cycle budgétaire'],
+                 'msg': 'Je souhaite discuter de Trio Plan pour mon entreprise.\nEntreprise : \nActivité : \nLogiciel comptable actuel : '},
+        'x': {'cta': 'Contactez-nous pour les détails',
+              'see': 'Ce qu’il fait',
+              'at': 'Nous convenons des détails ensemble',
+              'ap': 'Ce logiciel n’est pas vendu en ligne, car chaque entreprise a ses besoins. Nous vous contactons et convenons de :',
+              'ht': 'Comment commencer',
+              'steps': [('Comprendre votre entreprise', 'Un appel ou une visite pour voir votre façon de travailler.'),
+                        ('Une proposition écrite', 'Périmètre, durée et coût, avant tout engagement.'),
+                        ('Installation et données', 'Nous préparons le logiciel avec vos comptes et soldes et les vérifions avec vous.'),
+                        ('Formation et suivi', 'Nous formons votre équipe et l’accompagnons après le démarrage.')]}}}
+
 EXTRA = """.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;flex-wrap:wrap}
 .links{display:flex;gap:4px;flex-wrap:wrap;align-items:center}.links a{text-decoration:none;padding:6px 11px;border-radius:999px;font-size:15px;color:#d7e3f0}
 .links a.on,.links a:hover{background:rgba(255,255,255,.12);color:#fff}.lng a{font-size:13px;padding:4px 9px}
@@ -220,8 +329,7 @@ HOME = {
                f3_h="الخدمات المالية", f3_p="فريق Trio يعمل معك على:", f3_l=["الموازنات والتوقعات", "تقييم المنشآت ودراسات الجدوى", "لوحات متابعة لأرقامك", "تحليل البيانات والمبيعات"], f3_a="اطلب خدمة",
                f4_h="تحليل كرة القدم", f4_p="تقييم أداء اللاعبين، وتوقعات المباريات والدوري المبنية على بيانات الموسم.", f4_a="اعرف أكثر",
                f4_t=("المضيف", "تعادل", "الضيف"), f4_n="مثال توضيحي لشكل التوقع",
-               f5_t="Trio ERP · قريبًا", f5_h="نظام متكامل للشركات المتوسطة.", f5_a="سجّل اهتمامك",
-               f5_apps=[("acc", "المحاسبة"), ("buy", "المشتريات"), ("box", "المخازن"), ("team", "الموارد البشرية"), ("wallet", "الرواتب"), ("chart", "الموازنات"), ("branch", "الفروع"), ("doc", "التقارير")],
+               f5_t="Trio ERP", f5_h="نظام واحد لكل إدارات الشركة.", f5_a="تعرّف على البرنامج", f6_t="Trio Plan", f6_h="موازنة شركتك وتوقعاتها في مكان واحد.",
                why=[("off", "يعمل بدون إنترنت", "البيع لا يتوقف لو انقطع الاتصال."), ("lock", "بياناتك عندك", "لا نحتفظ بملفاتك ولا نشاركها."), ("wa", "دعم بالعربية", "تدريب وتواصل مباشر على واتساب.")],
                cap_h="تحدّث مع فريق Trio", cap_p="اكتب رقمك ونتواصل معك لنعرف نشاطك ونقترح الأنسب.", cap_in="رقم الهاتف", cap_b="تواصلوا معي", cap_msg="أريد التواصل مع فريق Trio. رقمي: ",
                ui=dict(k1="مبيعات اليوم", v1="18,420 ج.م", k2="الفواتير", v2="63", k3="أصناف أوشكت على النفاد", v3="7", rows=[("فاتورة 1042", "420 ج.م"), ("فاتورة 1041", "1,250 ج.م"), ("فاتورة 1040", "85 ج.م")],
@@ -237,8 +345,7 @@ HOME = {
                f3_h="Financial services", f3_p="The Trio team works with you on:", f3_l=["Budgets and forecasts", "Valuations and feasibility studies", "Dashboards for your numbers", "Data and sales analysis"], f3_a="Request a service",
                f4_h="Football analytics", f4_p="Player performance ratings, and match and league forecasts built on the season's data.", f4_a="Learn more",
                f4_t=("Home", "Draw", "Away"), f4_n="Illustrative example of a forecast",
-               f5_t="Trio ERP · coming soon", f5_h="An integrated system for mid-sized companies.", f5_a="Register interest",
-               f5_apps=[("acc", "Accounting"), ("buy", "Purchasing"), ("box", "Inventory"), ("team", "HR"), ("wallet", "Payroll"), ("chart", "Budgets"), ("branch", "Branches"), ("doc", "Reports")],
+               f5_t="Trio ERP", f5_h="One system for every department.", f5_a="See the program", f6_t="Trio Plan", f6_h="Your budget and forecasts in one place.",
                why=[("off", "Works offline", "Selling never stops when the connection drops."), ("lock", "Your data stays yours", "We don't keep or share your files."), ("wa", "Support that answers", "Training and direct WhatsApp contact.")],
                cap_h="Talk to the Trio team", cap_p="Leave your number and we'll get in touch to learn about your business and suggest the right fit.", cap_in="Phone number", cap_b="Contact me", cap_msg="I'd like to talk to the Trio team. My number: ",
                ui=dict(k1="Sales today", v1="EGP 18,420", k2="Invoices", v2="63", k3="Items running low", v3="7", rows=[("Invoice 1042", "EGP 420"), ("Invoice 1041", "EGP 1,250"), ("Invoice 1040", "EGP 85")],
@@ -254,8 +361,7 @@ HOME = {
                f3_h="Services financiers", f3_p="L’équipe Trio vous accompagne pour :", f3_l=["Budgets et prévisions", "Évaluations et études de faisabilité", "Tableaux de bord de vos chiffres", "Analyse de données et des ventes"], f3_a="Demander un service",
                f4_h="Analyse football", f4_p="Évaluation des joueurs et prévisions des matchs et du championnat à partir des données de la saison.", f4_a="En savoir plus",
                f4_t=("Domicile", "Nul", "Extérieur"), f4_n="Exemple illustratif de prévision",
-               f5_t="Trio ERP · bientôt", f5_h="Un système intégré pour les entreprises moyennes.", f5_a="Manifester votre intérêt",
-               f5_apps=[("acc", "Comptabilité"), ("buy", "Achats"), ("box", "Stocks"), ("team", "RH"), ("wallet", "Paie"), ("chart", "Budgets"), ("branch", "Agences"), ("doc", "Rapports")],
+               f5_t="Trio ERP", f5_h="Un seul système pour tous les services.", f5_a="Découvrir le logiciel", f6_t="Trio Plan", f6_h="Vos budgets et prévisions en un seul endroit.",
                why=[("off", "Fonctionne hors ligne", "Les ventes continuent même sans connexion."), ("lock", "Vos données restent à vous", "Nous ne gardons ni ne partageons vos fichiers."), ("wa", "Un support qui répond", "Formation et contact direct sur WhatsApp.")],
                cap_h="Parlez à l’équipe Trio", cap_p="Laissez votre numéro : nous vous contactons pour comprendre votre activité et proposer la bonne solution.", cap_in="Numéro de téléphone", cap_b="Me contacter", cap_msg="Je souhaite parler à l’équipe Trio. Mon numéro : ",
                ui=dict(k1="Ventes du jour", v1="18 420 EGP", k2="Factures", v2="63", k3="Articles bientôt épuisés", v3="7", rows=[("Facture 1042", "420 EGP"), ("Facture 1041", "1 250 EGP"), ("Facture 1040", "85 EGP")],
@@ -280,7 +386,7 @@ def head(lg, x, title, desc, path, ld, v2=True):
 <meta property="og:image" content="{SITE}/promo.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#04203f"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={FONTS[lg]}&display=swap">
-{style}<link rel="stylesheet" href="/assets/trio.css?v=2"><script src="/assets/acct.js?v=2" defer></script><script src="/assets/lang.js?v=3" defer></script><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script></head><body{' class="v2"' if v2 else ''}>"""
+{style}<link rel="stylesheet" href="/assets/trio.css?v=3"><script src="/assets/acct.js?v=2" defer></script><script src="/assets/lang.js?v=3" defer></script><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script></head><body{' class="v2"' if v2 else ''}>"""
 
 
 def wa(text):
@@ -306,7 +412,6 @@ def home(lg, x):
     tiles = "".join(f'<a class="tile" href="{t if lg == "ar" else pre + t}">{ico(i)}<span>{E(n)}</span></a>' for i, n, t in c["tiles"])
     ratios = "".join(f'<div class="rr"><span>{E(a)}</span><i><b style="width:{w}%"></b></i><em>{E(v)}</em></div>' for a, v, w in ui["r"])
     lst = "".join(f"<li>{ico('check', 'ti s')}{E(t)}</li>" for t in c["f3_l"])
-    apps = "".join(f'<div class="app">{ico(i)}<span>{E(n)}</span></div>' for i, n in c["f5_apps"])
     why = "".join(f'<div class="w">{ico(i)}<div><b>{E(t)}</b><span>{E(d)}</span></div></div>' for i, t, d in c["why"])
     p1, p2, p3 = ("52٪", "26٪", "22٪") if lg == "ar" else (("52 %", "26 %", "22 %") if lg == "fr" else ("52%", "26%", "22%"))
     kp3 = (f'<div><small>{E(ui["k1"])}</small><strong>{E(ui["v1"])}</strong></div><div><small>{E(ui["k2"])}</small><strong>{E(ui["v2"])}</strong></div>'
@@ -323,26 +428,42 @@ def home(lg, x):
             f'<div class="two"><div class="card cream"><span class="eb">{ico("brief", "ti s")}{E(c["f3_h"])}</span><h3>{E(c["f3_p"])}</h3><ul class="tk">{lst}</ul><a class="tb dark" href="{wa(c["f3_h"])}" rel="noopener">{E(c["f3_a"])}</a></div>'
             f'<div class="card navy"><span class="eb">{ico("ball", "ti s")}{E(c["f4_h"])}</span><h3>{E(c["f4_p"])}</h3><div class="match"><div class="tm"><b>{E(c["f4_t"][0])}</b><span>{p1}</span></div><div class="tm d"><b>{E(c["f4_t"][1])}</b><span>{p2}</span></div><div class="tm"><b>{E(c["f4_t"][2])}</b><span>{p3}</span></div></div>'
             f'<div class="bar3"><i style="flex:52"></i><i style="flex:26"></i><i style="flex:22"></i></div><p class="note">{E(c["f4_n"])}</p><a class="tb light" href="{pre}/services/">{E(c["f4_a"])}</a></div></div>'
-            f'<div class="card line erp"><div><span class="eb">{ico("grid", "ti s")}{E(c["f5_t"])}</span><h2>{E(c["f5_h"])}</h2><a class="tb outline" href="{pre}/erp/">{E(c["f5_a"])}</a></div><div class="apps">{apps}</div></div>'
+            f'<div class="two">' + "".join(f'<div class="card line pc"><span class="eb">{ico(i, "ti s")}{E(t)}</span><h3>{E(d)}</h3><img src="/img/trio-{k}-{"ar" if lg == "ar" else "en"}.webp" width="1200" height="{hh}" alt="" loading="lazy"><a class="tb outline" href="{pre}/{k}/">{E(c["f5_a"])}</a></div>' for k, i, t, d, hh in (("erp", "grid", c["f5_t"], c["f5_h"], 667 if lg == "ar" else 628), ("plan", "chart", c["f6_t"], c["f6_h"], 701 if lg == "ar" else 628))) + '</div>'
             f'<div class="why">{why}</div>'
             f'<div class="card navy cap"><div><h2>{E(c["cap_h"])}</h2><p>{E(c["cap_p"])}</p></div><form onsubmit="{E(capjs)}"><input name="p" type="tel" inputmode="tel" autocomplete="tel" placeholder="{E(c["cap_in"])}" aria-label="{E(c["cap_in"])}" required><button class="tb light" type="submit">{E(c["cap_b"])}</button></form></div>'
             f'</div></main>')
     return head(lg, x, h["title"], h["desc"], "/", org) + ret + nav(lg, x, "home", "/") + body + foot(x, lg)
 
 
-ERP_ICONS = ["acc", "buy", "box", "cart", "team", "chart"]
+MOD_ICONS = {"erp": ["acc", "cart", "buy", "box", "wallet", "team", "brief", "branch", "lock"], "plan": ["branch", "doc", "chart", "team", "acc", "grid", "brief", "wallet", "lock"]}
 SVC_ICONS = ["chart", "grid", "doc", "ball"]
 
 
+def product(lg, x, key):
+    """A program offered as a service: what it does, how we start, and what is agreed. No price and no online purchase."""
+    e, c = PROD[lg][key], PROD[lg]["x"]
+    name, path = {"erp": ("Trio ERP", "/erp/"), "plan": ("Trio Plan", "/plan/")}[key]
+    img, h = f"/img/trio-{key}-{'ar' if lg == 'ar' else 'en'}.webp", {("erp", "ar"): 667, ("erp", "en"): 628, ("plan", "ar"): 701, ("plan", "en"): 628}[(key, "ar" if lg == "ar" else "en")]
+    ld = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": name, "applicationCategory": "BusinessApplication", "operatingSystem": "Windows",
+          "description": e["desc"], "publisher": {"@id": f"{SITE}/#org"}, "url": f"{SITE}{'' if lg == 'ar' else '/' + lg}{path}"}
+    mods = "".join(f'<div class="mod">{ico(i)}<h3>{E(t)}</h3><p>{E(d)}</p></div>' for i, (t, d) in zip(MOD_ICONS[key], e["mods"]))
+    steps = "".join(f'<li><b>{E(t)}</b><span>{E(d)}</span></li>' for t, d in c["steps"])
+    agree = "".join(f"<li>{ico('check', 'ti s')}{E(t)}</li>" for t in e["agree"])
+    btn = f'<a class="tb light" href="{wa(e["msg"])}" rel="noopener">{E(c["cta"])}</a>'
+    return (head(lg, x, e["title"], e["desc"], path, ld) + nav(lg, x, key, path) +
+            f'<section class="hero shot"><div class="tin"><div class="copy"><h1>{E(e["h1"])}</h1><p>{E(e["lead"])}</p><div class="ctas">{btn}<a class="tb ghost" href="#mods">{E(c["see"])}</a></div></div>'
+            f'<img src="{img}" width="1200" height="{h}" alt="{E(e["alt"])}" fetchpriority="high"></div></section>'
+            f'<main class="sec"><div class="tin"><div class="mods" id="mods">{mods}</div>'
+            f'<div class="card line"><h2>{E(c["ht"])}</h2><ol class="steps">{steps}</ol></div>'
+            f'<div class="card navy split"><div><h2>{E(c["at"])}</h2><p>{E(c["ap"])}</p>{btn}</div><ul class="tk">{agree}</ul></div></div></main>' + foot(x, lg))
+
+
 def erp(lg, x):
-    e = x["erp"]
-    ld = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Trio ERP", "applicationCategory": "BusinessApplication",
-          "description": e["desc"], "publisher": {"@id": f"{SITE}/#org"}, "url": f"{SITE}{'' if lg == 'ar' else '/' + lg}/erp/"}
-    mods = "".join(f'<div class="mod">{ico(i)}<h3>{E(t)}</h3><p>{E(d)}</p></div>' for i, (t, d) in zip(ERP_ICONS, e["mods"]))
-    return (head(lg, x, e["title"], e["desc"], "/erp/", ld) + nav(lg, x, "erp", "/erp/") +
-            f'<section class="hero solo"><div class="tin"><div class="copy"><h1>{E(e["h1"])}<span class="soonb">{E(x["soon"])}</span></h1><p>{E(e["lead"])}</p><div class="ctas"><a class="tb light" href="{wa(e["regmsg"])}" rel="noopener">{E(e["reg"])}</a></div></div></div></section>'
-            f'<main class="sec"><div class="tin"><div class="mods">{mods}</div>'
-            f'<div class="card navy cap"><div><h2>{E(e["reg"])}</h2><p>{E(e["lead"])}</p></div><div><a class="tb light" href="{wa(e["regmsg"])}" rel="noopener">{E(x["ask"])}</a></div></div></div></main>' + foot(x, lg))
+    return product(lg, x, "erp")
+
+
+def plan(lg, x):
+    return product(lg, x, "plan")
 
 
 def services(lg, x):
@@ -369,7 +490,7 @@ def sitemap():
     p = ROOT / "sitemap.xml"
     s = p.read_text(encoding="utf-8")
     today = dt.date.today().isoformat()
-    paths = [f"{pre}{q}" for pre in ("", "/en", "/fr") for q in ("/", "/business/", "/erp/", "/services/")] + ["/tools/", "/en/tools/", "/fr/tools/", "/football/", "/en/football/", "/fr/football/"]
+    paths = [f"{pre}{q}" for pre in ("", "/en", "/fr") for q in ("/", "/business/", "/erp/", "/plan/", "/services/")] + ["/tools/", "/en/tools/", "/fr/tools/", "/football/", "/en/football/", "/fr/football/"]
     for q in paths:
         s = re.sub(r"\s*<url><loc>" + re.escape(SITE + q) + r"</loc>.*?</url>", "", s, flags=re.S)
     add = "".join(f"<url><loc>{SITE}{q}</loc><lastmod>{today}</lastmod><priority>{'1.0' if q in ('/', '/business/') else '0.8'}</priority></url>\n" for q in paths)
@@ -379,7 +500,7 @@ def sitemap():
 if __name__ == "__main__":
     for lg, x in T.items():
         base = ROOT if lg == "ar" else ROOT / lg
-        for sub, fn in (("", home), ("erp", erp), ("services", services)):
+        for sub, fn in (("", home), ("erp", erp), ("plan", plan), ("services", services)):
             d = base / sub if sub else base
             d.mkdir(parents=True, exist_ok=True)
             (d / "index.html").write_text(fn(lg, x), encoding="utf-8")
