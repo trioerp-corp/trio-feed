@@ -490,7 +490,7 @@ def sitemap():
     p = ROOT / "sitemap.xml"
     s = p.read_text(encoding="utf-8")
     today = dt.date.today().isoformat()
-    paths = [f"{pre}{q}" for pre in ("", "/en", "/fr") for q in ("/", "/business/", "/erp/", "/plan/", "/services/")] + ["/tools/", "/en/tools/", "/fr/tools/", "/football/", "/en/football/", "/fr/football/"]
+    paths = [f"{pre}{q}" for pre in ("", "/en", "/fr") for q in ("/", "/business/", "/erp/", "/plan/", "/services/")] + ["/tools/", "/en/tools/", "/fr/tools/", "/football/", "/en/football/", "/fr/football/", "/football/compare/", "/en/football/compare/", "/fr/football/compare/"]
     for q in paths:
         s = re.sub(r"\s*<url><loc>" + re.escape(SITE + q) + r"</loc>.*?</url>", "", s, flags=re.S)
     add = "".join(f"<url><loc>{SITE}{q}</loc><lastmod>{today}</lastmod><priority>{'1.0' if q in ('/', '/business/') else '0.8'}</priority></url>\n" for q in paths)
