@@ -88,7 +88,7 @@ var X=window.FC({},LG);
 function dt(s){try{return new Date(s).toLocaleDateString(LG==="ar"?"ar-EG-u-nu-latn":LG,{day:"numeric",month:"short",year:"numeric"})}catch(e){return s}}
 /* a photograph shows only when one with permission is in /football/photos/ (see docs/PHOTOS.md); otherwise the club shirt */
 function face(p,coach,color){$("pface").innerHTML=X.shirt(color,coach?"":p.num>0?p.num:"",108);
- fetch("/football/photos/photos.json").then(function(r){return r.ok?r.json():{}}).then(function(o){var x=o[p.id];if(!x||!/^[\w.-]+$/.test(x.file))return;var i=new Image();i.alt=$("pname").textContent;i.onload=function(){$("pface").appendChild(i);if(x.credit)$("pcred").textContent=x.credit};i.src="/football/photos/"+x.file}).catch(function(){})}
+ fetch("/football/photos/photos.json").then(function(r){return r.ok?r.json():{}}).then(function(o){var x=o[p.id];if(!x||!/^[\w.-]+$/.test(x.file))return;var i=new Image();i.alt=$("pname").textContent;i.onload=function(){$("pface").appendChild(i);if(x.credit){var c=$("pcred");c.textContent="";var t=c;if(/^https:\/\//.test(x.link||"")){t=document.createElement("a");t.href=x.link;t.rel="noopener";t.target="_blank";t.style.color="inherit";c.appendChild(t)}t.textContent=x.credit}};i.src="/football/photos/"+x.file}).catch(function(){})}
 function render(p,team,color){var nm=LG==="ar"?(p.name_ar||p.name):p.name,coach=p.pos===0;document.title=nm+" — "+document.title;
  $("pname").textContent=nm;face(p,coach,color);
  var role=LG==="ar"?(p.role_ar||p.role):LG==="fr"?(RF[p.role]||p.role):p.role;$("psub").textContent=(coach?L.coach:(role||""))+(team?" · "+team:"");
