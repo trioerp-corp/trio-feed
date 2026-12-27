@@ -1886,9 +1886,62 @@ const anGet = async (env, id) => JSON.parse((await env.ACC.get("aj:" + id)) || "
 const anPut = (env, j) => env.ACC.put("aj:" + j.id, JSON.stringify(j), { expirationTtl: AN_KEEP });
 const anPub = (j) => ({ id: j.id, kind: j.kind, kind_ar: AN_KINDS[j.kind], name: j.name, status: j.status, created: j.created, done: j.done || "", error: j.error || "", files: Object.keys(j.files || {}) });
 // ---- 1.31 football forecasts: trio-core's football-data.yml posts the JSON (GitHub OIDC), the site reads it
+// ---- 1.32 live matches: read when a visitor asks, kept 15 seconds, nothing stored. Only our competitions, only GET.
+const LV_COMPS = [552, 553, 624, 627, 5595, 7808], LV_MEM = new Map(), LV_KEEP = 15000;
+const LV_STATS = [10, 76, 3, 4, 5, 24, 36, 146, 8, 9, 12, 21, 19, 80, 52, 54, 150, 51, 41, 23, 1, 2];
+async function lvGet(path, q) {
+  const u = "https://webws.365scores.com/web/" + path + "/?" + new URLSearchParams({ appTypeId: "5", langId: "1", timezoneName: "UTC", userCountryId: "131", ...q });
+  const r = await fetch(u, { headers: { Accept: "application/json", Origin: "https://www.365scores.com", Referer: "https://www.365scores.com/" }, cf: { cacheTtl: 10, cacheEverything: true }, signal: AbortSignal.timeout(7000) });
+  if (!r.ok) throw new Error("live " + r.status);
+  return r.json();
+}
+async function lvKeep(key, make) { // one reading for everybody; an old one (up to 5 minutes) if the source is down
+  const h = LV_MEM.get(key);
+  if (h && Date.now() - h.at < LV_KEEP) return h.v;
+  try { const v = await make(); if (LV_MEM.size > 60) LV_MEM.clear(); LV_MEM.set(key, { at: Date.now(), v }); return v; }
+  catch (e) { if (h && Date.now() - h.at < 300000) return h.v; throw e; }
+}
+const lvNum = (v) => { const x = parseFloat(v); return Number.isFinite(x) && x >= 0 ? x : null; };
+function lvRow(g) {
+  const h = g.homeCompetitor || {}, a = g.awayCompetitor || {}, t = String(g.statusText || "");
+  const ph = g.statusGroup === 4 ? "end" : /half ?-?time|^ht$/i.test(t) ? "ht" : /1st|first/i.test(t) ? "1" : /2nd|second/i.test(t) ? "2" : /pen/i.test(t) ? "pen" : /extra|^et/i.test(t) ? "et" : "x";
+  return { id: g.id, ph, t: Math.max(0, Math.round(g.gameTime || 0)), d: String(g.gameTimeDisplay || "").replace(/[^0-9+]/g, "").slice(0, 6), s: [lvNum(h.score), lvNum(a.score)], r: [h.redCards || 0, a.redCards || 0] };
+}
+const lvList = () => lvKeep("list", async () => ({ at: new Date().toISOString(),
+  games: ((await lvGet("games/current", { competitions: LV_COMPS.join(",") })).games || []).filter((g) => LV_COMPS.includes(g.competitionId) && (g.statusGroup === 3 || g.statusGroup === 4)).map(lvRow).filter((g) => g.s[0] !== null && g.s[1] !== null) }));
+const lvGame = (id) => lvKeep("g" + id, async () => {
+  const [ga, ge, st] = await Promise.all([lvGet("game", { gameId: id, langId: "27" }), lvGet("game", { gameId: id }), lvGet("game/stats", { games: id }).catch(() => ({}))]);
+  const g = ge.game, en = {}, who = {}, people = {}, side = {};
+  if (!LV_COMPS.includes(g.competitionId)) throw new Error("competition");
+  side[g.homeCompetitor.id] = 0; side[g.awayCompetitor.id] = 1;
+  for (const m of g.members || []) en[m.id] = m.name;
+  for (const m of ga.game.members || []) { const p = m.athleteId || -m.id; who[m.id] = p; people[p] = [en[m.id] || m.name, m.name, m.jerseyNumber > 0 ? m.jerseyNumber : null]; }
+  const kinds = { 1: "g", 2: "y", 3: "r", 12: "w", 1000: "s" }, goals = { 2: "og", 3: "p" }, events = [], used = {};
+  for (const e of g.events || []) {
+    const t = e.eventType || {}; let k = kinds[t.id]; if (!k) continue; if (k === "g") k = goals[t.subTypeId] || "g";
+    const x = { m: Math.round(e.gameTime || 0), k, t: side[e.competitorId] || 0, p: who[e.playerId] ?? null };
+    if (e.addedTime) x.x = Math.round(e.addedTime);
+    if (e.extraPlayers && e.extraPlayers.length) x.q = who[e.extraPlayers[0]] ?? null;
+    events.push(x);
+  }
+  const shots = ((g.chartEvents || {}).events || []).map((s) => ({ t: s.competitorNum === 1 ? 0 : 1, m: s.time, xg: lvNum(s.xg), l: s.line, w: s.side, o: (s.outcome || {}).id, p: who[s.playerId] ?? null }));
+  for (const x of [...events, ...shots]) for (const p of [x.p, x.q]) if (p != null && people[p]) used[p] = people[p];
+  const by = {}; for (const s of st.statistics || []) if (LV_STATS.includes(s.id) && s.competitorId in side) (by[s.id] = by[s.id] || [null, null])[side[s.competitorId]] = s.value;
+  const row = lvRow(g); row.r = [0, 1].map((i) => events.filter((e) => e.k === "r" && e.t === i).length);
+  return { ...row, at: new Date().toISOString(), events, shots, people: used, stats: LV_STATS.filter((k) => by[k]).map((k) => [k, ...by[k]]) };
+});
+async function lvRoutes(key) {
+  try {
+    const list = await lvList(), m = /^live-(\d{1,9})$/.exec(key);
+    let v = list;
+    if (m) { if (!list.games.some((g) => String(g.id) === m[1])) return err("غير موجود", 404); v = await lvGame(m[1]); }
+    return new Response(JSON.stringify(v), { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=15", ...cors } });
+  } catch (e) { return err("الخدمة غير متاحة الآن — حاول بعد قليل", 503); }
+}
 async function fcRoutes(req, env, url) {
   const key = url.pathname.slice(4); // after /fc/
   if (!/^[a-z0-9.\-]{1,40}$/.test(key)) return err("غير موجود", 404);
+  if (req.method === "GET" && /^live(-\d{1,9})?$/.test(key)) return lvRoutes(key);
   if (req.method === "GET") {
     const v = await env.ACC.get("fc:" + key);
     if (!v) return err("غير موجود", 404);
