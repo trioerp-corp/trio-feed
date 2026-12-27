@@ -61,7 +61,7 @@ M = {  # match centre, tables, leaders, transfers, news and the forecasts' recor
                desc="جدول مباريات الدوري المصري والكؤوس وأبطال أفريقيا حتى نهاية الموسم، والترتيب والهدافون والتشكيلات والانتقالات، ونسبة فوز كل فريق في كل مباراة. يتحدث عدة مرات يوميًا.",
                h1="الدوري المصري: المباريات والترتيب والتوقعات", lead="كل مباريات الموسم وتفاصيلها، والهدافون والانتقالات، ونسبة فوز كل فريق في كل مباراة قادمة.",
                nav=[("matches", "المباريات"), ("table", "الترتيب"), ("leaders", "الأرقام"), ("strength", "قوة الفرق"), ("moves", "الانتقالات"), ("news", "الأخبار"), ("record", "سجل توقعاتنا")],
-               club="ناديك", club_p="اختر ناديك لتظهر مباراته القادمة هنا كل مرة.", club_s="اختر النادي", club_go="بطاقة النادي", club_next="المباراة القادمة", club_last="آخر نتيجة",
+               club="ناديك", now="مباريات جارية الآن", club_p="اختر ناديك لتظهر مباراته القادمة هنا كل مرة.", club_s="اختر النادي", club_go="بطاقة النادي", club_next="المباراة القادمة", club_last="آخر نتيجة",
                mt="مباريات الموسم", prev="الجولة السابقة", nxt="الجولة التالية", coming="القادمة", finished="المنتهية", groups="المجموعات",
                tt="الترتيب", tabs=[("proj", "المتوقع"), ("all", "الحالي"), ("h", "على ملعبه"), ("a", "خارج ملعبه"), ("last", "آخر 5"), ("run", "صعوبة الباقي")],
                run_n="متوسط قوة المنافسين في المباريات الباقية من المرحلة الأولى. الأصعب أولًا.", run_c=("الباقي", "على ملعبه", "الصعوبة"), all_n="ترتيب المرحلة الأولى حتى الآن.",
@@ -77,7 +77,7 @@ M = {  # match centre, tables, leaders, transfers, news and the forecasts' recor
                desc="Every Egyptian Premier League, cup and CAF fixture to the end of the season, with the table, top scorers, line-ups, transfers and each team's chances in every match. Updated several times a day.",
                h1="Egyptian Premier League: fixtures, table and predictions", lead="Every match of the season and its details, top scorers and transfers, and each team’s chances in every match to come.",
                nav=[("matches", "Matches"), ("table", "Table"), ("leaders", "Stats"), ("strength", "Team strength"), ("moves", "Transfers"), ("news", "News"), ("record", "Our record")],
-               club="Your club", club_p="Pick your club and its next match will show here every time.", club_s="Pick a club", club_go="Club card", club_next="Next match", club_last="Last result",
+               club="Your club", now="Being played now", club_p="Pick your club and its next match will show here every time.", club_s="Pick a club", club_go="Club card", club_next="Next match", club_last="Last result",
                mt="The season’s matches", prev="Previous round", nxt="Next round", coming="Coming up", finished="Finished", groups="Groups",
                tt="Table", tabs=[("proj", "Projected"), ("all", "Now"), ("h", "Home"), ("a", "Away"), ("last", "Last 5"), ("run", "Run-in")],
                run_n="Average strength of the opponents left in the first stage, hardest first.", run_c=("Left", "At home", "Difficulty"), all_n="First-stage table so far.",
@@ -90,7 +90,7 @@ M = {  # match centre, tables, leaders, transfers, news and the forecasts' recor
                desc="Tous les matchs du championnat d’Égypte, des coupes et des compétitions CAF jusqu’à la fin de la saison, avec classement, buteurs, compositions, transferts et probabilités de chaque match.",
                h1="Championnat d’Égypte : calendrier, classement et pronostics", lead="Tous les matchs de la saison et leurs détails, les buteurs et les transferts, et les chances de chaque équipe dans chaque match à venir.",
                nav=[("matches", "Matchs"), ("table", "Classement"), ("leaders", "Statistiques"), ("strength", "Force"), ("moves", "Transferts"), ("news", "Actualités"), ("record", "Notre bilan")],
-               club="Votre club", club_p="Choisissez votre club : son prochain match s’affichera ici à chaque visite.", club_s="Choisir un club", club_go="Fiche du club", club_next="Prochain match", club_last="Dernier résultat",
+               club="Votre club", now="Matchs en cours", club_p="Choisissez votre club : son prochain match s’affichera ici à chaque visite.", club_s="Choisir un club", club_go="Fiche du club", club_next="Prochain match", club_last="Dernier résultat",
                mt="Les matchs de la saison", prev="Journée précédente", nxt="Journée suivante", coming="À venir", finished="Terminés", groups="Groupes",
                tt="Classement", tabs=[("proj", "Projeté"), ("all", "Actuel"), ("h", "Domicile"), ("a", "Extérieur"), ("last", "5 derniers"), ("run", "Fin de parcours")],
                run_n="Force moyenne des adversaires restants de la première phase, du plus dur au plus facile.", run_c=("Restants", "À domicile", "Difficulté"), all_n="Classement de la première phase à ce jour.",
@@ -220,7 +220,7 @@ function record(){var t=S.track;if(!t||t.n<20){$("record").style.display="none";
 F.ready(function(){Promise.all([F.season(),F.get("eg"),F.get("league",1)]).then(function(x){S=x[0];E=x[1];G=x[2];
   $("upd").textContent=L.upd+": "+F.fmt(E.updated.replace("Z","").slice(0,16),{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
   club();var cs=["eg.1","caf.cl","caf.cc","eg.cup","eg.lcup","eg.super"].filter(function(k){return S.games.some(function(g){return g.c===k})});
-  F.chips($("mcomp"),cs.map(function(k){return [k,C.comps[k]]}),"eg.1",matches);matches("eg.1");
+  F.chips($("mcomp"),cs.map(function(k){return [k,C.comps[k]]}),"eg.1",matches);matches("eg.1");var now=function(){var a=S.games.filter(function(g){return g.lv});$("livec").style.display=a.length?"":"none";$("live").innerHTML=a.map(function(g){return F.row(g)}).join("");club()};F.live(now);
   F.chips($("ttab"),L.tabs,"proj",tables);tables("proj");picks(E);leaders();moves();news();record()}).catch(function(e){$("mlist").innerHTML='<p class="sk">'+esc(C.fail)+"</p>";$("tbl").innerHTML="";$("upd").textContent=C.fail;if(window.console)console.error(e)})});
 })();
 """
@@ -238,6 +238,7 @@ def page(lg):
     body = (f'<section class="hero solo"><div class="tin"><div class="copy"><h1>{s["h1"]}</h1><p>{s["lead"]}</p><p class="fc-up" id="upd">{s["load"]}</p></div></div></section>'
             f'<nav class="snav" aria-label="{s["h1"]}"><div class="tin">{"".join(f"""<a href="#{k}">{t}</a>""" for k, t in s["nav"])}</div></nav>'
             f'<main class="sec"><div class="tin">'
+            f'<div class="card line" id="livec" style="display:none"><h2>{s["now"]}</h2><div id="live"></div></div>'
             f'<div class="card cream club"><div id="clubshirt"></div><div><div class="ctop"><h3 style="margin:0">{s["club"]}</h3><select class="fselect" id="clubsel" aria-label="{s["club"]}"></select><a class="tb outline" id="clubgo" href="#" style="display:none">{s["club_go"]}</a></div><div id="clubout"></div></div></div>'
             f'<div class="card line" id="matches"><h2>{s["mt"]}</h2><div class="chips" id="mcomp"></div><div id="mlist">{sk}</div></div>'
             f'<div class="card line" id="table"><h2>{s["tt"]}</h2><div class="chips" id="ttab"></div><p class="fc-src" id="tnote"></p><div class="fc-wrap" id="tbl">{sk}</div></div>'

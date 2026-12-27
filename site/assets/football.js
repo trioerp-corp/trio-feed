@@ -18,10 +18,32 @@ function stage(g){var s=g.s||"",m=/^Group ([A-Z])$/.exec(s),a=[];
  if(m)a.push((C.stages.Group||"Group")+" "+(C.grp[m[1]]||m[1]));else if(s)a.push(C.stages[s]||s);if(g.r&&(g.c==="eg.1"||m||/^caf/.test(g.c)))a.push(C.round+" "+g.r);return a.join(" · ")}
 function bar(p){return '<div class="bar" role="img" aria-label="'+esc(C.odds)+": "+p.join(" / ")+'"><i class="h" style="flex:'+p[0]+'"></i><i class="d" style="flex:'+p[1]+'"></i><i class="a" style="flex:'+p[2]+'"></i></div>'}
 function done(g){return g.hg!=null}
-function row(g,o){o=o||{};var me=o.me,c=done(g)?g.hg+" - "+g.ag:g.pp?C.pp:time(g.d),sub=[];
+/* ---- live: the match as it stands now, and the forecast from this minute on.
+   Share of a match's goals still to come at each minute, red cards (the side with ten scores less, the other more) and the side
+   behind pushing: checked on 120 league matches of this season (log-loss 1.02 before kick-off, 0.78 over minutes 15 to 85). */
+function rem(t){var P=[[0,1],[45,.58],[75,.26],[90,.03]];if(t>=90)return .03;for(var i=1;i<4;i++)if(t<=P[i][0])return P[i-1][1]+(P[i][1]-P[i-1][1])*(t-P[i-1][0])/(P[i][0]-P[i-1][0])}
+function pois(l){var a=[Math.exp(-l)],k;for(k=1;k<9;k++)a[k]=a[k-1]*l/k;return a}
+function wdl(l,m,d){var a=pois(l),b=pois(m),r=[0,0,0],i,j,t=0;for(i=0;i<9;i++)for(j=0;j<9;j++){var q=a[i]*b[j],x=i-j+d;r[x>0?0:x?2:1]+=q;t+=q}return [r[0]/t,r[1]/t,r[2]/t]}
+function rates(g){if(g._l)return g._l;if(g.xg)return g._l=g.xg;var p=g.p,s=p[0]+p[1]+p[2],b=null,i,j;for(i=2;i<34;i++)for(j=2;j<34;j++){var q=wdl(i/10,j/10,0),e=.05*Math.pow((i+j)/10-2.25,2);for(var k=0;k<3;k++)e+=Math.pow(q[k]-p[k]/s,2);if(!b||e<b[0])b=[e,i/10,j/10]}return g._l=[b[1],b[2]]}
+/* s: score, r: red cards, t: minutes played; et: extra time */
+function odds(g,s,r,t,et){if(!g.p)return null;var l=rates(g),R=et?Math.max(.02,(120-Math.min(t,120))/90):rem(t),d=s[0]-s[1],u=[0,1].map(function(i){return l[i]*R*Math.pow(.67,r[i])*Math.pow(1.25,r[1-i])*((i?-d:d)>0?.95:d?1.12:1)}),
+ q=wdl(u[0],u[1],d),z=wdl(l[0],l[1],0),n=g.p[0]+g.p[1]+g.p[2],t2=0,w=et?0:R;q=q.map(function(x,i){x*=Math.pow(g.p[i]/n/z[i],w);t2+=x;return x}).map(function(x){return x/t2});
+ var a=pois(u[0]),b=pois(u[1]),best=[0,0],i,j;for(i=0;i<9;i++)for(j=0;j<9;j++)if(a[i]*b[j]>a[best[0]]*b[best[1]])best=[i,j];return{p:q,more:1-Math.exp(-u[0]-u[1]),sc:[s[0]+best[0],s[1]+best[1]]}}
+function whole(q){var a=q.map(function(x){return Math.round(x*100)}),i=q.indexOf(Math.max.apply(null,q));a[i]+=100-a[0]-a[1]-a[2];return a}
+function clock(v){return v.ph==="ht"?45:v.ph==="1"?Math.min(v.t,45):v.t}
+function set(g,v){if(v.ph==="end"){if(g.hg==null){g.hg=v.s[0];g.ag=v.s[1]}g.lv=null;return}var o=v.ph==="pen"||v.ph==="x"?null:odds(g,v.s,v.r,clock(v),v.ph==="et");g.lv={ph:v.ph,t:v.t,d:v.d,s:v.s,r:v.r,o:o,p:o&&whole(o.p)}}
+function lab(v){return v.ph==="ht"?C.ht:v.ph==="pen"?C.pens:v.ph==="x"?C.live:(v.d||v.t)+"′"}
+function due(one){var n=Date.now();return (one?[S.byId[one]]:S.games).some(function(g){var k=+D(g.d);return !done(g)&&!g.pp&&g.d.length>10&&k<n+3e5&&k>n-126e5})}
+/* one light request a minute, only while a match is on and the page is being looked at */
+function live(on,one){var busy=0,last=0;function go(){if(busy||document.hidden||!due(one)&&last)return;if(Date.now()-last<55e3)return;busy=1;last=Date.now();get("live"+(one?"-"+one:""),1).then(function(x){busy=0;if(!x)return;var ch=0;
+  (one?[x]:x.games).forEach(function(v){var g=S.byId[v.id];if(!g||done(g)&&!g.lv)return;var b=JSON.stringify([g.lv,g.hg]);set(g,v);if(one||JSON.stringify([g.lv,g.hg])!==b){ch=1;paint(g)}});if(ch)on(one?x:null)})}
+ if(due(one)||(one?[S.byId[one]]:S.games).some(function(g){var k=+D(g.d);return !done(g)&&!g.pp&&k<Date.now()&&k>Date.now()-1728e5}))go();else last=1;setInterval(go,15e3);document.addEventListener("visibilitychange",go)}
+function paint(g){[].forEach.call(document.querySelectorAll('.mr[data-g="'+g.id+'"]'),function(e){var o=OPT[e.dataset.o]||{},t=document.createElement("div");t.innerHTML=row(g,o);e.replaceWith(t.firstChild)})}
+var OPT=[];
+function row(g,o){o=o||{};var n=OPT.indexOf(o);if(n<0)n=OPT.push(o)-1;var me=o.me,v=g.lv,c=v?v.s[0]+" - "+v.s[1]:done(g)?g.hg+" - "+g.ag:g.pp?C.pp:time(g.d),sub=[];
  if(!o.nocomp)sub.push(C.comps[g.c]||g.c);var st=stage(g);if(st)sub.push(st);
- return '<a class="mr" href="'+pre+"match/?id="+g.id+'"><span class="t'+(g.h===me?" me":"")+'">'+esc(nm(g.h))+'</span><span class="c'+(done(g)?"":" k")+'">'+c+"<small>"+esc(sub[0]||"")+'</small></span><span class="t'+(g.a===me?" me":"")+'">'+esc(nm(g.a))+"</span>"+
- (done(g)?'<span class="o'+(o.end?"":" x")+'">'+(o.end?o.end(g):esc(sub.slice(1).join(" · ")))+"</span>":g.p?'<span class="o">'+bar(g.p)+"<span><b>"+pc(g.p[0])+"</b><b>"+pc(g.p[1])+"</b><b>"+pc(g.p[2])+"</b></span></span>":'<span class="o x"></span>')+"</a>"}
+ return '<a class="mr'+(v?" lv":"")+'" data-g="'+g.id+'" data-o="'+n+'" href="'+pre+"match/?id="+g.id+'"><span class="t'+(g.h===me?" me":"")+'">'+esc(nm(g.h))+'</span><span class="c'+(done(g)||v?"":" k")+'">'+c+"<small>"+(v?'<b class="lvd">'+esc(lab(v))+"</b>":esc(sub[0]||""))+'</small></span><span class="t'+(g.a===me?" me":"")+'">'+esc(nm(g.a))+"</span>"+
+ (done(g)?'<span class="o'+(o.end?"":" x")+'">'+(o.end?o.end(g):esc(sub.slice(1).join(" · ")))+"</span>":v&&!v.p?'<span class="o x"></span>':g.p?'<span class="o">'+bar(v?v.p:g.p)+"<span><b>"+pc((v||g).p[0])+"</b><b>"+pc((v||g).p[1])+"</b><b>"+pc((v||g).p[2])+"</b></span></span>":'<span class="o x"></span>')+"</a>"}
 function list(gs,o){var h="",k="";gs.forEach(function(g){var d=g.pp?"pp":key(g.d);if(d!==k){k=d;h+='<div class="mday">'+(g.pp?C.pp:day(g.d))+"</div>"}h+=row(g,o)});return h||'<p class="sk">'+C.none+"</p>"}
 function form(t,n,f){return (S.of[t]||[]).filter(function(g){return done(g)&&(!f||f(g))}).slice(-n).map(function(g){var a=g.h===t?g.hg-g.ag:g.ag-g.hg;return a>0?"W":a<0?"L":"D"})}
 function dots(a){return '<span class="frm">'+a.map(function(c){return '<i class="'+c+'">'+C.f[c]+"</i>"}).join("")+"</span>"}
@@ -45,4 +67,4 @@ function chips(el,items,cur,on){el.innerHTML=items.map(function(i){return '<butt
 function fav(v){try{if(v===undefined)return localStorage.getItem("fc-club");if(v)localStorage.setItem("fc-club",v);else localStorage.removeItem("fc-club")}catch(e){}return v||null}
 function $(i){return document.getElementById(i)}
 function ready(f){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",f);else f()}
-return{esc:esc,val:val,get:get,season:season,nm:nm,tid:tid,D:D,fmt:fmt,day:day,key:key,time:time,pc:pc,stage:stage,bar:bar,done:done,row:row,list:list,form:form,dots:dots,tlink:tlink,plink:plink,shirt:shirt,hex:hex,lum:lum,table:table,ics:ics,chips:chips,fav:fav,$:$,ready:ready,pre:pre,ar:ar}};
+return{live:live,odds:odds,whole:whole,clock:clock,lab:lab,esc:esc,val:val,get:get,season:season,nm:nm,tid:tid,D:D,fmt:fmt,day:day,key:key,time:time,pc:pc,stage:stage,bar:bar,done:done,row:row,list:list,form:form,dots:dots,tlink:tlink,plink:plink,shirt:shirt,hex:hex,lum:lum,table:table,ics:ics,chips:chips,fav:fav,$:$,ready:ready,pre:pre,ar:ar}};

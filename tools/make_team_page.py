@@ -108,7 +108,7 @@ function render(t,all,eg){var tb=t.table,r=t.all,p=Math.max(1,r.p),pre=(LG==="ar
  $("tname").textContent=nm(t,"name");
  $("tstats").innerHTML='<span><b>'+t.rank+'</b>'+L.rank+'</span><span><b>'+tb.pts+'</b>'+L.pts+'</span><span><b>'+tb.played+'</b>'+L.played+'</span><span><b><span class="frm">'+tb.form.split("").map(function(c){return '<i class="'+c+'">'+F.form_map[c]+'</i>'}).join("")+'</span></b>'+F.c_form+'</span>';
  $("chances").innerHTML='<div><b>'+f1(tb.p_first)+'</b><span>'+L.title_p+'</span></div><div><b>'+f1(tb.p_top6!=null?tb.p_top6:tb.p_top4)+'</b><span>'+L.group_p+'</span></div><div><b>'+f1(tb.p_releg)+'</b><span>'+L.rel_p+'</span></div>';
- fixtures(t);
+ fixtures(t);X.live(function(){});
  var att=tb.attack,def=tb.defence,mx=Math.max.apply(null,all.map(function(o){return o.table.attack})),md=Math.max.apply(null,all.map(function(o){return o.table.defence}));
  $("an").innerHTML='<div><h4>'+L.attack+'</h4><div class="big">'+att.toFixed(2)+'</div><div class="meter"><i style="width:'+Math.round(att/mx*100)+'%"></i></div><small>'+L.att_note+' · '+rankOf(all,"attack",t)+' '+L.of20+'</small></div>'+
   '<div><h4>'+L.defence+'</h4><div class="big">'+def.toFixed(2)+'</div><div class="meter"><i style="width:'+Math.round((1-def/md)*100+8)+'%"></i></div><small>'+L.def_note+' · '+rankOf(all,"defence",t,true)+' '+L.of20+'</small></div>'+
