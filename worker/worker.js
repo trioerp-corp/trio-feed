@@ -1927,7 +1927,7 @@ function lvPlay(msgs, teams, people) { // teams: [home, away] English names; peo
     const x = { i: m.Id, m: tm ? +tm[1] : k === "e1" ? 45 : k === "e2" ? 90 : h === 1 ? 0 : 45, h, k };
     if (tm && tm[2]) x.x = +tm[2];
     const t = m.CompetitorNum ? m.CompetitorNum - 1 : team(label(c)); if (t != null) x.t = t;
-    const ids = (m.Players || []).map((p) => p.AthleteID).filter((p) => p > 0), a = /(?:^|[.!] |by |of an injury )([^.!()]+?) \(/.exec(c), of = /^Offside, [^.]+\. (.+) is caught/.exec(c), as = /Assisted by (.+?)(?: with | following |\.|$)/.exec(c);
+    const ids = (m.Players || []).map((p) => p.AthleteID).filter((p) => p > 0), a = /(?:^|[.!] |by |of an injury )([^.!()]+?) \(/.exec(c), of = /^(?:Offside,|Penalty) [^.]+\. (.+) (?:is caught|draws a foul)/.exec(c), as = /Assisted by (.+?)(?: with | following |\.|$)/.exec(c);
     const p = ids.length ? ids[0] : who(of ? of[1] : a ? a[1].replace(/^(Foul|Handball) by /, "") : ""); if (p != null) x.p = p;
     const q = k === "s" ? ids[1] : who(as ? as[1] : ""); if (q != null) x.q = q;
     if (k === "f" && /^Handball/.test(c)) x.k = "hb";

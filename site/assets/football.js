@@ -34,8 +34,8 @@ function clock(v){return v.ph==="ht"?45:v.ph==="1"?Math.min(v.t,45):v.t}
 function set(g,v){if(v.ph==="end"){if(g.hg==null){g.hg=v.s[0];g.ag=v.s[1]}g.lv=null;return}var o=v.ph==="pen"||v.ph==="x"?null:odds(g,v.s,v.r,clock(v),v.ph==="et");g.lv={ph:v.ph,t:v.t,d:v.d,s:v.s,r:v.r,o:o,p:o&&whole(o.p)}}
 function lab(v){return v.ph==="ht"?C.ht:v.ph==="pen"?C.pens:v.ph==="x"?C.live:(v.d||v.t)+"′"}
 function due(one){var n=Date.now();return (one?[S.byId[one]]:S.games).some(function(g){var k=+D(g.d);return !done(g)&&!g.pp&&g.d.length>10&&k<n+3e5&&k>n-126e5})}
-/* one light request a minute, only while a match is on and the page is being looked at */
-function live(on,one){var busy=0,last=0;function go(){if(busy||document.hidden||!due(one)&&last)return;if(Date.now()-last<55e3)return;busy=1;last=Date.now();get("live"+(one?"-"+one:""),1).then(function(x){busy=0;if(!x)return;var ch=0;
+/* one light request a minute (two on the match page), only while a match is on and the page is being looked at */
+function live(on,one){var busy=0,last=0;function go(){if(busy||document.hidden||!due(one)&&last)return;if(Date.now()-last<(one?25e3:55e3))return;busy=1;last=Date.now();get("live"+(one?"-"+one:""),1).then(function(x){busy=0;if(!x)return;var ch=0;
   (one?[x]:x.games).forEach(function(v){var g=S.byId[v.id];if(!g||done(g)&&!g.lv)return;var b=JSON.stringify([g.lv,g.hg]);set(g,v);if(one||JSON.stringify([g.lv,g.hg])!==b){ch=1;paint(g)}});if(ch)on(one?x:null)})}
  if(due(one)||(one?[S.byId[one]]:S.games).some(function(g){var k=+D(g.d);return !done(g)&&!g.pp&&k<Date.now()&&k>Date.now()-1728e5}))go();else last=1;setInterval(go,15e3);document.addEventListener("visibilitychange",go)}
 function paint(g){[].forEach.call(document.querySelectorAll('.mr[data-g="'+g.id+'"]'),function(e){var o=OPT[e.dataset.o]||{},t=document.createElement("div");t.innerHTML=row(g,o);e.replaceWith(t.firstChild)})}
