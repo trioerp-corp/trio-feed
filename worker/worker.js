@@ -1888,7 +1888,7 @@ const anPub = (j) => ({ id: j.id, kind: j.kind, kind_ar: AN_KINDS[j.kind], name:
 // ---- 1.31 football forecasts: trio-core's football-data.yml posts the JSON (GitHub OIDC), the site reads it
 // ---- 1.32 live matches: read when a visitor asks, kept 15 seconds, nothing stored. Only our competitions, only GET.
 const LV_COMPS = [552, 553, 624, 627, 5595, 7808], LV_MEM = new Map(), LV_KEEP = 15000;
-const LV_STATS = [10, 76, 3, 4, 5, 24, 36, 146, 8, 9, 12, 21, 19, 80, 52, 54, 150, 51, 41, 23, 1, 2];
+const LV_STATS = [10, 11, 76, 3, 4, 5, 24, 36, 146, 8, 9, 12, 21, 19, 80, 52, 54, 150, 51, 41, 23, 1, 2];
 async function lvGet(path, q) {
   const u = "https://webws.365scores.com/web/" + path + "/?" + new URLSearchParams({ appTypeId: "5", langId: "1", timezoneName: "UTC", userCountryId: "131", ...q });
   const r = await fetch(u, { headers: { Accept: "application/json", Origin: "https://www.365scores.com", Referer: "https://www.365scores.com/" }, cf: { cacheTtl: 10, cacheEverything: true }, signal: AbortSignal.timeout(7000) });
@@ -1901,6 +1901,42 @@ async function lvKeep(key, make) { // one reading for everybody; an old one (up 
   try { const v = await make(); if (LV_MEM.size > 60) LV_MEM.clear(); LV_MEM.set(key, { at: Date.now(), v }); return v; }
   catch (e) { if (h && Date.now() - h.at < 300000) return h.v; throw e; }
 }
+// the match play by play as facts only (minute, what, which side, who, where) — the sentences are ours, written on the page.
+// Kept identical to play() in trio-core/trio_core/sports/sources/details.py.
+const LV_PLAY = { "free kick lost": "f", "free kick won": "fk", miss: "ms", post: "wd", "attempt blocked": "bl", "attempt saved": "sv", corner: "c", offside: "o", substitution: "s", "yellow card": "y", "second yellow card": "r", "red card": "r",
+  goal: "g", "own goal": "og", "penalty goal": "pg", "penalty saved": "ps", "penalty miss": "pm", "penalty won": "pw", start: "st", "end 1": "e1", "end 2": "e2", "start delay": "dl" };
+const LV_ZONE = [["defensive half", "dh"], ["attacking half", "ah"], ["left wing", "lw"], ["right wing", "rw"], ["outside the box", "ob"], ["more than", "lr"], ["long range", "lr"], ["very close range", "cr"], ["six yard box", "cr"],
+  ["angle on the left", "lb"], ["left side of the box", "lb"], ["angle on the right", "rb"], ["right side of the box", "rb"], ["centre of the box", "cb"]];
+const lvPlain = (s) => String(s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/ +/g, " ").trim();
+function lvPlay(msgs, teams, people) { // teams: [home, away] English names; people: {athleteId: [en, ...]}
+  const full = {}, last = {}, bone = {}, side = {}; // spelled alike, then by consonants (Zico / Ziko), then a family name only one player has
+  const bones = (n) => n.split(" ").filter((w) => w !== "el" && w !== "al").map((w) => w.replace(/c|q/g, "k").replace(/ph/g, "f").replace(/(.)\1+/g, "$1").replace(/(?!^)[aeiouyh]/g, "").replace(/^[aeiou]/, "a")).join(" ");
+  const put = (o, k, id) => { o[k] = k in o && o[k] !== id ? null : id; };
+  const learn = (name, id) => { const n = lvPlain(name), l = bones(n).split(" ").pop(); if (!n) return; full[n] = id; put(bone, bones(n), id); put(last, l, id); };
+  for (const id of Object.keys(people)) learn(people[id][0], +id);
+  for (const m of msgs) for (const p of m.Players || []) if (p.AthleteID > 0) learn(p.PlayerName, p.AthleteID);
+  const who = (s) => { const n = lvPlain(s), b = bones(n); return n ? full[n] ?? bone[b] ?? last[b.split(" ").pop()] ?? null : null; };
+  const words = teams.map((t) => lvPlain(t).split(" ").filter((w) => w.length > 2 && w !== "club"));
+  const team = (s) => { const n = lvPlain(s); if (!n) return null; if (n in side) return side[n]; const c = words.map((w) => w.filter((x) => n.split(" ").includes(x)).length); if (c[0] === c[1]) return null; return (side[n] = c[0] > c[1] ? 0 : 1); };
+  const label = (c) => (/\(([^)]+)\)/.exec(c) || /^(?:Corner|Offside|Substitution|Penalty),? ([^.]+)\./.exec(c) || [])[1];
+  for (const m of msgs) if (m.CompetitorNum) { const n = lvPlain(label(m.Comment || "")); if (n) side[n] = m.CompetitorNum - 1; }
+  const out = [];
+  for (const m of [...msgs].sort((a, b) => a.Id - b.Id)) {
+    const c = m.Comment || "", k = LV_PLAY[m.TypeName]; if (!k) continue;
+    const tm = /^(\d+)(?:\D+(\d+))?/.exec(String(m.Timeline || "")), h = +m.Period === 1 ? 1 : 2;
+    const x = { i: m.Id, m: tm ? +tm[1] : k === "e1" ? 45 : k === "e2" ? 90 : h === 1 ? 0 : 45, h, k };
+    if (tm && tm[2]) x.x = +tm[2];
+    const t = m.CompetitorNum ? m.CompetitorNum - 1 : team(label(c)); if (t != null) x.t = t;
+    const ids = (m.Players || []).map((p) => p.AthleteID).filter((p) => p > 0), a = /(?:^|[.!] |by |of an injury )([^.!()]+?) \(/.exec(c), of = /^Offside, [^.]+\. (.+) is caught/.exec(c), as = /Assisted by (.+?)(?: with | following |\.|$)/.exec(c);
+    const p = ids.length ? ids[0] : who(of ? of[1] : a ? a[1].replace(/^(Foul|Handball) by /, "") : ""); if (p != null) x.p = p;
+    const q = k === "s" ? ids[1] : who(as ? as[1] : ""); if (q != null) x.q = q;
+    if (k === "f" && /^Handball/.test(c)) x.k = "hb";
+    if (k === "dl") { if (/drinks/.test(c)) x.k = "dr"; else if (!/injury/.test(c)) x.k = "dx"; }
+    const z = LV_ZONE.find((v) => c.includes(v[0])); if (z) x.z = z[1];
+    out.push(x);
+  }
+  return out;
+}
 const lvNum = (v) => { const x = parseFloat(v); return Number.isFinite(x) && x >= 0 ? x : null; };
 function lvRow(g) {
   const h = g.homeCompetitor || {}, a = g.awayCompetitor || {}, t = String(g.statusText || "");
@@ -1911,7 +1947,7 @@ const lvList = () => lvKeep("list", async () => ({ at: new Date().toISOString(),
   games: ((await lvGet("games/current", { competitions: LV_COMPS.join(",") })).games || []).filter((g) => LV_COMPS.includes(g.competitionId) && (g.statusGroup === 3 || g.statusGroup === 4)).map(lvRow).filter((g) => g.s[0] !== null && g.s[1] !== null) }));
 const lvGame = (id) => lvKeep("g" + id, async () => {
   const [ga, ge, st] = await Promise.all([lvGet("game", { gameId: id, langId: "27" }), lvGet("game", { gameId: id }), lvGet("game/stats", { games: id }).catch(() => ({}))]);
-  const g = ge.game, en = {}, who = {}, people = {}, side = {};
+  const g = ge.game, feed = (g.playByPlay || {}).feedURL || "", en = {}, who = {}, people = {}, side = {};
   if (!LV_COMPS.includes(g.competitionId)) throw new Error("competition");
   side[g.homeCompetitor.id] = 0; side[g.awayCompetitor.id] = 1;
   for (const m of g.members || []) en[m.id] = m.name;
@@ -1927,8 +1963,14 @@ const lvGame = (id) => lvKeep("g" + id, async () => {
   const shots = ((g.chartEvents || {}).events || []).map((s) => ({ t: s.competitorNum === 1 ? 0 : 1, m: s.time, xg: lvNum(s.xg), l: s.line, w: s.side, o: (s.outcome || {}).id, p: who[s.playerId] ?? null }));
   for (const x of [...events, ...shots]) for (const p of [x.p, x.q]) if (p != null && people[p]) used[p] = people[p];
   const by = {}; for (const s of st.statistics || []) if (LV_STATS.includes(s.id) && s.competitorId in side) (by[s.id] = by[s.id] || [null, null])[side[s.competitorId]] = s.value;
+  let log = [];
+  if (feed.startsWith("https://pbpgenerator.365scores.com/")) try {
+    const r = await fetch(feed, { headers: { Accept: "application/json" }, cf: { cacheTtl: 10, cacheEverything: true }, signal: AbortSignal.timeout(6000) });
+    if (r.ok) log = lvPlay((await r.json()).Messages || [], [g.homeCompetitor.name, g.awayCompetitor.name], people);
+    for (const x of log) for (const p of [x.p, x.q]) if (p != null && people[p]) used[p] = people[p];
+  } catch (e) {}
   const row = lvRow(g); row.r = [0, 1].map((i) => events.filter((e) => e.k === "r" && e.t === i).length);
-  return { ...row, at: new Date().toISOString(), events, shots, people: used, stats: LV_STATS.filter((k) => by[k]).map((k) => [k, ...by[k]]) };
+  return { ...row, at: new Date().toISOString(), events, log, shots, people: used, stats: LV_STATS.filter((k) => by[k]).map((k) => [k, ...by[k]]) };
 });
 async function lvRoutes(key) {
   try {
