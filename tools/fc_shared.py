@@ -6,7 +6,7 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from make_seo_pages import ROOT  # noqa: E402
 
-V = "4"  # raise it when football.js or its styles change
+V = "5"  # raise it when football.js or its styles change
 
 C = {
     "ar": dict(comps={"eg.1": "الدوري", "eg.cup": "كأس مصر", "eg.lcup": "كأس الرابطة", "eg.super": "كأس السوبر", "caf.cl": "أبطال أفريقيا", "caf.cc": "الكونفدرالية"},
