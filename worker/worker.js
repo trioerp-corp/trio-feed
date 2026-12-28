@@ -1908,28 +1908,36 @@ const LV_PLAY = { "free kick lost": "f", "free kick won": "fk", miss: "ms", post
 const LV_ZONE = [["defensive half", "dh"], ["attacking half", "ah"], ["left wing", "lw"], ["right wing", "rw"], ["outside the box", "ob"], ["more than", "lr"], ["long range", "lr"], ["very close range", "cr"], ["six yard box", "cr"],
   ["angle on the left", "lb"], ["left side of the box", "lb"], ["angle on the right", "rb"], ["right side of the box", "rb"], ["centre of the box", "cb"]];
 const lvPlain = (s) => String(s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/ +/g, " ").trim();
-function lvPlay(msgs, teams, people) { // teams: [home, away] English names; people: {athleteId: [en, ...]}
-  const full = {}, last = {}, bone = {}, side = {}; // spelled alike, then by consonants (Zico / Ziko), then a family name only one player has
+function lvPlay(msgs, teams, people, squad = {}) { // teams: [home, away] English names; people: {athleteId: [en, ...]}; squad: {athleteId: 0 home / 1 away}
+  // spelled alike, then by consonants (Zico / Ziko), then a family name only one player has; first inside the named side, then in both
   const bones = (n) => n.split(" ").filter((w) => w !== "el" && w !== "al").map((w) => w.replace(/c|q/g, "k").replace(/ph/g, "f").replace(/(.)\1+/g, "$1").replace(/(?!^)[aeiouyh]/g, "").replace(/^[aeiou]/, "a")).join(" ");
+  const books = [0, 1, 2].map(() => ({ full: {}, bone: {}, last: {} })), side = {};
   const put = (o, k, id) => { o[k] = k in o && o[k] !== id ? null : id; };
-  const learn = (name, id) => { const n = lvPlain(name), l = bones(n).split(" ").pop(); if (!n) return; full[n] = id; put(bone, bones(n), id); put(last, l, id); };
+  const learn = (name, id) => { const n = lvPlain(name), b = bones(n); if (!n) return; for (const k of [squad[id], 2]) if (k != null) { books[k].full[n] = id; put(books[k].bone, b, id); put(books[k].last, b.split(" ").pop(), id); } };
   for (const id of Object.keys(people)) learn(people[id][0], +id);
   for (const m of msgs) for (const p of m.Players || []) if (p.AthleteID > 0) learn(p.PlayerName, p.AthleteID);
-  const who = (s) => { const n = lvPlain(s), b = bones(n); return n ? full[n] ?? bone[b] ?? last[b.split(" ").pop()] ?? null : null; };
-  const words = teams.map((t) => lvPlain(t).split(" ").filter((w) => w.length > 2 && w !== "club"));
-  const team = (s) => { const n = lvPlain(s); if (!n) return null; if (n in side) return side[n]; const c = words.map((w) => w.filter((x) => n.split(" ").includes(x)).length); if (c[0] === c[1]) return null; return (side[n] = c[0] > c[1] ? 0 : 1); };
-  const label = (c) => (/\(([^)]+)\)/.exec(c) || /^(?:Corner|Offside|Substitution|Penalty),? ([^.]+)\./.exec(c) || [])[1];
-  for (const m of msgs) if (m.CompetitorNum) { const n = lvPlain(label(m.Comment || "")); if (n) side[n] = m.CompetitorNum - 1; }
+  const who = (s, t) => { const n = lvPlain(s), b = bones(n), l = b.split(" ").pop(); if (!n) return null;
+    for (const k of t == null ? [2] : [t, 2]) { const o = books[k], v = o.full[n] ?? o.bone[b] ?? o.last[l]; if (v != null && (t == null || squad[v] == null || squad[v] === t)) return v; } return null; };
+  const label = (c) => (/^(?:Corner|Offside|Substitution|Penalty),? ([^.]+)\./.exec(c) || /\(([^)]+)\)/.exec(c) || [])[1];
+  // which side a team name in the feed means: its players' squad, then its words, then whatever the other name is not
+  // (the feed's own CompetitorNum is wrong for some events, so it is not used)
+  const words = teams.map((t) => lvPlain(t).split(" ").filter((w) => w.length > 2 && w !== "club")), vote = {};
+  for (const m of msgs) { const n = lvPlain(label(m.Comment || "")); if (!n) continue; const v = vote[n] = vote[n] || [0, 0];
+    for (const p of m.TypeName === "own goal" ? [] : m.Players || []) if (squad[p.AthleteID] != null) v[squad[p.AthleteID]]++;
+    if (!v.w) { v.w = 1; words.forEach((w, i) => { v[i] += 2 * w.filter((x) => n.split(" ").includes(x)).length; }); } }
+  for (const n of Object.keys(vote)) if (vote[n][0] !== vote[n][1]) side[n] = vote[n][0] > vote[n][1] ? 0 : 1;
+  const names = Object.keys(vote); if (names.length === 2) names.forEach((n, i) => { const o = side[names[1 - i]]; if (side[n] == null && o != null) side[n] = 1 - o; });
+  const team = (s) => side[lvPlain(s)] ?? null;
   const out = [];
   for (const m of [...msgs].sort((a, b) => a.Id - b.Id)) {
     const c = m.Comment || "", k = LV_PLAY[m.TypeName]; if (!k) continue;
     const tm = /^(\d+)(?:\D+(\d+))?/.exec(String(m.Timeline || "")), h = +m.Period === 1 ? 1 : 2;
     const x = { i: m.Id, m: tm ? +tm[1] : k === "e1" ? 45 : k === "e2" ? 90 : h === 1 ? 0 : 45, h, k };
     if (tm && tm[2]) x.x = +tm[2];
-    const t = m.CompetitorNum ? m.CompetitorNum - 1 : team(label(c)); if (t != null) x.t = t;
+    const t = team(label(c)); if (t != null) x.t = t;
     const ids = (m.Players || []).map((p) => p.AthleteID).filter((p) => p > 0), a = /(?:^|[.!] |by |of an injury )([^.!()]+?) \(/.exec(c), of = /^(?:Offside,|Penalty) [^.]+\. (.+) (?:is caught|draws a foul)/.exec(c), as = /Assisted by (.+?)(?: with | following |\.|$)/.exec(c);
-    const p = ids.length ? ids[0] : who(of ? of[1] : a ? a[1].replace(/^(Foul|Handball) by /, "") : ""); if (p != null) x.p = p;
-    const q = k === "s" ? ids[1] : who(as ? as[1] : ""); if (q != null) x.q = q;
+    const p = ids.length ? ids[0] : who(of ? of[1] : a ? a[1].replace(/^(Foul|Handball) by /, "") : "", k === "og" ? null : t); if (p != null) x.p = p;
+    const q = k === "s" ? ids[1] : who(as ? as[1] : "", t); if (q != null) x.q = q;
     if (k === "f" && /^Handball/.test(c)) x.k = "hb";
     if (k === "dl") { if (/drinks/.test(c)) x.k = "dr"; else if (!/injury/.test(c)) x.k = "dx"; }
     const z = LV_ZONE.find((v) => c.includes(v[0])); if (z) x.z = z[1];
@@ -1947,11 +1955,11 @@ const lvList = () => lvKeep("list", async () => ({ at: new Date().toISOString(),
   games: ((await lvGet("games/current", { competitions: LV_COMPS.join(",") })).games || []).filter((g) => LV_COMPS.includes(g.competitionId) && (g.statusGroup === 3 || g.statusGroup === 4)).map(lvRow).filter((g) => g.s[0] !== null && g.s[1] !== null) }));
 const lvGame = (id) => lvKeep("g" + id, async () => {
   const [ga, ge, st] = await Promise.all([lvGet("game", { gameId: id, langId: "27" }), lvGet("game", { gameId: id }), lvGet("game/stats", { games: id }).catch(() => ({}))]);
-  const g = ge.game, feed = (g.playByPlay || {}).feedURL || "", en = {}, who = {}, people = {}, side = {};
+  const g = ge.game, feed = (g.playByPlay || {}).feedURL || "", en = {}, who = {}, people = {}, side = {}, squad = {};
   if (!LV_COMPS.includes(g.competitionId)) throw new Error("competition");
   side[g.homeCompetitor.id] = 0; side[g.awayCompetitor.id] = 1;
   for (const m of g.members || []) en[m.id] = m.name;
-  for (const m of ga.game.members || []) { const p = m.athleteId || -m.id; who[m.id] = p; people[p] = [en[m.id] || m.name, m.name, m.jerseyNumber > 0 ? m.jerseyNumber : null]; }
+  for (const m of ga.game.members || []) { const p = m.athleteId || -m.id; who[m.id] = p; if (m.competitorId in side) squad[p] = side[m.competitorId]; people[p] = [en[m.id] || m.name, m.name, m.jerseyNumber > 0 ? m.jerseyNumber : null]; }
   const kinds = { 1: "g", 2: "y", 3: "r", 12: "w", 1000: "s" }, goals = { 2: "og", 3: "p" }, events = [], used = {};
   for (const e of g.events || []) {
     const t = e.eventType || {}; let k = kinds[t.id]; if (!k) continue; if (k === "g") k = goals[t.subTypeId] || "g";
@@ -1966,11 +1974,15 @@ const lvGame = (id) => lvKeep("g" + id, async () => {
   let log = [];
   if (feed.startsWith("https://pbpgenerator.365scores.com/")) try {
     const r = await fetch(feed, { headers: { Accept: "application/json" }, cf: { cacheTtl: 10, cacheEverything: true }, signal: AbortSignal.timeout(6000) });
-    if (r.ok) log = lvPlay((await r.json()).Messages || [], [g.homeCompetitor.name, g.awayCompetitor.name], people);
+    if (r.ok) log = lvPlay((await r.json()).Messages || [], [g.homeCompetitor.name, g.awayCompetitor.name], people, squad);
     for (const x of log) for (const p of [x.p, x.q]) if (p != null && people[p]) used[p] = people[p];
   } catch (e) {}
+  // the elevens as announced: [athlete, metres from his own goal (0-100), side to side (0-100)]
+  const xi = [g.homeCompetitor, g.awayCompetitor].map((c) => ((c.lineups || {}).members || []).filter((m) => m.status === 1 && who[m.id] != null && m.yardFormation && m.yardFormation.fieldLine != null)
+    .map((m) => [who[m.id], m.yardFormation.fieldLine, m.yardFormation.fieldSide]));
+  for (const t of xi) for (const p of t) used[p[0]] = people[p[0]];
   const row = lvRow(g); row.r = [0, 1].map((i) => events.filter((e) => e.k === "r" && e.t === i).length);
-  return { ...row, at: new Date().toISOString(), events, log, shots, people: used, stats: LV_STATS.filter((k) => by[k]).map((k) => [k, ...by[k]]) };
+  return { ...row, at: new Date().toISOString(), events, log, xi, shots, people: used, stats: LV_STATS.filter((k) => by[k]).map((k) => [k, ...by[k]]) };
 });
 async function lvRoutes(key) {
   try {
